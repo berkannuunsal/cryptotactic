@@ -1065,6 +1065,24 @@ html.gate-on{overflow:hidden}
 .gate-card,.gate-core,.gate-t,.gate-s{pointer-events:none}
 .gate-start{z-index:3}.gate-skip{z-index:4}
 
+/* v15: daktilo, takımyıldızı, sade HUD */
+.intro-gate{--t0:16.2s}
+.gate-card{animation-duration:3.2s}
+@keyframes gateCard{0%{opacity:0;filter:blur(6px)}9%,88%{opacity:1;filter:none}100%{opacity:0;filter:blur(4px)}}
+.gate-mail{min-width:min(86vw,560px);min-height:6.8em;white-space:pre-line;font-size:clamp(12px,1.05vw,15px);background:rgba(3,5,10,.55);backdrop-filter:blur(2px)}
+.gate-mail::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-2px;background:rgba(160,230,190,.9);animation:caret .7s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.gate-mark::before,.gate-mark::after{content:"";position:absolute;top:50%;width:18vw;height:1px;background:rgba(255,236,206,.7)}
+.gate-mark::before{right:calc(100% + 24px)}.gate-mark::after{left:calc(100% + 24px)}
+@media (max-width:900px){.gate-mark::before,.gate-mark::after{display:none}}
+.intro-con{display:block;min-height:0;padding:0;pointer-events:none;transition:opacity 1.2s}
+.intro-con svg{display:block;overflow:visible}
+.intro-con polyline{fill:none;stroke:rgba(200,220,255,.3);stroke-width:.6}
+.intro-con circle{fill:#fff;filter:drop-shadow(0 0 2px #cfe0ff)}
+.intro-con em{display:block;margin-top:4px;font:400 10px/1 var(--f-mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:rgba(210,224,255,.55)}
+@media (max-width:900px){.intro-con svg{width:84px;height:50px}.intro-con em{font-size:9px}}
+.intro-hud{justify-content:space-between}
+
 </style>
 </head>
 <body>
@@ -1128,22 +1146,25 @@ html.gate-on{overflow:hidden}
           <b class="num">3 OCAK 2009</b>
           <span>Bitcoin'in ilk bloğu</span>
           <button type="button" id="gateGo" class="gate-go">Deneyimi başlat<i aria-hidden="true"></i></button>
-          <button type="button" id="gateMute" class="gate-mute">ya da sessiz gir</button>
         </div>
-        <div class="gate-card" style="--d:.2s">
-          <p class="gate-mail num">From: Satoshi Nakamoto<br>Date: 31 Oct 2008<br>Subject: Bitcoin P2P e-cash paper</p>
-          <b class="num">31 EKİM 2008</b><span>Satoshi Nakamoto makaleyi bir e-posta listesine gönderdi</span>
+        <div class="gate-card" style="--d:0.2s">
+          <p class="gate-mail num" data-t="From: Satoshi Nakamoto\nDate: Fri Oct 31 14:10:00 EDT 2008\nSubject: Bitcoin P2P e-cash paper\n&gt; &quot;a new electronic cash system that's fully peer-to-peer&quot;"></p>
+          <b class="num">31 EKİM 2008</b><span>Satoshi Nakamoto bir e-posta listesine yazdı</span>
         </div>
-        <div class="gate-card" style="--d:2.3s">
-          <p class="gate-mail num">Block 0<br>Timestamp: 2009-01-03 18:15:05 UTC</p>
-          <b class="num">3 OCAK 2009</b><span>Bitcoin'in ilk bloğu çıkarıldı</span>
+        <div class="gate-card" style="--d:3.4s">
+          <p class="gate-mail num" data-t="bitcoin.pdf\nBitcoin: A Peer-to-Peer Electronic Cash System\nSatoshi Nakamoto"></p>
+          <b class="num">WHITEPAPER</b><span>Dokuz sayfalık makale: aracısız elektronik para</span>
         </div>
-        <div class="gate-card" style="--d:4.4s">
-          <p class="gate-mail num">Block 170<br>Satoshi &gt; Hal Finney: 10 BTC</p>
+        <div class="gate-card" style="--d:6.6s">
+          <p class="gate-mail num" data-t="Block 0\nTimestamp: 2009-01-03 18:15:05 UTC\nThe Times 03/Jan/2009 Chancellor on brink of second bailout for banks"></p>
+          <b class="num">3 OCAK 2009</b><span>Genesis: Bitcoin'in ilk bloğu çıkarıldı</span>
+        </div>
+        <div class="gate-card" style="--d:9.8s">
+          <p class="gate-mail num" data-t="Block 170\nSatoshi Nakamoto &gt; Hal Finney\nAmount: 10 BTC"></p>
           <b class="num">12 OCAK 2009</b><span>İlk Bitcoin transferi yapıldı</span>
         </div>
-        <div class="gate-card" style="--d:6.5s">
-          <p class="gate-mail num">10.000 BTC = 2 pizza</p>
+        <div class="gate-card" style="--d:13.0s">
+          <p class="gate-mail num" data-t="From: Laszlo Hanyecz\n10.000 BTC = 2 pizza"></p>
           <b class="num">22 MAYIS 2010</b><span>Bitcoin ile ilk alışveriş</span>
         </div>
         <div class="gate-core"><i class="gate-ring"></i><i class="gate-ring r2"></i><i class="gate-flare"></i><span class="gate-mark"><i></i></span></div>
@@ -1153,9 +1174,7 @@ html.gate-on{overflow:hidden}
       </div>
       <div class="intro-hud">
         <button type="button" class="intro-menu" aria-haspopup="dialog">Menü</button>
-        <button type="button" class="intro-snd hud-snd" aria-pressed="false">Sesi aç</button>
-        <a class="intro-news" href="#haberler">Haberler</a>
-        <span class="intro-count num"><b id="introNo">01</b> / 04</span>
+                <span class="intro-count num"><b id="introNo">01</b> / 04</span>
       </div>
       <div class="intro-ch">
         <h2 class="intro-t">Tahmin etme.<br>Okumayı öğren.</h2>
@@ -1172,15 +1191,20 @@ html.gate-on{overflow:hidden}
       <div class="intro-ch">
         <h2 class="intro-t">Ezber yok,<br>kanıt var</h2>
         <p>Test kurabildiğim her yöntemi geçmiş veride test ediyorum. Tutmayanı da yazıyorum.</p>
-        <p class="intro-acts"><a class="btn gold" href="#akademi">Akademiye gir</a><a class="btn" href="#haberler">Haberlere git</a></p>
+        <p class="intro-acts"><a class="btn gold" href="#akademi">Akademiye gir</a></p>
       </div>
       <a class="intro-pin" data-p="0,11.2,0" data-r="0" href="#akademi"><i></i><span>Akademi<small>1.006 ders</small></span></a>
       <a class="intro-pin" data-p="-150,46,-250" data-r="1" href="#piyasa"><i></i><span>Piyasa<small>Fiyatlar ve dominans</small></span></a>
       <a class="intro-pin" data-p="27,7,-13" data-r="1" href="#videolar"><i></i><span>Videolar<small>YouTube</small></span></a>
-      <a class="intro-pin" data-p="132,-64,-275" data-r="1" href="#ekonomi"><i></i><span>Ekonomi<small>Faiz ve enflasyon</small></span></a>
+      <a class="intro-pin" data-p="132,-64,-275" data-r="1" href="#haberler"><i></i><span>Haberler<small>Gündem ve takvim</small></span></a>
       <a class="intro-pin" data-p="-58,-34,-95" data-r="1" href="#yontem"><i></i><span>Yöntem<small>Nasıl ölçüyorum</small></span></a>
-      <a class="intro-pin" data-p="50,15,-150" data-r="1" href="#altcoin"><i></i><span>Altcoinler<small>60 coin, sektörler</small></span></a>
       <a class="intro-pin" data-p="-112,-22,-205" data-r="1" href="#uyelik"><i></i><span>Üyelik<small>Ne açık, ne gelecek</small></span></a>
+      <span class="intro-pin intro-con" data-p="-520,330,-700" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,40 14,18 24,28 44,4 54,16 70,0"/><circle cx="0" cy="40" r="1.7"/><circle cx="14" cy="18" r="1.7"/><circle cx="24" cy="28" r="1.7"/><circle cx="44" cy="4" r="1.7"/><circle cx="54" cy="16" r="1.7"/><circle cx="70" cy="0" r="1.7"/></svg><em>Elliott dalgaları</em></span>
+      <span class="intro-pin intro-con" data-p="300,400,-800" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,10 12,32 24,18 36,32 46,40 58,14 72,4"/><circle cx="0" cy="10" r="1.7"/><circle cx="12" cy="32" r="1.7"/><circle cx="24" cy="18" r="1.7"/><circle cx="36" cy="32" r="1.7"/><circle cx="46" cy="40" r="1.7"/><circle cx="58" cy="14" r="1.7"/><circle cx="72" cy="4" r="1.7"/></svg><em>Wyckoff birikimi</em></span>
+      <span class="intro-pin intro-con" data-p="640,-90,-700" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,36 12,20 22,32 36,4 50,32 60,20 72,36"/><circle cx="0" cy="36" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="22" cy="32" r="1.7"/><circle cx="36" cy="4" r="1.7"/><circle cx="50" cy="32" r="1.7"/><circle cx="60" cy="20" r="1.7"/><circle cx="72" cy="36" r="1.7"/></svg><em>Omuz baş omuz</em></span>
+      <span class="intro-pin intro-con" data-p="-700,-230,-600" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,40 30,4 44,24 72,0"/><circle cx="0" cy="40" r="1.7"/><circle cx="30" cy="4" r="1.7"/><circle cx="44" cy="24" r="1.7"/><circle cx="72" cy="0" r="1.7"/></svg><em>Fibonacci</em></span>
+      <span class="intro-pin intro-con" data-p="40,-430,-800" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,32 12,8 24,32 36,8 48,32 60,8 72,32"/><circle cx="0" cy="32" r="1.7"/><circle cx="12" cy="8" r="1.7"/><circle cx="24" cy="32" r="1.7"/><circle cx="36" cy="8" r="1.7"/><circle cx="48" cy="32" r="1.7"/><circle cx="60" cy="8" r="1.7"/><circle cx="72" cy="32" r="1.7"/></svg><em>Destek ve direnç</em></span>
+      <span class="intro-pin intro-con" data-p="-250,560,-500" data-r="1" aria-hidden="true"><svg viewBox="-4 -4 80 48" width="120" height="72"><polyline points="0,30 10,12 20,24 32,6 42,20 56,2 72,14"/><circle cx="0" cy="30" r="1.7"/><circle cx="10" cy="12" r="1.7"/><circle cx="20" cy="24" r="1.7"/><circle cx="32" cy="6" r="1.7"/><circle cx="42" cy="20" r="1.7"/><circle cx="56" cy="2" r="1.7"/><circle cx="72" cy="14" r="1.7"/></svg><em>Price action</em></span>
       <div class="intro-bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
@@ -1836,6 +1860,7 @@ html.gate-on{overflow:hidden}
 <footer class="foot">
   <div class="wrap">
     <p class="a7 small">CryptoTactic eğitim içeriğidir, yatırım tavsiyesi değildir.</p>
+    <p class="a7 small">Açılış görüntüsü: NASA. Gezegen haritaları: <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, CC BY 4.0.</p>
     <p class="b5 foot-l"><a href="#yontem">Yöntem, veri kaynakları ve yasal uyarı</a><a href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube</a><a href="https://x.com/CryptoTacticX" rel="noopener">X</a><a href="https://www.instagram.com/cryptotacticofficial1" rel="noopener">Instagram</a></p>
   </div>
 </footer>
@@ -5474,7 +5499,9 @@ const COMMON='precision highp float;const vec3 SD=vec3(.449,.279,-.849);'+
  'float sph(vec3 ro,vec3 rd,vec3 c,float r){vec3 o=ro-c;float b=dot(o,rd);float h=b*b-(dot(o,o)-r*r);if(h<0.||b>0.)return -1.;return -b-sqrt(h);}';
 /* ---- gök ve gezegenler ---- */
 const BVS='attribute vec2 aQ;varying vec2 vQ;void main(){vQ=aQ;gl_Position=vec4(aQ,0.,1.);}';
-const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float uTan,uAsp,uTime;uniform vec2 uRes;'+
+const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float uTan,uAsp,uTime,uTx;uniform vec2 uRes;uniform sampler2D uPl,uEd,uEn,uEc,uMw;'+
+ 'vec2 eq(vec3 n){return vec2(atan(n.z,n.x)*.15915494+.5,acos(clamp(n.y,-1.,1.))*.31830989);}vec3 pl(vec3 n,float i){vec2 u=clamp(eq(n),vec2(.003,.006),vec2(.997,.994));vec3 c=texture2D(uPl,(vec2(mod(i,2.),floor(i*.5))+u)/vec2(2.,4.)).rgb;return c*c*1.15;}'+
+ '\n#define PLN(C,R,I,RIM) t=sph(uCam,rd,C,R);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-C);float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.55;bc=pl(nn,I)*(df*1.5+.012)+RIM*pow(1.-max(dot(nn,-rd),0.),4.)*df*.25;}\n'+
  'float stars(vec3 rd,float S,float th){vec3 p=rd*S;vec3 i=floor(p);vec3 f=fract(p)-.5;float r=h3(i);vec3 o=(vec3(h3(i+1.3),h3(i+2.7),h3(i+4.1))-.5)*.6;float d=length(f-o);return smoothstep(.07,0.,d)*step(th,r)*(.35+r*r);}'+
  'void main(){vec3 rd=normalize(uF+vQ.x*uTan*uAsp*uR+vQ.y*uTan*uU);vec3 col=vec3(0.);'+
  /* yıldızlar ve bulutsu */
@@ -5482,10 +5509,12 @@ const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float 
  'float n=fbm(rd*2.1+3.);float n2=fbm(rd*4.3-7.);float band=pow(1.-abs(dot(rd,normalize(vec3(.35,.8,.25)))),4.);'+
  'col+=(vec3(.07,.06,.19)*n*n*1.3+vec3(.42,.2,.07)*n2*n2*n+vec3(.04,.16,.2)*pow(n2,3.))*(.3+band*2.2);col+=vec3(.5,.45,.6)*band*band*fbm(rd*30.)*.08;'+
  /* güneş */
+ 'if(uTx>.5){vec3 mw=texture2D(uMw,eq(rd.xzy*vec3(1.,1.,-1.))).rgb;col=col*.55+mw*mw*1.25;}'+
  'float s=max(dot(rd,SD),0.);col+=vec3(1.,.9,.74)*(pow(s,3000.)*.5+pow(s,200.)*.3+pow(s,16.)*.07);'+
  'vec2 dq=vQ-uSun.xy;col+=vec3(1.,.74,.44)*exp(-abs(dq.y)*110.)*exp(-abs(dq.x)*2.4)*.45*uSun.z;'+
  /* uzak gezegenler: gaz devi (halkalı), ay, kızıl gezegen, buz gezegeni */
  'float tb=1e9;vec3 bc=vec3(0.);float t;'+
+ 'if(uTx>.5){PLN(vec3(-150.,46.,-250.),42.,5.,vec3(.9,.75,.5))PLN(vec3(27.,7.,-13.),1.9,2.,vec3(.3,.3,.35))PLN(vec3(-58.,-34.,-95.),7.,3.,vec3(1.,.55,.35))PLN(vec3(-40.,72.,-320.),15.,7.,vec3(.4,.6,1.))PLN(vec3(132.,-64.,-275.),36.,4.,vec3(.95,.7,.45))PLN(vec3(50.,15.,-150.),8.5,1.,vec3(1.,.9,.7))PLN(vec3(104.,46.,-235.),4.2,0.,vec3(.3))PLN(vec3(-112.,-22.,-205.),13.,6.,vec3(.6,.95,1.))}else{'+
  't=sph(uCam,rd,vec3(-150.,46.,-250.),42.);if(t>0.&&t<tb){tb=t;vec3 p=uCam+t*rd;vec3 nn=normalize(p-vec3(-150.,46.,-250.));float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.8;float y=nn.y*7.+fbm(nn*vec3(2.,9.,2.))*1.6;'+
  'vec3 a=mix(vec3(.62,.44,.26),vec3(.86,.72,.5),.5+.5*sin(y*3.));a=mix(a,vec3(.5,.26,.14),smoothstep(.55,.9,ns(vec3(y*2.,nn.x*3.,nn.z*3.))));bc=a*(df*1.1+.012)+vec3(.9,.6,.35)*pow(1.-max(dot(nn,-rd),0.),4.)*df*.5;}'+
  't=sph(uCam,rd,vec3(27.,7.,-13.),1.9);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(27.,7.,-13.));float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.8;float cr=fbm(nn*5.)*.6+fbm(nn*17.)*.4;bc=vec3(.5,.48,.46)*(.45+cr*.8)*(df*1.3+.1)+vec3(.2,.3,.5)*pow(1.-max(dot(nn,-rd),0.),2.)*.15;}'+
@@ -5496,6 +5525,7 @@ const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float 
  't=sph(uCam,rd,vec3(50.,15.,-150.),8.5);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(50.,15.,-150.));float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.8;bc=mix(vec3(.8,.66,.4),vec3(.97,.92,.78),fbm(nn*vec3(2.,6.,2.)+fbm(nn*3.)))*(df*1.15+.01)+vec3(1.,.9,.7)*pow(1.-max(dot(nn,-rd),0.),3.)*df*.5;}'+
  't=sph(uCam,rd,vec3(104.,46.,-235.),4.2);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(104.,46.,-235.));float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.8;bc=vec3(.5,.46,.42)*(.4+fbm(nn*6.)*.9)*(df*1.2+.02);}'+
  't=sph(uCam,rd,vec3(-112.,-22.,-205.),13.);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(-112.,-22.,-205.));float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.8;bc=mix(vec3(.45,.78,.84),vec3(.68,.92,.94),.5+.5*sin(nn.y*6.+fbm(nn*2.)))*(df*1.1+.01)+vec3(.6,.95,1.)*pow(1.-max(dot(nn,-rd),0.),3.)*df*.45;}'+
+ '}'+
  /* gaz devinin halkası */
  '{vec3 gc=vec3(-150.,46.,-250.);vec3 rn=normalize(vec3(.25,1.,.12));float dn=dot(rd,rn);if(abs(dn)>1e-4){float tr=dot(gc-uCam,rn)/dn;if(tr>0.&&tr<tb){vec3 p=uCam+tr*rd-gc;float rr=length(p);if(rr>52.&&rr<86.){float bd=.5+.5*sin(rr*1.9)+.3*sin(rr*7.1);float a=smoothstep(52.,55.,rr)*smoothstep(86.,80.,rr)*clamp(bd,.1,1.)*.5;if(tb<1e8){}col=mix(col,vec3(.8,.68,.5)*.55,a);if(tb<1e8)bc=mix(bc,vec3(.8,.68,.5)*.55,a);}}}}'+
  'if(tb<1e8)col=bc;'+
@@ -5504,9 +5534,10 @@ const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float 
  'vec3 wq=sp*1.55+vec3(1.3)+(vec3(fbm(sp*3.1),fbm(sp*3.1+5.),fbm(sp*3.1+9.))-.5)*.9;float hg=fbm(wq)*.8+fbm(sp*7.)*.15+fbm(sp*19.)*.05;float land=smoothstep(.505,.525,hg);float lat=abs(sp.y);float ice=smoothstep(.83,.9,lat+fbm(sp*6.)*.12);'+
  'float dry=smoothstep(.12,.3,lat)*smoothstep(.5,.3,lat)*smoothstep(.35,.6,fbm(sp*3.+4.));vec3 veg=mix(vec3(.05,.17,.04),vec3(.12,.24,.07),fbm(sp*11.));vec3 lc=mix(veg,vec3(.5,.39,.22),dry);lc=mix(lc,vec3(.3,.26,.2),smoothstep(.56,.62,hg));lc=mix(lc,vec3(.22,.25,.2),smoothstep(.6,.8,lat));'+
  'vec3 alb=mix(mix(vec3(.004,.03,.13),vec3(.02,.16,.3),smoothstep(.44,.505,hg)),lc,land);alb=mix(alb,vec3(.85,.9,.95),ice);'+
- 'vec3 cq=sp*vec3(3.2,5.5,3.2)+vec3(uTime*.004,0.,0.)+(vec3(fbm(sp*2.3+2.),fbm(sp*2.3+7.),fbm(sp*2.3+12.))-.5)*1.7;float cl=smoothstep(.5,.72,fbm(cq)*.75+fbm(cq*3.1)*.25)*(.55+.45*smoothstep(.3,.6,fbm(sp*1.4+20.)));vec3 dc=alb*(.02+max(df,0.)*1.9);vec3 hv=normalize(SD-rd);dc+=vec3(1.,.9,.72)*pow(max(dot(nn,hv),0.),70.)*(1.-land)*.7;dc=mix(dc,vec3(.92,.93,.95)*(.03+max(df,0.)*1.35),cl*.85);'+
+ 'vec3 cq=sp*vec3(3.2,5.5,3.2)+vec3(uTime*.004,0.,0.)+(vec3(fbm(sp*2.3+2.),fbm(sp*2.3+7.),fbm(sp*2.3+12.))-.5)*1.7;float cl=smoothstep(.5,.72,fbm(cq)*.75+fbm(cq*3.1)*.25)*(.55+.45*smoothstep(.3,.6,fbm(sp*1.4+20.)));if(uTx>.5){vec2 q=eq(sp);vec3 tx=texture2D(uEd,q).rgb;alb=tx*tx*1.1;land=1.-smoothstep(.0,.07,tx.b-max(tx.r,tx.g)*.92);ice=0.;float ca2=cos(uTime*.011),sa2=sin(uTime*.011);cl=smoothstep(.12,.85,texture2D(uEc,eq(vec3(nn.x*ca2-nn.z*sa2,nn.y,nn.x*sa2+nn.z*ca2))).r);}vec3 dc=alb*(.02+max(df,0.)*1.9);vec3 hv=normalize(SD-rd);dc+=vec3(1.,.9,.72)*pow(max(dot(nn,hv),0.),70.)*(1.-land)*.7;dc=mix(dc,vec3(.92,.93,.95)*(.03+max(df,0.)*1.35),cl*.85);'+
  'float cz=fbm(sp*7.+11.);float lights=smoothstep(.55,.8,ns(sp*130.))*smoothstep(.5,.66,cz)*land*(1.-ice)*(.4+.6*ns(sp*400.));lights+=smoothstep(.62,.8,cz)*land*(1.-ice)*.12;vec3 nc=vec3(1.,.74,.36)*lights*2.2*(1.-cl*.75);'+
- 'vec3 pc=dc*day+(nc+(alb*1.5+vec3(.006,.02,.05))*vec3(.5,.66,1.)*(1.-cl*.6)+vec3(.62,.72,.9)*cl*.2)*(1.-day);float fr=pow(1.-max(dot(nn,-rd),0.),4.5);vec3 atm=mix(vec3(1.,.42,.14),vec3(.2,.46,1.),smoothstep(-.05,.3,df));pc=mix(pc,pc+atm*.9,fr*smoothstep(-.3,.15,df));pc+=vec3(.16,.3,.6)*pow(1.-max(dot(nn,-rd),0.),1.6)*max(df,0.)*.22;col=pc;}'+
+ 'if(uTx>.5){vec3 nl=texture2D(uEn,eq(sp)).rgb;nc=nl*nl*vec3(1.,.82,.55)*2.6*(1.-cl*.7);}'+
+ 'vec3 pc=dc*day+(nc+(alb*.5+vec3(.002,.006,.016))*vec3(.5,.66,1.)*(1.-cl*.6)+vec3(.62,.72,.9)*cl*.05)*(1.-day);float fr=pow(1.-max(dot(nn,-rd),0.),4.5);vec3 atm=mix(vec3(1.,.42,.14),vec3(.2,.46,1.),smoothstep(-.05,.3,df));pc=mix(pc,pc+atm*.9,fr*smoothstep(-.3,.15,df));pc+=vec3(.16,.3,.6)*pow(1.-max(dot(nn,-rd),0.),1.6)*max(df,0.)*.22;col=pc;}'+
  'else{float b=dot(uCam,rd);if(b<0.){float dm=sqrt(max(dot(uCam,uCam)-b*b,0.));vec3 pn=normalize(uCam-b*rd);float df=dot(pn,SD);float a=exp(-(dm-10.)*5.5);vec3 atm=mix(vec3(1.,.42,.14),vec3(.28,.55,1.),smoothstep(-.1,.3,df));col+=atm*a*smoothstep(-.4,.1,df)*.95;}}'+
  'col=col/(1.+col*.45);col=pow(col,vec3(.92));col+=(h3(vec3(gl_FragCoord.xy,fract(uTime)*37.))-.5)*.025;gl_FragColor=vec4(col,1.);}';
 /* ---- halka, mumlar, jetonlar ---- */
@@ -5551,11 +5582,12 @@ function build(){
   rng.dust[1]=o.length/11;
   /* mumlar: üç sıra, dıştaki en büyük */
   rng.can=[o.length/11,0];
-  [[15.9,1.2,0],[13.7,.62,1]].forEach(row=>{const r0=row[0],sc=row[1],n=Math.round(6.28319*r0/(.6*sc+.1));let lvl=(rnd()-.5)*.6,tr=0;
-    for(let i=0;i<n;i++){if(i%9===0)tr=(rnd()-.5)*.34;const th=i/n*6.28319,d=(rnd()-.5)*.5+tr-lvl*.05,open=lvl;lvl=Math.max(-1.9,Math.min(1.9,lvl+d));const up=lvl>=open;
-      const lo=Math.min(open,lvl)*sc,hi=Math.max(open,lvl)*sc+.08,wk1=hi+(.12+rnd()*.4)*sc,wk0=lo-(.12+rnd()*.4)*sc;
-      rbox(o,th,r0,(lo+hi)/2,.19*sc+.02,(hi-lo)/2+.05,.09*sc+.015,up?0:1,rnd(),row[2]);
-      rbox(o,th,r0,(wk0+wk1)/2,.014,(wk1-wk0)/2,.014,2,up?0:1,0)}});
+  {const r0=15.4,n=150;let lvl=0,tr=0,vol=.3,left=0;
+    for(let i=0;i<n;i++){if(left--<=0){left=4+Math.floor(rnd()*11);tr=(rnd()-.5)*.55;vol=rnd()<.35?.75:(rnd()<.5?.14:.34)}
+      const th=i/n*6.28319,sc=.75+vol*1.1,d=(rnd()-.5)*vol*1.5+tr*vol*1.6-lvl*.07,open=lvl;lvl=Math.max(-2.6,Math.min(2.6,lvl+d));const up=lvl>=open;
+      const lo=Math.min(open,lvl),hi=Math.max(open,lvl)+.05,wk1=hi+(.06+rnd()*.5)*vol*1.6,wk0=lo-(.06+rnd()*.5)*vol*1.6;
+      rbox(o,th,r0,(lo+hi)/2,.2,(hi-lo)/2+.04,.09,up?0:1,rnd(),0);
+      rbox(o,th,r0,(wk0+wk1)/2,.016,(wk1-wk0)/2,.016,2,up?0:1,0)}}
   rng.can[1]=o.length/11-rng.can[0];
   /* jetonlar ve kuyrukları */
   rng.coin=[o.length/11,0];const Q=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
@@ -5607,7 +5639,7 @@ function draw(t){
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);
   gl.useProgram(BP);gl.bindBuffer(gl.ARRAY_BUFFER,bq);{const l=gl.getAttribLocation(BP,'aQ');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)}
   gl.uniform3fv(BU.uCam,e);gl.uniform3fv(BU.uR,B.r);gl.uniform3fv(BU.uU,B.u);gl.uniform3fv(BU.uF,F);gl.uniform3f(BU.uSun,ssx,ssy,sv);
-  gl.uniform1f(BU.uTan,Math.tan(fov/2));gl.uniform1f(BU.uAsp,asp);gl.uniform1f(BU.uTime,tt);gl.uniform2f(BU.uRes,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,6);
+  gl.uniform1f(BU.uTan,Math.tan(fov/2));gl.uniform1f(BU.uAsp,asp);gl.uniform1f(BU.uTime,tt);if(txAt){txK=Math.min(1,(performance.now()-txAt)/1400)}gl.uniform1f(BU.uTx,txK>.02?1:0);gl.uniform2f(BU.uRes,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,6);
   gl.useProgram(GP);gl.bindBuffer(gl.ARRAY_BUFFER,gb);const at=attrs(GP,44);at('aP',3,0);at('aN',3,12);at('aUV',2,24);at('aI',3,32);
   gl.uniformMatrix4fv(GU.uVP,false,VP);gl.uniform1f(GU.uTime,tt);gl.uniform3fv(GU.uCam,e);gl.uniform3fv(GU.uR,B.r);gl.uniform3fv(GU.uU,B.u);
   gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -5630,7 +5662,7 @@ function sndStart(){try{
     [[55,.5,'sine'],[82.5,.28,'sine'],[110.4,.2,'triangle'],[164.6,.1,'sine'],[220.7,.05,'sine']].forEach(v=>{const o=AC.createOscillator(),g=AC.createGain();o.type=v[2];o.frequency.value=v[0];g.gain.value=v[1];
       const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.05+Math.random()*.12;lg.gain.value=v[1]*.5;l.connect(lg);lg.connect(g.gain);l.start();o.connect(g);g.connect(lp);o.start()});
     const lf=AC.createOscillator(),lfg=AC.createGain();lf.frequency.value=.07;lfg.gain.value=160;lf.connect(lfg);lfg.connect(lp.frequency);lf.start()}
-  if(AC.state==='suspended')AC.resume();MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(.22,AC.currentTime,1.2);sndOn=true}catch(e){}}
+  if(AC.state==='suspended')AC.resume();MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(.1,AC.currentTime,1.2);sndOn=true}catch(e){}}
 function sndStop(){sndOn=false;try{if(MG)MG.gain.setTargetAtTime(0,AC.currentTime,.25)}catch(e){}}
 function tick(){if(!sndOn||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(440,t+.18);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.6)}catch(e){}}
@@ -5638,7 +5670,20 @@ function boom(){if(!sndOn||!AC)return;try{const t=AC.currentTime,o=AC.createOsci
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+2.8);
   const n=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);
   const b=AC.createBufferSource(),f=AC.createBiquadFilter(),ng=AC.createGain();b.buffer=n;f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(300,t+1.8);ng.gain.value=.16;b.connect(f);f.connect(ng);ng.connect(AC.destination);b.start(t)}catch(e){}}
+let MU=null,NB=null,seqT=0,seqI=0,seqN=0;const CH=[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]],PAT=[0,1,2,3,2,1,2,3,0,2,1,3,2,3,1,2];const mf=m=>440*Math.pow(2,(m-69)/12);
+function note(t,f,d,ty,vol,cut){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=ty;o.frequency.value=f;fl.type='lowpass';fl.Q.value=4;fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(180,cut*.22),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MU);o.start(t);o.stop(t+d+.05)}
+function kickd(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(MU);o.start(t);o.stop(t+.3)}
+function hat(t,v){const b=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();b.buffer=NB;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);b.connect(f);f.connect(g);g.connect(MU);b.start(t);b.stop(t+.06)}
+function seq(){if(!sndOn||!AC||!MU)return;const st=60/128/4;while(seqN<AC.currentTime+.3){const i=seqI,s=i%16,c=CH[Math.floor(i/16)%4];note(seqN,mf(c[PAT[s]]+12),st*1.7,'sawtooth',.045,i>=64?4200:2400);if(i>=32&&s%4===3)note(seqN,mf(c[3]+24),st*2.5,'triangle',.03,6000);if(s%2===0)note(seqN,mf(c[0]-24),st*1.9,'square',.075,520);if(i>=16){if(s%4===0)kickd(seqN);if(s%4===2)hat(seqN,.06)}if(i>=48&&s%2===1)hat(seqN,.028);if(i>=64&&(s===4||s===12)){hat(seqN,.12);note(seqN,190,.12,'triangle',.12,1800)}seqI++;seqN+=st}}
+function musStart(){try{if(!AC)return;if(!MU){MU=AC.createGain();MU.connect(AC.destination);NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.1),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}MU.gain.cancelScheduledValues(AC.currentTime);MU.gain.setValueAtTime(.85,AC.currentTime);seqI=0;seqN=AC.currentTime+.06;clearInterval(seqT);seqT=setInterval(seq,70);seq()}catch(e){}}
+function musStop(){clearInterval(seqT);seqT=0;try{if(MU)MU.gain.setTargetAtTime(0,AC.currentTime,.35)}catch(e){}}
+function tyk(){if(!sndOn||!AC||!MU)return;try{hat(AC.currentTime,.035)}catch(e){}}
 function sndBtns(){root.querySelectorAll('.intro-snd').forEach(b=>{b.setAttribute('aria-pressed',sndOn?'true':'false');b.textContent=sndOn?'Sesi kapat':'Sesi aç'})}
+let txAt=0,txK=0;const TX={"pl": [["https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Solarsystemscope_texture_2k_mercury.jpg/960px-Solarsystemscope_texture_2k_mercury.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Solarsystemscope_texture_2k_venus_atmosphere.jpg/960px-Solarsystemscope_texture_2k_venus_atmosphere.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Solarsystemscope_texture_2k_moon.jpg/960px-Solarsystemscope_texture_2k_moon.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Solarsystemscope_texture_2k_mars.jpg/960px-Solarsystemscope_texture_2k_mars.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Solarsystemscope_texture_2k_jupiter.jpg/960px-Solarsystemscope_texture_2k_jupiter.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Solarsystemscope_texture_2k_saturn.jpg/960px-Solarsystemscope_texture_2k_saturn.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Solarsystemscope_texture_2k_uranus.jpg/960px-Solarsystemscope_texture_2k_uranus.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Solarsystemscope_texture_2k_neptune.jpg/960px-Solarsystemscope_texture_2k_neptune.jpg"]], "ed": ["https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg/1920px-Solarsystemscope_texture_2k_earth_daymap.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg/960px-Solarsystemscope_texture_2k_earth_daymap.jpg"], "en": ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Solarsystemscope_texture_2k_earth_nightmap.jpg/1920px-Solarsystemscope_texture_2k_earth_nightmap.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Solarsystemscope_texture_2k_earth_nightmap.jpg/960px-Solarsystemscope_texture_2k_earth_nightmap.jpg"], "ec": ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Solarsystemscope_texture_2k_earth_clouds.jpg/960px-Solarsystemscope_texture_2k_earth_clouds.jpg"], "mw": ["https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Solarsystemscope_texture_8k_stars_milky_way.jpg/1920px-Solarsystemscope_texture_8k_stars_milky_way.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Solarsystemscope_texture_2k_stars_milky_way.jpg/960px-Solarsystemscope_texture_2k_stars_milky_way.jpg"]};
+function ldi(us){return new Promise((ok,no)=>{let k=0;const go=()=>{if(k>=us.length)return no();const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>{k++;go()};im.src=us[k]};go()})}
+function loadTex(){try{Promise.all([Promise.all(TX.pl.map(ldi)),ldi(TX.ed),ldi(TX.en),ldi(TX.ec),ldi(TX.mw)]).then(r=>{try{const c=document.createElement('canvas');c.width=1920;c.height=1920;const x=c.getContext('2d');r[0].forEach((im,i)=>x.drawImage(im,(i%2)*960,Math.floor(i/2)*480,960,480));
+const up=(unit,src,name)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(BU[name],unit)};
+gl.useProgram(BP);up(1,c,'uPl');up(2,r[1],'uEd');up(3,r[2],'uEn');up(4,r[3],'uEc');up(5,r[4],'uMw');gl.activeTexture(gl.TEXTURE0);if(gl.getError()){return}txAt=performance.now();root.classList.add('tex');kick()}catch(e){try{console.warn('tex',e&&e.message)}catch(_){}}}).catch(()=>{})}catch(e){}}
 function prog(vs,fs){const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'sh');return s};
   const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,vs));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(P)||'link');return P}
 CT.intro={init(el){
@@ -5648,7 +5693,7 @@ CT.intro={init(el){
     gl=cv.getContext('webgl',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');if(!gl)return false;
     const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!hp||!hp.precision)return false;
     BP=prog(BVS,BFS);GP=prog(GVS,GFS);
-    ['uCam','uR','uU','uF','uSun','uTan','uAsp','uTime','uRes'].forEach(n=>BU[n]=gl.getUniformLocation(BP,n));
+    ['uCam','uR','uU','uF','uSun','uTan','uAsp','uTime','uRes','uTx','uPl','uEd','uEn','uEc','uMw'].forEach(n=>BU[n]=gl.getUniformLocation(BP,n));
     ['uVP','uTime','uCam','uR','uU','uTex'].forEach(n=>GU[n]=gl.getUniformLocation(GP,n));
     bq=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
     gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,build(),gl.STATIC_DRAW);
@@ -5658,7 +5703,7 @@ CT.intro={init(el){
     gl.depthFunc(gl.LEQUAL);
     const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion:reduce)'):null;still=!!(mq&&mq.matches);
     if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{still=e.matches;kick()});
-    size();measure();ps=p;
+    size();measure();ps=p;loadTex();
     window.addEventListener('resize',()=>{size();measure();kick()});
     window.addEventListener('scroll',()=>{if(!vis)return;measure();kick()},{passive:true});
     stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
@@ -5666,7 +5711,9 @@ CT.intro={init(el){
     document.addEventListener('visibilitychange',kick);
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vis=false});
     if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();measure();kick()}}),{threshold:0}).observe(root);else vis=true;
-    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();sndBtns();try{if(vd){vd.muted=false;vd.volume=.4}}catch(e){}}try{if(vd){vd.currentTime=24.5;vd.playbackRate=1.7}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,12800));[200,2300,4400,6500].forEach(d=>tm.push(setTimeout(tick,d+300)));tm.push(setTimeout(boom,8700))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}try{const om=document.createElement('div');om.className='om';om.id='orbMenu';om.setAttribute('role','dialog');om.setAttribute('aria-label','Menü');om.innerHTML='<button type="button" class="om-x">Kapat</button><a class="om-sun" href="#ana"><i></i><span class="sun-mark"><i></i></span><small>Ana sayfa</small></a><nav class="om-row">'+[['altcoin','Altcoinler','60 coin, sektörler','ven'],['akademi','Akademi','1.006 ders','ear'],['videolar','Videolar','YouTube','mon'],['yontem','Yöntem','Nasıl ölçüyorum','mar'],['ekonomi','Ekonomi','Faiz ve enflasyon','jup'],['piyasa','Piyasa','Fiyatlar ve dominans','sat'],['uyelik','Üyelik','Ne açık, ne gelecek','ura'],['haberler','Haberler','Gündem ve takvim','nep']].map((m,i)=>'<a href="#'+m[0]+'" style="--i:'+i+'"><i class="pl '+m[3]+'"></i><b>'+m[1]+'</b><small>'+m[2]+'</small></a>').join('')+'</nav>';document.body.appendChild(om);const mb=root.querySelector('.intro-menu');const oc=v=>{om.classList.toggle('on',v);document.documentElement.classList.toggle('om-open',v);if(v)om.querySelector('.om-x').focus();else if(mb)mb.focus()};if(mb)mb.addEventListener('click',()=>oc(true));om.querySelector('.om-x').addEventListener('click',()=>oc(false));om.addEventListener('click',e=>{if(e.target.closest('a'))oc(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&om.classList.contains('on'))oc(false)})}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
+    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}sndStop();musStop();tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();musStart()}try{if(vd){vd.currentTime=24.5;vd.playbackRate=1.6}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,20600));
+root.querySelectorAll('.gate-card').forEach(cd=>{const m=cd.querySelector('.gate-mail');if(!m)return;const tx=(m.getAttribute('data-t')||'').replace(/\\n/g,'\n'),d0=(parseFloat(cd.style.getPropertyValue('--d'))||0)*1000+350,stp=Math.max(9,Math.min(26,1500/Math.max(tx.length,1)));m.textContent='';
+for(let k=1;k<=tx.length;k++)tm.push(setTimeout(()=>{m.textContent=tx.slice(0,k);if(k%3===0)tyk()},d0+k*stp))});tm.push(setTimeout(boom,16200))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}try{const om=document.createElement('div');om.className='om';om.id='orbMenu';om.setAttribute('role','dialog');om.setAttribute('aria-label','Menü');om.innerHTML='<button type="button" class="om-x">Kapat</button><a class="om-sun" href="#ana"><i></i><span class="sun-mark"><i></i></span><small>Ana sayfa</small></a><nav class="om-row">'+[['akademi','Akademi','1.006 ders','ear'],['videolar','Videolar','YouTube','mon'],['piyasa','Piyasa','Fiyatlar ve dominans','sat'],['haberler','Haberler','Gündem ve takvim','jup'],['uyelik','Üyelik','Ne açık, ne gelecek','ura'],['yontem','Yöntem','Nasıl ölçüyorum','mar']].map((m,i)=>'<a href="#'+m[0]+'" style="--i:'+i+'"><i class="pl '+m[3]+'"></i><b>'+m[1]+'</b><small>'+m[2]+'</small></a>').join('')+'</nav>';document.body.appendChild(om);const mb=root.querySelector('.intro-menu');const oc=v=>{om.classList.toggle('on',v);document.documentElement.classList.toggle('om-open',v);if(v)om.querySelector('.om-x').focus();else if(mb)mb.focus()};if(mb)mb.addEventListener('click',()=>oc(true));om.querySelector('.om-x').addEventListener('click',()=>oc(false));om.addEventListener('click',e=>{if(e.target.closest('a'))oc(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&om.classList.contains('on'))oc(false)})}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
 const el=document.getElementById('intro');if(el&&CT.intro.init(el)!==true)el.classList.add('nogl');
 }
 
