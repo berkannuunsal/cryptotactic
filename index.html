@@ -889,16 +889,26 @@ canvas#world{display:none}
 input,select,textarea{color:var(--ink)}
 .sec.open :is(h1,h3,p,.tag,span,b){text-shadow:none}
 
+.nav-news{position:relative}
+nav.main .nav-news{color:var(--gold)}
+nav.main .nav-news::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--gold);vertical-align:middle}
+nav.tabs .nav-news{color:var(--gold)}
+#pulse{scroll-margin-top:calc(var(--top) + 8px)}
+
 /* ---------- giriş: kaydırdıkça mumlardan kurulu şehrin içinden geçen sahne ---------- */
-.intro{position:relative;z-index:1;height:440vh;background:#070508}
+.intro{position:relative;z-index:1;height:460vh;background:#040408}
 .intro-stage{position:sticky;top:var(--top);height:calc(100vh - var(--top) - var(--tick) - var(--tabs));overflow:hidden;
   background:#08060a}
 .intro-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .intro-shade{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 90% at 60% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(6,4,6,.62) 0%,rgba(6,4,6,.2) 36%,rgba(6,4,6,0) 60%),linear-gradient(180deg,rgba(6,4,6,.35) 0%,rgba(6,4,6,0) 18%,rgba(6,4,6,0) 74%,rgba(10,9,14,.95) 100%)}
+  background:linear-gradient(90deg,rgba(4,4,8,.6) 0%,rgba(4,4,8,.18) 38%,rgba(4,4,8,0) 60%),linear-gradient(180deg,rgba(4,4,8,.3) 0%,rgba(4,4,8,0) 16%,rgba(4,4,8,0) 76%,rgba(10,9,14,.95) 100%)}
 .intro-hud{position:absolute;left:var(--edge);right:var(--edge);top:var(--s4);display:flex;justify-content:space-between;align-items:baseline;
   font:500 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,240,214,.82)}
 .intro-brand{text-transform:none}
+.intro-hud{align-items:center}
+.intro-news{margin-left:auto;margin-right:var(--s4);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid rgba(255,240,214,.5);color:#fff;text-decoration:none;background:rgba(7,5,8,.4);transition:background .14s,border-color .14s}
+.intro-news::before{content:"";width:7px;height:7px;border-radius:50%;background:#E3C27A}
+.intro-news:hover{background:rgba(227,194,122,.18);border-color:#E3C27A}
 .intro-count>b{font-weight:500;color:#fff}
 .intro-ch{position:absolute;left:var(--edge);bottom:16%;max-width:min(860px,calc(100% - 2*var(--edge)));opacity:0;visibility:hidden;will-change:opacity,transform}
 .intro-ch:first-of-type{opacity:1;visibility:visible}
@@ -908,20 +918,27 @@ input,select,textarea{color:var(--ink)}
 .intro-acts>.btn:not(.gold){color:#fff;border-color:rgba(255,255,255,.6);background:rgba(7,5,8,.35)}
 .intro-bar{position:absolute;left:var(--edge);right:var(--edge);bottom:var(--s4);height:2px;background:rgba(255,240,214,.22)}
 .intro-bar>i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
-.intro-scroll{position:absolute;right:var(--edge);bottom:calc(var(--s4) + 14px);font:500 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,240,214,.8)}
-.intro-scroll::after{content:"";display:inline-block;width:1px;height:22px;margin-left:10px;vertical-align:middle;background:rgba(255,240,214,.8);animation:introHint 1.8s ease-in-out infinite}
-@keyframes introHint{0%,100%{transform:scaleY(.35);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}}
 /* WebGL yoksa: kısa, sabit başlık */
 .intro.nogl{height:auto}
 .intro.nogl .intro-stage{position:relative;top:0;height:auto;padding:var(--s6) 0 var(--s5)}
-.intro.nogl canvas,.intro.nogl .intro-bar,.intro.nogl .intro-scroll,.intro.nogl .intro-hud{display:none}
+.intro.nogl canvas,.intro.nogl .intro-bar,.intro.nogl .intro-hud{display:none}
 .intro.nogl .intro-ch{position:relative;left:auto;bottom:auto;margin:0 var(--edge) var(--s5);opacity:1!important;visibility:visible!important;transform:none!important}
 @media (max-width:900px){
   .intro{height:380vh}
   .intro-ch{bottom:13%}
   .intro-shade{background:linear-gradient(180deg,rgba(7,5,8,.45) 0%,rgba(7,5,8,0) 20%,rgba(7,5,8,.1) 45%,rgba(7,5,8,.78) 100%)}
 }
-@media (prefers-reduced-motion:reduce){.intro-scroll::after{animation:none}}
+
+
+/* gezegenlerin üstündeki tıklanabilir etiketler */
+.intro-pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-right:12px;color:#fff;text-decoration:none;opacity:0;visibility:hidden;will-change:transform,opacity;transition:opacity .25s}
+.intro-pin>i{position:relative;flex:none;width:26px;height:26px;border:1px solid rgba(255,255,255,.75);border-radius:50%;transition:transform .2s,border-color .2s}
+.intro-pin>i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#E3C27A}
+.intro-pin>span{font:500 13px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.intro-pin small{display:block;margin-top:3px;font:400 11px/1.2 var(--f-text);letter-spacing:0;text-transform:none;color:rgba(255,244,226,.75)}
+.intro-pin:hover>i,.intro-pin:focus-visible>i{transform:scale(1.25);border-color:#E3C27A}
+.intro.nogl .intro-pin{display:none}
+@media (max-width:900px){.intro-pin small{display:none}.intro-pin>span{font-size:11px}}
 
 </style>
 </head>
@@ -950,6 +967,7 @@ input,select,textarea{color:var(--ink)}
       <a href="#akademi" data-v="akademi">Akademi</a>
       <a href="#videolar" data-v="videolar">Videolar</a>
       <a href="#piyasa" data-v="piyasa">Piyasa</a>
+      <a href="#haberler" data-n="haberler" class="nav-news">Haberler</a>
       <a href="#uyelik" data-v="uyelik">Üyelik</a>
       <a href="#yontem" data-v="yontem">Yöntem</a>
     </nav>
@@ -978,27 +996,32 @@ input,select,textarea{color:var(--ink)}
       <div class="intro-shade" aria-hidden="true"></div>
       <div class="intro-hud">
         <span class="intro-brand">CRYPTOTACTIC</span>
+        <a class="intro-news" href="#haberler">Haberler</a>
         <span class="intro-count num"><b id="introNo">01</b> / 04</span>
       </div>
       <div class="intro-ch">
-        <h2 class="intro-t">Teknik analizi<br>sırayla öğren</h2>
-        <p>1.006 ders, 8 aşama. İlk 149 ders herkese açık.</p>
+        <h2 class="intro-t">Tahmin etme.<br>Okumayı öğren.</h2>
+        <p>Teknik analiz, temel analiz ve piyasa yapısı tek yerde: 1.006 ders, 8 aşama. İlk 149 ders herkese açık.</p>
       </div>
       <div class="intro-ch">
-        <h2 class="intro-t">Önce mumu oku</h2>
-        <p>Buradaki her kule bir mum. Gövde açılış ile kapanışı, fitil en yüksek ile en düşük fiyatı gösterir. İlk aşama bununla başlıyor.</p>
+        <h2 class="intro-t">Her mum<br>bir karar</h2>
+        <p>Halkadaki her çubuk bir mum. Gövde açılış ile kapanışı, fitil en yüksek ile en düşük fiyatı gösterir. Grafiği okumak buradan başlar.</p>
       </div>
       <div class="intro-ch">
-        <h2 class="intro-t">Sonra yapıyı gör</h2>
-        <p>Trend, destek, direnç, formasyon. Mumlar yan yana gelince çıkan yapıyı aşama aşama anlatıyorum.</p>
+        <h2 class="intro-t">Fiyatın arkasındaki<br>ekonomi</h2>
+        <p>Faiz, enflasyon, arz, ETF akışları. Grafiğin neden hareket ettiğini anlamak için temel analizi de aynı sırayla anlatıyorum.</p>
       </div>
       <div class="intro-ch">
-        <h2 class="intro-t">Hangi yöntem tuttu,<br>hangisi tutmadı</h2>
-        <p>Test kurabildiğim her yöntemin geçmiş verideki sonucunu dersin üstüne yazıyorum.</p>
-        <p class="intro-acts"><a class="btn gold" href="#akademi">Akademiye gir</a><a class="btn" href="#piyasa">Piyasaya bak</a></p>
+        <h2 class="intro-t">Ezber yok,<br>kanıt var</h2>
+        <p>Test kurabildiğim her yöntemi geçmiş veride test ediyorum. Tutmayanı da yazıyorum.</p>
+        <p class="intro-acts"><a class="btn gold" href="#akademi">Akademiye gir</a><a class="btn" href="#haberler">Haberlere git</a></p>
       </div>
+      <a class="intro-pin" data-p="0,11.2,0" data-r="0" href="#akademi"><i></i><span>Akademi<small>1.006 ders</small></span></a>
+      <a class="intro-pin" data-p="-150,46,-250" data-r="1" href="#piyasa"><i></i><span>Piyasa<small>Fiyatlar ve dominans</small></span></a>
+      <a class="intro-pin" data-p="27,7,-13" data-r="1" href="#videolar"><i></i><span>Videolar<small>YouTube</small></span></a>
+      <a class="intro-pin" data-p="-70,-30,-120" data-r="1" href="#ekonomi"><i></i><span>Ekonomi<small>Faiz ve enflasyon</small></span></a>
+      <a class="intro-pin" data-p="95,-22,70" data-r="1" href="#yontem"><i></i><span>Yöntem<small>Nasıl ölçüyorum</small></span></a>
       <div class="intro-bar" aria-hidden="true"><i></i></div>
-      <p class="intro-scroll" aria-hidden="true">Kaydır</p>
     </div>
   </section>
   <section id="show" class="show" aria-labelledby="showT">
@@ -1036,7 +1059,7 @@ input,select,textarea{color:var(--ink)}
   <section id="pulse" class="sec solid" aria-labelledby="pulseH">
     <div class="wrap">
       <div class="a7 head">
-        <p class="tag"><b>/</b> GÜNDEM</p>
+        <p class="tag"><b>/</b> HABERLER</p>
         <h2 id="pulseH">Bugün piyasada ne konuşuluyor?</h2>
         <p class="small num" id="pulseAt"></p>
       </div>
@@ -1665,7 +1688,7 @@ input,select,textarea{color:var(--ink)}
   <a href="#akademi" data-v="akademi">Akademi</a>
   <a href="#videolar" data-v="videolar">Videolar</a>
   <a href="#piyasa" data-v="piyasa">Piyasa</a>
-  <a href="#uyelik" data-v="uyelik">Üyelik</a>
+  <a href="#haberler" data-n="haberler" class="nav-news">Haberler</a>
 </nav>
 
 <div id="moment" hidden></div>
@@ -5116,7 +5139,10 @@ function route(first){
     const sec=$('v-'+view),hd=sec&&sec.querySelector('h1');
     if(hd){hd.setAttribute('tabindex','-1');try{hd.focus({preventScroll:true})}catch(e){}}}
   /* sonra dünya */
-  if(changed){W('setView',view);W('setScroll',0);lastF=0;W('setFocusStage',view==='akademi'?openIdx:-1);pushEvidence()}}
+  if(changed){W('setView',view);W('setScroll',0);lastF=0;W('setFocusStage',view==='akademi'?openIdx:-1);pushEvidence()}
+  if(h==='haberler'){const go=()=>{const el=$('pulse');if(el)window.scrollTo(0,el.getBoundingClientRect().top+(window.scrollY||0)-70)};go();setTimeout(go,120)}
+  document.querySelectorAll('[data-n="haberler"]').forEach(a=>{if(h==='haberler')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='haberler')document.querySelectorAll('[data-v="ana"]').forEach(a=>a.removeAttribute('aria-current'))}
 
 /* ================= canlı bağlantılar ================= */
 function parse(result){let p=result&&result.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}return p&&typeof p==='object'?p:null}
@@ -5273,115 +5299,178 @@ if(CT.game&&typeof CT.game.init==='function')step(()=>CT.game.init());
 connect().catch(()=>{});
 }
 
-/* intro.js — CT.intro: ana sayfanın girişi. Kaydırdıkça kamera, mumlardan kurulmuş bir şehrin içinden geçer.
-   Her kule bir mum: gövde kutu, fitil ince direk. Yükselen mumlar altın, düşenler kor rengi; aralarından ışık çizgileri akar.
-   Ham WebGL, kütüphane yok. WebGL yoksa bölüm kısa ve sabit bir başlığa döner. Görünmüyorken ve sekme gizliyken kare üretmez;
-   azaltılmış harekette yalnız kaydırınca çizer. Kendi kendini kurar (#intro varsa). */
+/* intro.js — CT.intro: ana sayfanın girişi. Uzayda bir gezegen, çevresinde mum çubuklarından kurulu bir halka.
+   Kaydırdıkça kamera uzaktan gezegene yaklaşır, halkadaki mumların yanından geçer, gündüz tarafına çıkar.
+   Arkada yıldızlar, bulutsu, bir gaz devi, bir ay ve uzak gezegenler var; aralarından coin kısaltmalı jetonlar kuyruklu yıldız gibi geçer.
+   Ham WebGL, kütüphane yok. Gezegenler ve gök tek bir tam ekran gölgelendiricide ışın-küre kesişimiyle çizilir.
+   WebGL yoksa bölüm kısa, sabit bir başlığa döner. Görünmüyorken kare üretmez; azaltılmış harekette yalnız kaydırınca çizer. */
 {
 const CT=window.CT=window.CT||{};
-const SKY='vec3 sky(vec3 d){vec3 sd=normalize(vec3(0.,.085,-1.));float sa=max(dot(d,sd),0.);float up=clamp(d.y,0.,1.);'+
- 'vec3 c=mix(vec3(.62,.27,.09),vec3(.035,.022,.035),pow(up,.42));c=mix(c,vec3(.95,.5,.18),pow(sa,5.)*.75);c+=vec3(1.,.74,.42)*pow(sa,64.)*.6;'+
- 'c+=vec3(1.,.93,.8)*smoothstep(.9984,.9997,sa)*1.3;return c;}';
-const VS='attribute vec3 aP;attribute vec3 aN;attribute vec2 aUV;attribute vec3 aI;uniform mat4 uVP;uniform mediump float uTime;uniform vec3 uCam;varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying float vD;varying vec3 vW;'+
- 'void main(){vec3 p=aP;if(aI.x>2.5&&aI.x<3.5){float sp=(9.+aI.y*9.)*aI.z;p.z=mod(p.z+uTime*sp+aI.y*170.,170.)-150.;}vN=aN;vUV=aUV;vI=aI;vW=p;vD=distance(p,uCam);gl_Position=uVP*vec4(p,1.);}';
-const FS='precision highp float;varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying float vD;varying vec3 vW;uniform vec2 uRes;uniform mediump float uTime;uniform vec3 uCam;'+
- 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+SKY+
- 'void main(){float k=vI.x;vec3 V=normalize(uCam-vW);vec3 sd=normalize(vec3(0.,.085,-1.));vec3 c;'+
- /* gök */
- 'if(k>4.5){c=sky(-V);}else{'+
- 'vec3 fogC=sky(normalize(vec3(-V.x,max(-V.y,.0)*.35+.03,-V.z)));float dens=.0115*(1.+1.6*exp(-max(vW.y,0.)*.22));float fog=1.-exp(-vD*dens);'+
- /* yol: koyu ıslak asfalt, güneş yansıması, şerit çizgisi */
- 'if(k>3.5){vec3 R=reflect(-V,vec3(0.,1.,0.));float rough=h(floor(vW.xz*7.))*.5+.5;float sp=pow(max(dot(R,sd),0.),140.)*1.0+pow(max(dot(R,sd),0.),14.)*.1;'+
- 'float road=smoothstep(3.1,2.7,abs(vW.x));c=mix(vec3(.022,.016,.014),vec3(.03,.024,.022),road)*(.7+.3*rough);c+=sky(R)*.16*road*rough;c+=vec3(1.,.72,.4)*sp*(.35+.65*road);'+
- 'float dash=step(.5,fract(vW.z*.22))*smoothstep(.07,.03,abs(vW.x))*road;c+=vec3(.5,.4,.3)*dash*.35;float curb=smoothstep(.09,.02,abs(abs(vW.x)-2.75));c+=vec3(.25,.16,.1)*curb*.25;}'+
- /* araç ışıkları */
- 'else if(k>2.5){vec3 lc=vI.z>0.?vec3(1.,.9,.72):vec3(1.,.16,.08);c=lc*1.6;fog*=.5;gl_FragColor=vec4(mix(c,fogC,fog),smoothstep(3.,11.,vD));return;}'+
- /* kaide ve fitil direği */
- 'else if(k>1.5){float fr=pow(1.-max(dot(vN,V),0.),3.);c=vec3(.016,.012,.011)+fogC*fr*.18;c*=mix(.5,1.,smoothstep(0.,2.5,vW.y));if(vI.z>.5){c+=(vI.y<.5?vec3(1.,.72,.3):vec3(1.,.25,.12))*(.5+.5*sin(uTime*2.+vW.x))*1.4;}}'+
- /* gövde: cam cephe, ince pencereler */
- 'else{vec2 g=vec2(vUV.x/.30,vUV.y/.38);vec2 id=floor(g);vec2 f=fract(g);float sd1=vI.y;float r=h(id+sd1*57.3);float flr=step(.22,h(vec2(id.y*1.7,sd1*91.)));'+
- 'float lit=step(.58,r)*flr;float mask=smoothstep(.10,.18,f.x)*smoothstep(.90,.82,f.x)*smoothstep(.18,.30,f.y)*smoothstep(.86,.74,f.y)*step(abs(vN.y),.5);'+
- 'vec3 warm=k<.5?mix(vec3(1.,.66,.28),vec3(1.,.9,.68),h(id+3.1)):mix(vec3(1.,.36,.16),vec3(1.,.62,.36),h(id+3.1));vec3 wc=warm*(.35+1.1*h(id+9.7))*(.9+.1*sin(uTime*.9+r*50.));'+
- 'float fr=pow(1.-max(dot(vN,V),0.),3.);vec3 R=reflect(-V,vN);float sr=pow(max(dot(R,sd),0.),28.);'+
- 'vec3 base=vec3(.02,.014,.012)+sky(R)*(.05+fr*.34)+vec3(1.,.72,.4)*sr*.7;base+=vec3(.035,.026,.02)*mask*(1.-lit);'+
- 'vec3 near=base+wc*mask*lit*1.25;vec3 far=base+warm*.21*flr*step(abs(vN.y),.5);float lod=smoothstep(26.,90.,vD);c=mix(near,far,lod);'+
- 'if(vN.y>.5)c=vec3(.012,.009,.009)+fogC*.05;c*=mix(.55,1.,smoothstep(0.,3.,vW.y));}'+
- 'c=mix(c,fogC,fog);}'+
- 'c=c/(1.+c*.35);c+=(h(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.03;gl_FragColor=vec4(c,1.);}';
-let root=null,stage=null,cv=null,gl=null,prog=null,U={},count=0,W=0,H=0,dpr=1,vis=false,raf=0,still=false,p=0,ps=0,mx=0,my=0,tmx=0,tmy=0,t0=0,chs=[],noEl=null;
-let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const SUN=[.842,.198,-.502];
+const COMMON='precision highp float;const vec3 SD=vec3(.842,.198,-.502);'+
+ 'float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}'+
+ 'float ns(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}'+
+ 'float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}'+
+ 'float sph(vec3 ro,vec3 rd,vec3 c,float r){vec3 o=ro-c;float b=dot(o,rd);float h=b*b-(dot(o,o)-r*r);if(h<0.||b>0.)return -1.;return -b-sqrt(h);}';
+/* ---- gök ve gezegenler ---- */
+const BVS='attribute vec2 aQ;varying vec2 vQ;void main(){vQ=aQ;gl_Position=vec4(aQ,0.,1.);}';
+const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float uTan,uAsp,uTime;uniform vec2 uRes;'+
+ 'float stars(vec3 rd,float S,float th){vec3 p=rd*S;vec3 i=floor(p);vec3 f=fract(p)-.5;float r=h3(i);vec3 o=(vec3(h3(i+1.3),h3(i+2.7),h3(i+4.1))-.5)*.6;float d=length(f-o);return smoothstep(.07,0.,d)*step(th,r)*(.35+r*r);}'+
+ 'void main(){vec3 rd=normalize(uF+vQ.x*uTan*uAsp*uR+vQ.y*uTan*uU);vec3 col=vec3(0.);'+
+ /* yıldızlar ve bulutsu */
+ 'float st=stars(rd,70.,.80)+stars(rd,140.,.72)*.7+stars(rd,260.,.6)*.45;float tw=.8+.2*sin(uTime*1.7+rd.x*90.+rd.y*70.);col+=mix(vec3(.75,.85,1.),vec3(1.,.86,.7),h3(floor(rd*140.)))*st*tw*1.5;'+
+ 'float n=fbm(rd*2.1+3.);float n2=fbm(rd*4.3-7.);float band=pow(1.-abs(dot(rd,normalize(vec3(.35,.8,.25)))),4.);'+
+ 'col+=(vec3(.07,.06,.19)*n*n*1.3+vec3(.42,.2,.07)*n2*n2*n+vec3(.04,.16,.2)*pow(n2,3.))*(.3+band*2.2);col+=vec3(.5,.45,.6)*band*band*fbm(rd*30.)*.08;'+
+ /* güneş */
+ 'float s=max(dot(rd,SD),0.);col+=vec3(1.,.9,.74)*(smoothstep(.99988,.99996,s)*5.+pow(s,3000.)*1.4+pow(s,200.)*.3+pow(s,16.)*.07);'+
+ 'vec2 dq=vQ-uSun.xy;col+=vec3(1.,.74,.44)*exp(-abs(dq.y)*110.)*exp(-abs(dq.x)*2.4)*.45*uSun.z;'+
+ /* uzak gezegenler: gaz devi (halkalı), ay, kızıl gezegen, buz gezegeni */
+ 'float tb=1e9;vec3 bc=vec3(0.);float t;'+
+ 't=sph(uCam,rd,vec3(-150.,46.,-250.),42.);if(t>0.&&t<tb){tb=t;vec3 p=uCam+t*rd;vec3 nn=normalize(p-vec3(-150.,46.,-250.));float df=max(dot(nn,SD),0.);float y=nn.y*7.+fbm(nn*vec3(2.,9.,2.))*1.6;'+
+ 'vec3 a=mix(vec3(.62,.44,.26),vec3(.86,.72,.5),.5+.5*sin(y*3.));a=mix(a,vec3(.5,.26,.14),smoothstep(.55,.9,ns(vec3(y*2.,nn.x*3.,nn.z*3.))));bc=a*(df*1.1+.012)+vec3(.9,.6,.35)*pow(1.-max(dot(nn,-rd),0.),4.)*df*.5;}'+
+ 't=sph(uCam,rd,vec3(27.,7.,-13.),1.9);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(27.,7.,-13.));float df=max(dot(nn,SD),0.);float cr=fbm(nn*5.)*.6+fbm(nn*17.)*.4;bc=vec3(.5,.48,.46)*(.45+cr*.8)*(df*1.3+.05)+vec3(.2,.3,.5)*pow(1.-max(dot(nn,-rd),0.),2.)*.12;}'+
+ 't=sph(uCam,rd,vec3(95.,-22.,70.),7.);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(95.,-22.,70.));float df=max(dot(nn,SD),0.);bc=mix(vec3(.55,.2,.1),vec3(.8,.42,.22),fbm(nn*4.))*(df*1.2+.01)+vec3(1.,.5,.3)*pow(1.-max(dot(nn,-rd),0.),4.)*df*.4;}'+
+ 't=sph(uCam,rd,vec3(-70.,-30.,-120.),9.);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-vec3(-70.,-30.,-120.));float df=max(dot(nn,SD),0.);bc=mix(vec3(.3,.5,.62),vec3(.75,.88,.95),fbm(nn*3.+2.))*(df*1.1+.01)+vec3(.5,.8,1.)*pow(1.-max(dot(nn,-rd),0.),3.)*df*.5;}'+
+ /* gaz devinin halkası */
+ '{vec3 gc=vec3(-150.,46.,-250.);vec3 rn=normalize(vec3(.25,1.,.12));float dn=dot(rd,rn);if(abs(dn)>1e-4){float tr=dot(gc-uCam,rn)/dn;if(tr>0.&&tr<tb){vec3 p=uCam+tr*rd-gc;float rr=length(p);if(rr>52.&&rr<86.){float bd=.5+.5*sin(rr*1.9)+.3*sin(rr*7.1);float a=smoothstep(52.,55.,rr)*smoothstep(86.,80.,rr)*clamp(bd,.1,1.)*.5;if(tb<1e8){}col=mix(col,vec3(.8,.68,.5)*.55,a);if(tb<1e8)bc=mix(bc,vec3(.8,.68,.5)*.55,a);}}}}'+
+ 'if(tb<1e8)col=bc;'+
+ /* ana gezegen */
+ 'float tp=sph(uCam,rd,vec3(0.),10.);if(tp>0.){vec3 nn=normalize(uCam+tp*rd);float df=dot(nn,SD);float day=smoothstep(-.12,.26,df);float ca=cos(uTime*.008),sa=sin(uTime*.008);vec3 sp=vec3(nn.x*ca-nn.z*sa,nn.y,nn.x*sa+nn.z*ca);'+
+ 'float land=smoothstep(.47,.55,fbm(sp*2.3));vec3 alb=mix(vec3(.012,.045,.10),mix(vec3(.11,.09,.06),vec3(.045,.085,.045),fbm(sp*6.)),land);'+
+ 'float cl=smoothstep(.5,.76,fbm(sp*4.+vec3(0.,uTime*.003,0.)+fbm(sp*9.)*.45));vec3 dc=alb*(.02+max(df,0.)*1.6);vec3 hv=normalize(SD-rd);dc+=vec3(1.,.9,.72)*pow(max(dot(nn,hv),0.),70.)*(1.-land)*.7;dc=mix(dc,vec3(.92,.93,.95)*(.03+max(df,0.)*1.35),cl*.85);'+
+ 'float cz=fbm(sp*8.+11.);float lights=smoothstep(.52,.78,ns(sp*46.))*smoothstep(.44,.58,cz)*land*(.45+.55*ns(sp*170.));vec3 nc=vec3(1.,.7,.3)*lights*1.9*(1.-cl*.75);'+
+ 'vec3 pc=dc*day+nc*(1.-day);float fr=pow(1.-max(dot(nn,-rd),0.),3.);vec3 atm=mix(vec3(1.,.42,.14),vec3(.24,.5,1.),smoothstep(-.05,.35,df));pc+=atm*fr*smoothstep(-.35,.15,df)*1.25;pc+=vec3(1.,.4,.12)*exp(-abs(df)*14.)*.1;col=pc;}'+
+ 'else{float b=dot(uCam,rd);if(b<0.){float dm=sqrt(max(dot(uCam,uCam)-b*b,0.));vec3 pn=normalize(uCam-b*rd);float df=dot(pn,SD);float a=exp(-(dm-10.)*2.4);vec3 atm=mix(vec3(1.,.42,.14),vec3(.28,.55,1.),smoothstep(-.1,.3,df));col+=atm*a*smoothstep(-.4,.1,df)*.95;}}'+
+ 'col=col/(1.+col*.45);col=pow(col,vec3(.92));col+=(h3(vec3(gl_FragCoord.xy,fract(uTime)*37.))-.5)*.025;gl_FragColor=vec4(col,1.);}';
+/* ---- halka, mumlar, jetonlar ---- */
+const GVS='attribute vec3 aP;attribute vec3 aN;attribute vec2 aUV;attribute vec3 aI;uniform mat4 uVP;uniform highp float uTime;uniform highp vec3 uCam;uniform vec3 uR,uU;uniform vec3 uTint[8];'+
+ 'varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying vec3 vW;varying vec3 vT;'+
+ 'void main(){vec3 p=aP;vT=vec3(1.);if(aI.x>5.5){float T=16.;float t=mod(uTime+aI.y*T,T);vec3 c=aP+aN*t;vec3 vd=normalize(aN);vT=uTint[int(aI.z+.5)];'+
+ 'if(aI.x<6.5){p=c+(uR*aUV.x+uU*aUV.y)*.42;}else{vec3 sd=normalize(cross(vd,c-uCam));p=c-vd*(aUV.x*.5+.5)*length(aN)*1.25+sd*aUV.y*.085;}}'+
+ 'vN=aN;vUV=aUV;vI=aI;vW=p;gl_Position=uVP*vec4(p,1.);}';
+const GFS=COMMON+'varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying vec3 vW;varying vec3 vT;uniform vec3 uCam;uniform float uTime;uniform sampler2D uTex;'+
+ 'void main(){float k=vI.x;vec3 rd=normalize(vW-uCam);float dist=length(vW-uCam);float tp=sph(uCam,rd,vec3(0.),10.);if(tp>0.&&tp<dist)discard;'+
+ 'float sb=dot(vW,SD);float sh=sb*sb-(dot(vW,vW)-100.);float lit=1.-smoothstep(0.,7.,sh)*step(sb,0.);vec3 V=-rd;'+
+ /* jeton */
+ 'if(k>5.5&&k<6.5){float spin=cos(uTime*(.8+vI.y*1.6)+vI.y*20.);float aw=max(abs(spin),.14);vec2 cq=vec2(vUV.x/aw,vUV.y);float r=length(cq);float gl=exp(-length(vUV)*3.2)*.55;'+
+ 'if(r<.6){float ix=floor(vI.z+.5);vec2 cell=vec2(mod(ix,4.),floor(ix/4.));vec2 uv=cq/.6*.5+.5;vec4 tx=texture2D(uTex,(cell+vec2(uv.x,1.-uv.y))/vec2(4.,2.));float sw=pow(max(1.-abs(cq.x*.8+cq.y*.5-spin*.9),0.),6.);vec3 c=tx.rgb*(.55+.55*spin*spin)*(.35+.65*lit)+vec3(1.,.95,.85)*sw*.5*lit+vT*.12;gl_FragColor=vec4(c,1.);}'+
+ 'else{gl_FragColor=vec4(vT*gl,0.);}return;}'+
+ /* kuyruk */
+ 'if(k>6.5&&k<7.5){float f=1.-(vUV.x*.5+.5);float a=f*f*(1.-abs(vUV.y));gl_FragColor=vec4(mix(vT,vec3(1.,.95,.85),f*f*f)*a*1.1,0.);return;}'+
+ /* halka tozu */
+ 'if(k>7.5){float r=length(vW);float bd=.55+.45*sin(r*9.)+.25*sin(r*31.)+.2*(h3(vec3(floor(r*22.),0.,0.))-.5);float a=smoothstep(12.2,12.9,r)*smoothstep(19.2,17.6,r)*clamp(bd,.05,1.)*.26;vec3 c=mix(vec3(.75,.62,.45),vec3(.55,.6,.7),h3(vec3(floor(r*6.),1.,0.)))*(.04+lit*.9);gl_FragColor=vec4(c*a,a);return;}'+
+ /* fitil */
+ 'if(k>1.5){vec3 tone=vI.y<.5?vec3(1.,.74,.32):vec3(1.,.3,.17);gl_FragColor=vec4(tone*.85,1.);return;}'+
+ /* mum gövdesi: koyu metal, güneş ışığı, ince pencere ışıkları */
+ 'vec3 tone=k<.5?vec3(1.,.74,.32):vec3(1.,.3,.17);float df=max(dot(vN,SD),0.)*lit;vec3 hv=normalize(SD+V);float sp=pow(max(dot(vN,hv),0.),40.)*lit;'+
+ 'vec2 g=vUV/vec2(.036,.05);vec2 id=floor(g);vec2 f=fract(g);float on=step(.5,h3(vec3(id,vI.y*91.)));float m=smoothstep(.2,.3,f.x)*smoothstep(.8,.7,f.x)*smoothstep(.25,.38,f.y)*smoothstep(.75,.62,f.y)*step(abs(vN.y),.5);'+
+ 'float fr=pow(1.-max(dot(vN,V),0.),3.);vec3 c=vec3(.085,.075,.07)*(.05+df*1.5)+vec3(1.,.9,.75)*sp*.8+vec3(.1,.16,.28)*fr*.35+vec3(.05,.08,.14)*max(dot(vN,-normalize(vW)),0.)*.6;'+
+ 'float lod=smoothstep(4.,22.,dist);c+=tone*mix(m*on*1.15,.2,lod)*(1.-vI.z*.25)+tone*.035;c=c/(1.+c*.4);gl_FragColor=vec4(c,1.);}';
+let root=null,stage=null,cv=null,gl=null,BP=null,GP=null,BU={},GU={},bq=null,gb=null,rng={},W=0,H=0,dpr=1,vis=false,raf=0,still=false,p=0,ps=0,mx=0,my=0,tmx=0,tmy=0,t0=0,chs=[],noEl=null,lastAct=0;
+let pins=[];let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const TILT=.3,CT_=Math.cos(TILT),ST_=Math.sin(TILT);const tl=v=>[v[0],v[1]*CT_-v[2]*ST_,v[1]*ST_+v[2]*CT_];
 const FACES=[[0,0,1,[-1,-1,1, 1,-1,1, 1,1,1, -1,1,1]],[0,0,-1,[1,-1,-1, -1,-1,-1, -1,1,-1, 1,1,-1]],[1,0,0,[1,-1,1, 1,-1,-1, 1,1,-1, 1,1,1]],[-1,0,0,[-1,-1,-1, -1,-1,1, -1,1,1, -1,1,-1]],[0,1,0,[-1,1,1, 1,1,1, 1,1,-1, -1,1,-1]],[0,-1,0,[-1,-1,-1, 1,-1,-1, 1,-1,1, -1,-1,1]]];
-function box(out,cx,cy,cz,hx,hy,hz,kind,sd){
-  FACES.forEach(f=>{const v=f[3],q=[0,1,2,0,2,3];q.forEach(i=>{const x=cx+v[i*3]*hx,y=cy+v[i*3+1]*hy,z=cz+v[i*3+2]*hz;
-    const u=f[0]!==0?z:x,w=f[1]!==0?z:y;out.push(x,y,z,f[0],f[1],f[2],u,w,kind,sd,0)})})}
+/* halka üstünde kutu: yerel eksenler (teğet, y, yarıçap) */
+function rbox(o,th,r0,cy,ht,hy,hr,kind,a,b){const c=Math.cos(th),s=Math.sin(th);
+  FACES.forEach(f=>{[0,1,2,0,2,3].forEach(i=>{const lt=f[3][i*3]*ht,ly=cy+f[3][i*3+1]*hy,lr=r0+f[3][i*3+2]*hr;
+    const P=tl([c*lr-s*lt,ly,s*lr+c*lt]),Nn=tl([c*f[2]-s*f[0],f[1],s*f[2]+c*f[0]]);
+    o.push(P[0],P[1],P[2],Nn[0],Nn[1],Nn[2],f[0]!==0?lr:lt,ly,kind,a,b)})})}
+const TICK=[['BTC','#f7931a'],['ETH','#627eea'],['XRP','#aab4c0'],['SOL','#9945ff'],['BNB','#e0a90b'],['ADA','#2a6cf0'],['DOGE','#c2a633'],['AVAX','#e84142']];
 function build(){
-  const o=[];
-  /* zemin */
-  [[-90,0,50],[90,0,50],[90,0,-200],[-90,0,50],[90,0,-200],[-90,0,-200]].forEach(v=>o.push(v[0],v[1],v[2],0,1,0,0,0,4,0,0));
-  /* gök: uzakta büyük bir perde, yanlarda ve üstte kapalı */
-  const G=(a,b,c,d)=>[a,b,c,a,c,d].forEach(v=>o.push(v[0],v[1],v[2],0,0,1,0,0,5,0,0));
-  G([-420,-40,-205],[420,-40,-205],[420,330,-205],[-420,330,-205]);G([-420,-40,60],[-420,-40,-205],[-420,330,-205],[-420,330,60]);
-  G([420,-40,-205],[420,-40,60],[420,330,60],[420,330,-205]);G([-420,330,-205],[420,330,-205],[420,330,60],[-420,330,60]);
-  /* mum kuleleri: kaide, cam gövde, tepede fitil direği; iki yanda sekiz sıra, dışa doğru yükselir */
-  for(let side=-1;side<=1;side+=2)for(let r=0;r<8;r++){let lvl=.4+rnd()*.3;
-    for(let z=16;z>-150;z-=2.5+r*.42+rnd()*.5){const d=(rnd()-.47)*.5;const open=lvl;lvl=Math.max(.14,Math.min(1,lvl+d));const up=lvl>=open;
-      const sc=4.2+r*4.6+rnd()*r*1.6,x=side*(4.1+r*3.3+(rnd()-.5)*1.3),w=.7+rnd()*.5+r*.11,dp=.7+rnd()*.5+r*.11;
-      const yb=.5+Math.min(open,lvl)*sc*.16,yt=1.6+Math.max(open,lvl)*sc+r*.6,sd=rnd();
-      box(o,x,yb/2,z,w*1.12,yb/2,dp*1.12,2,up?0:1);
-      box(o,x,(yb+yt)/2,z,w,(yt-yb)/2,dp,up?0:1,sd);
-      if(rnd()<.55){const y2=yt+.6+rnd()*sc*.18;box(o,x+(rnd()-.5)*w*.4,(yt+y2)/2,z,w*.58,(y2-yt)/2,dp*.58,up?0:1,sd+.31);
-        if(rnd()<.6){const y3=y2+.5+rnd()*2.4;const st=o.length;box(o,x,(y2+y3)/2,z,.035,(y3-y2)/2,.035,2,up?0:1);o[st+10]=0}}
-      else{const y3=yt+.6+rnd()*2.6;box(o,x,(yt+y3)/2,z,.035,(y3-yt)/2,.035,2,up?0:1)}
-      /* tepe ışığı */
-      if(rnd()<.3){const st=o.length;box(o,x,yt+.05,z,w*.12,.05,dp*.12,2,up?0:1);for(let q=st;q<o.length;q+=11)o[q+10]=1}}}
-  /* araç ışıkları: gidenler kırmızı, gelenler beyaz */
-  for(let i=0;i<34;i++){const dir=i%2?1:-1,x=(dir>0?-1:1)*(.55+rnd()*1.7),st=o.length;box(o,x,.16,-rnd()*150,.05,.03,.5+rnd()*.5,3,rnd());for(let q=st;q<o.length;q+=11)o[q+10]=dir}
+  const o=[];rng={};
+  /* halka tozu */
+  rng.dust=[0,0];const SEG=160;for(let i=0;i<SEG;i++){const a=i/SEG*6.28319,b=(i+1)/SEG*6.28319;const q=(th,r)=>tl([Math.cos(th)*r,0,Math.sin(th)*r]);
+    [[a,12],[b,12],[b,19.4],[a,12],[b,19.4],[a,19.4]].forEach(v=>{const P=q(v[0],v[1]);o.push(P[0],P[1],P[2],0,1,0,0,0,8,0,0)})}
+  rng.dust[1]=o.length/11;
+  /* mumlar: üç sıra, dıştaki en büyük */
+  rng.can=[o.length/11,0];
+  [[15.6,1,0],[14.75,.72,1],[13.95,.55,2]].forEach(row=>{const r0=row[0],sc=row[1],n=Math.round(6.28319*r0/.34);let lvl=(rnd()-.5)*.6;
+    for(let i=0;i<n;i++){const th=i/n*6.28319,d=(rnd()-.48)*.5,open=lvl;lvl=Math.max(-1.1,Math.min(1.1,lvl+d));const up=lvl>=open;
+      const lo=Math.min(open,lvl)*sc,hi=Math.max(open,lvl)*sc+.05,wk1=hi+(.06+rnd()*.3)*sc,wk0=lo-(.06+rnd()*.3)*sc;
+      rbox(o,th,r0,(lo+hi)/2,.105*sc+.02,(hi-lo)/2+.03,.105*sc+.02,up?0:1,rnd(),row[2]);
+      rbox(o,th,r0,(wk0+wk1)/2,.011,(wk1-wk0)/2,.011,2,up?0:1,0)}});
+  rng.can[1]=o.length/11-rng.can[0];
+  /* jetonlar ve kuyrukları */
+  rng.coin=[o.length/11,0];const Q=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
+  for(let i=0;i<22;i++){const th=i<13?(-1.25+rnd()*1.9):rnd()*6.28319,r=12.6+rnd()*9,y=(rnd()-.5)*4.2,dir=rnd()<.5?-1:1,spd=2.6+rnd()*3.6;
+    const vel=tl([-Math.sin(th)*dir*spd,(rnd()-.5)*.5,Math.cos(th)*dir*spd]),mid=tl([Math.cos(th)*r,y,Math.sin(th)*r]),st=[mid[0]-vel[0]*8,mid[1]-vel[1]*8,mid[2]-vel[2]*8],ph=rnd(),ix=i%8;
+    Q.forEach(c=>o.push(st[0],st[1],st[2],vel[0],vel[1],vel[2],c[0],c[1],7,ph,ix));
+    Q.forEach(c=>o.push(st[0],st[1],st[2],vel[0],vel[1],vel[2],c[0],c[1],6,ph,ix))}
+  rng.coin[1]=o.length/11-rng.coin[0];
   return new Float32Array(o)}
+function atlas(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+  TICK.forEach((t,i)=>{const cx=(i%4)*128+64,cy=Math.floor(i/4)*128+64;x.save();x.translate(cx,cy);
+    const g=x.createRadialGradient(-22,-26,6,0,0,64);g.addColorStop(0,'#ffffff');g.addColorStop(.18,t[1]);g.addColorStop(1,'#120c08');
+    x.fillStyle=t[1];x.fillRect(-64,-64,128,128);x.fillStyle=g;x.globalAlpha=.9;x.fillRect(-64,-64,128,128);x.globalAlpha=1;
+    x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;x.beginPath();x.arc(0,0,50,0,6.2832);x.stroke();
+    x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=2;x.beginPath();x.arc(0,0,44,0,6.2832);x.stroke();
+    x.font='700 '+(t[0].length>3?30:36)+'px "Oxanium","Segoe UI",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+    x.fillStyle='rgba(0,0,0,.55)';x.fillText(t[0],1.5,3.5);x.fillStyle='#fff';x.fillText(t[0],0,2);x.restore()});
+  return c}
 function persp(f,a,n,fr){const t=1/Math.tan(f/2);return [t/a,0,0,0, 0,t,0,0, 0,0,(fr+n)/(n-fr),-1, 0,0,2*fr*n/(n-fr),0]}
-function look(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];let l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;let xx=zz,xy=0,xz=-zx;l=Math.hypot(xx,xz)||1;xx/=l;xz/=l;
-  const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
-  return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]}
+function basis(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];let l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;let xx=zz,xy=0,xz=-zx;l=Math.hypot(xx,xz)||1;xx/=l;xz/=l;
+  return {r:[xx,xy,xz],u:[zy*xz-zz*xy,zz*xx-zx*xz,zx*xy-zy*xx],z:[zx,zy,zz]}}
+function look(e,B){const r=B.r,u=B.u,z=B.z;return [r[0],u[0],z[0],0, r[1],u[1],z[1],0, r[2],u[2],z[2],0, -(r[0]*e[0]+r[1]*e[1]+r[2]*e[2]),-(u[0]*e[0]+u[1]*e[1]+u[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]}
 function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
-/* kamera yolu: yukarıdan şehir, caddeye iniş, mumların arasından geçiş, güneşe doğru yükseliş */
-const KEY=[[[0,30,26],[0,6,-34]],[[0,11,-4],[0,5,-44]],[[-1.3,2.3,-36],[.6,3.6,-74]],[[1.5,3.2,-68],[-.3,7,-108]],[[0,15,-98],[0,13,-170]]];
+/* kamera yolu (halka düzleminde tanımlı, sonra eğilir): uzak görünüm, yaklaşma, mumların yanından geçiş, gündüz tarafı */
+const KEY=[[[4,10,48],[2,0,0]],[[19,4.2,25],[9,0,0]],[[17.5,.8,6.2],[14.2,.1,-5.6]],[[16.9,.55,-3.5],[9.2,.3,-13.4]],[[-9,9,-36],[1,0,0]]].map(k=>[tl(k[0]),tl(k[1])]);
 const sm=t=>t*t*(3-2*t);
 function camAt(q){const n=KEY.length-1,f=Math.min(n-1e-4,Math.max(0,q*n)),i=Math.floor(f),t=sm(f-i),A=KEY[i],B=KEY[i+1];
   return [[0,1,2].map(k=>A[0][k]+(B[0][k]-A[0][k])*t),[0,1,2].map(k=>A[1][k]+(B[1][k]-A[1][k])*t)]}
-function size(){if(!cv)return;W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;dpr=Math.min(W<700?1.75:2,window.devicePixelRatio||1);
+function size(){if(!cv)return;W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;dpr=Math.min(W<700?1.5:1.75,window.devicePixelRatio||1);
   const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h)}
 function measure(){const r=root.getBoundingClientRect(),sh=stage.offsetHeight,top=parseFloat(getComputedStyle(stage).top)||0;
   p=Math.max(0,Math.min(1,(top-r.top)/Math.max(1,r.height-sh)))}
-let lastAct=0;function hud(){const n=chs.length;let act=lastAct;chs.forEach((c,i)=>{const a=i/n,b=(i+1)/n,e=.045;let o;
+function hud(){const n=chs.length;let act=lastAct;chs.forEach((c,i)=>{const a=i/n,b=(i+1)/n,e=.045;let o;
     if(i===0)o=1-Math.max(0,Math.min(1,(ps-(b-e*2))/(e*2)));else if(i===n-1)o=Math.max(0,Math.min(1,(ps-a)/(e*2)));
     else o=Math.max(0,Math.min(1,(ps-a)/(e*2)))*(1-Math.max(0,Math.min(1,(ps-(b-e*2))/(e*2))));
     c.style.opacity=o.toFixed(3);c.style.transform='translate3d(0,'+((1-o)*(ps<(a+b)/2?26:-26)).toFixed(1)+'px,0)';c.style.visibility=o<.02?'hidden':'visible';if(o>.5)act=i});
   lastAct=act;if(noEl)noEl.textContent=String(act+1).padStart(2,'0');
-  const bar=root.querySelector('.intro-bar>i');if(bar)bar.style.transform='scaleX('+ps.toFixed(4)+')';
-  const hint=root.querySelector('.intro-scroll');if(hint)hint.style.opacity=(1-Math.min(1,ps*14)).toFixed(2)}
+  const bar=root.querySelector('.intro-bar>i');if(bar)bar.style.transform='scaleX('+ps.toFixed(4)+')'}
+function attrs(P,stride){const at=(n,sz,off)=>{const l=gl.getAttribLocation(P,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,stride,off)};return at}
 function draw(t){
   if(!gl||!W||!H)return;
-  ps+=(p-ps)*(still?1:.085);if(Math.abs(p-ps)<.0004)ps=p;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  ps+=(p-ps)*(still?1:.08);if(Math.abs(p-ps)<.0004)ps=p;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
   const c=camAt(ps),e=c[0],g=c[1];const tt=still?0:(t-t0)*.001;
-  e[0]+=mx*1.4;e[1]+=-my*.8+(still?0:Math.sin(tt*.5)*.12);g[0]+=mx*3;
-  const VP=mul(persp(W<700?1.15:.98,W/H,.1,420),look(e,g));
-  gl.clearColor(.03,.02,.03,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform1f(U.uTime,tt);gl.uniform3f(U.uCam,e[0],e[1],e[2]);gl.uniform2f(U.uRes,cv.width,cv.height);
-  gl.drawArrays(gl.TRIANGLES,0,count);hud()}
+  const B0=basis(e,g);e[0]+=B0.r[0]*mx*1.2+B0.u[0]*-my*.7;e[1]+=B0.r[1]*mx*1.2+B0.u[1]*-my*.7+(still?0:Math.sin(tt*.4)*.05);e[2]+=B0.r[2]*mx*1.2+B0.u[2]*-my*.7;
+  const B=basis(e,g),fov=W<700?1.12:.86,asp=W/H,VP=mul(persp(fov,asp,.05,700),look(e,B)),F=[-B.z[0],-B.z[1],-B.z[2]];
+  /* güneşin ekrandaki yeri ve gezegenin onu örtüp örtmediği */
+  const sx=e[0]+SUN[0]*500,sy=e[1]+SUN[1]*500,sz=e[2]+SUN[2]*500,cw=VP[3]*sx+VP[7]*sy+VP[11]*sz+VP[15];let sv=0,ssx=0,ssy=0;
+  if(cw>0){ssx=(VP[0]*sx+VP[4]*sy+VP[8]*sz+VP[12])/cw;ssy=(VP[1]*sx+VP[5]*sy+VP[9]*sz+VP[13])/cw;const b=e[0]*SUN[0]+e[1]*SUN[1]+e[2]*SUN[2],h=b*b-(e[0]*e[0]+e[1]*e[1]+e[2]*e[2]-100);sv=(h>0&&b<0)?0:1}
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);
+  gl.useProgram(BP);gl.bindBuffer(gl.ARRAY_BUFFER,bq);{const l=gl.getAttribLocation(BP,'aQ');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)}
+  gl.uniform3fv(BU.uCam,e);gl.uniform3fv(BU.uR,B.r);gl.uniform3fv(BU.uU,B.u);gl.uniform3fv(BU.uF,F);gl.uniform3f(BU.uSun,ssx,ssy,sv);
+  gl.uniform1f(BU.uTan,Math.tan(fov/2));gl.uniform1f(BU.uAsp,asp);gl.uniform1f(BU.uTime,tt);gl.uniform2f(BU.uRes,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,6);
+  gl.useProgram(GP);gl.bindBuffer(gl.ARRAY_BUFFER,gb);const at=attrs(GP,44);at('aP',3,0);at('aN',3,12);at('aUV',2,24);at('aI',3,32);
+  gl.uniformMatrix4fv(GU.uVP,false,VP);gl.uniform1f(GU.uTime,tt);gl.uniform3fv(GU.uCam,e);gl.uniform3fv(GU.uR,B.r);gl.uniform3fv(GU.uU,B.u);
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLES,rng.dust[0],rng.dust[1]);
+  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.drawArrays(gl.TRIANGLES,rng.can[0],rng.can[1]);
+  gl.enable(gl.BLEND);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,rng.coin[0],rng.coin[1]);gl.depthMask(true);
+  pins.forEach(pn=>{const P=pn.p,w=VP[3]*P[0]+VP[7]*P[1]+VP[11]*P[2]+VP[15];let on=false,x=0,y=0;
+    if(w>0){x=((VP[0]*P[0]+VP[4]*P[1]+VP[8]*P[2]+VP[12])/w*.5+.5)*W;y=(.5-(VP[1]*P[0]+VP[5]*P[1]+VP[9]*P[2]+VP[13])/w*.5)*H;on=x>W*(W<900?.04:.42)&&x<W-150&&y>70&&y<H*(W<900?.5:.8);
+      if(on&&pn.occ){const dx=P[0]-e[0],dy=P[1]-e[1],dz=P[2]-e[2],L=Math.hypot(dx,dy,dz),b=(e[0]*dx+e[1]*dy+e[2]*dz)/L,h=b*b-(e[0]*e[0]+e[1]*e[1]+e[2]*e[2]-100);if(h>0&&b<0&&-b-Math.sqrt(h)<L)on=false}}
+    pn.el.style.transform='translate3d('+(x-13).toFixed(1)+'px,'+(y-22).toFixed(1)+'px,0)';pn.el.style.opacity=on?'1':'0';pn.el.style.visibility=on?'visible':'hidden'});
+  hud()}
 function frame(t){raf=0;if(!vis||document.hidden)return;if(!t0)t0=t;draw(t);if(!still||Math.abs(p-ps)>.0004)raf=requestAnimationFrame(frame)}
 function kick(){if(vis&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}
+function prog(vs,fs){const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'sh');return s};
+  const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,vs));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(P)||'link');return P}
 CT.intro={init(el){
   try{
     root=el;stage=root&&root.querySelector('.intro-stage');cv=root&&root.querySelector('canvas');if(!cv||!stage)return false;
-    chs=Array.prototype.slice.call(root.querySelectorAll('.intro-ch'));noEl=root.querySelector('#introNo');
-    gl=cv.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');if(!gl)return false;
-    const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'sh');return s};
-    prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
-    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
-    ['uVP','uTime','uCam','uRes'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
-    const data=build();count=data.length/11;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-    const at=(n,sz,off)=>{const l=gl.getAttribLocation(prog,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,44,off)};
-    at('aP',3,0);at('aN',3,12);at('aUV',2,24);at('aI',3,32);
-    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    chs=Array.prototype.slice.call(root.querySelectorAll('.intro-ch'));pins=Array.prototype.map.call(root.querySelectorAll('.intro-pin'),el=>({el,p:el.getAttribute('data-p').split(',').map(Number),occ:el.getAttribute('data-r')==='1'}));noEl=root.querySelector('#introNo');
+    gl=cv.getContext('webgl',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');if(!gl)return false;
+    const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!hp||!hp.precision)return false;
+    BP=prog(BVS,BFS);GP=prog(GVS,GFS);
+    ['uCam','uR','uU','uF','uSun','uTan','uAsp','uTime','uRes'].forEach(n=>BU[n]=gl.getUniformLocation(BP,n));
+    ['uVP','uTime','uCam','uR','uU','uTex'].forEach(n=>GU[n]=gl.getUniformLocation(GP,n));
+    bq=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
+    gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,build(),gl.STATIC_DRAW);
+    gl.useProgram(GP);const tints=[];TICK.forEach(t=>{const v=parseInt(t[1].slice(1),16);tints.push((v>>16&255)/255,(v>>8&255)/255,(v&255)/255)});gl.uniform3fv(gl.getUniformLocation(GP,'uTint'),new Float32Array(tints));
+    const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(GU.uTex,0);
+    gl.depthFunc(gl.LEQUAL);
     const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion:reduce)'):null;still=!!(mq&&mq.matches);
     if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{still=e.matches;kick()});
     size();measure();ps=p;
