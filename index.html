@@ -1085,6 +1085,16 @@ html.gate-on{overflow:hidden}
 .intro-cd{display:block;margin-bottom:var(--s4);filter:drop-shadow(0 0 10px rgba(53,196,139,.25))}
 @media (max-width:900px){.intro-cd{width:220px;height:66px}}
 
+/* v18: uzun film, menü üst çubukta */
+.intro-gate{--t0:36.7s}
+.gate-card{animation-duration:var(--l,3.2s)}
+nav.main{display:none!important}
+.top-menu{flex:none;width:44px;height:44px;margin:0 auto 0 var(--s4);border:1px solid #E3C27A;border-radius:50%;background:none;box-shadow:0 0 0 4px rgba(227,194,122,.12);font:500 9.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;transition:box-shadow .2s,background .2s}
+.top-menu:hover{background:rgba(227,194,122,.2);box-shadow:0 0 0 8px rgba(227,194,122,.14)}
+.intro-hud{justify-content:flex-end}
+.om{z-index:8900}
+@media (max-width:900px){.om-row>a:hover>.pl,.om-row>a:focus-visible>.pl{transform:scale(.62)}.top-menu{margin-left:8px;width:40px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -1107,6 +1117,7 @@ html.gate-on{overflow:hidden}
 <header class="top">
   <div class="top-in">
     <a class="logo" href="#ana" aria-label="CryptoTactic ana sayfa"><img src="logo.png" alt="CryptoTactic" width="501" height="142"></a>
+    <button type="button" class="top-menu" aria-haspopup="dialog">Menü</button>
     <nav class="main" aria-label="Sayfalar">
       <a href="#ana" data-v="ana" aria-current="page">Ana sayfa</a>
       <a href="#akademi" data-v="akademi">Akademi</a>
@@ -1149,25 +1160,61 @@ html.gate-on{overflow:hidden}
           <span>Bitcoin'in ilk bloğu</span>
           <button type="button" id="gateGo" class="gate-go">Deneyimi başlat<i aria-hidden="true"></i></button>
         </div>
-        <div class="gate-card" style="--d:0.2s">
+        <div class="gate-card" style="--d:0.2s;--l:3.0s">
           <p class="gate-mail num" data-t="From: Satoshi Nakamoto\nDate: Fri Oct 31 14:10:00 EDT 2008\nSubject: Bitcoin P2P e-cash paper\n&gt; &quot;a new electronic cash system that's fully peer-to-peer&quot;"></p>
           <b class="num">31 EKİM 2008</b><span>Satoshi Nakamoto bir e-posta listesine yazdı</span>
         </div>
-        <div class="gate-card" style="--d:3.4s">
+        <div class="gate-card" style="--d:3.2s;--l:3.0s">
           <p class="gate-mail num" data-t="bitcoin.pdf\nBitcoin: A Peer-to-Peer Electronic Cash System\nSatoshi Nakamoto"></p>
           <b class="num">WHITEPAPER</b><span>Dokuz sayfalık makale: aracısız elektronik para</span>
         </div>
-        <div class="gate-card" style="--d:6.6s">
+        <div class="gate-card" style="--d:6.2s;--l:3.0s">
           <p class="gate-mail num" data-t="Block 0\nTimestamp: 2009-01-03 18:15:05 UTC\nThe Times 03/Jan/2009 Chancellor on brink of second bailout for banks"></p>
           <b class="num">3 OCAK 2009</b><span>Genesis: Bitcoin'in ilk bloğu çıkarıldı</span>
         </div>
-        <div class="gate-card" style="--d:9.8s">
+        <div class="gate-card" style="--d:9.2s;--l:3.0s">
           <p class="gate-mail num" data-t="Block 170\nSatoshi Nakamoto &gt; Hal Finney\nAmount: 10 BTC"></p>
           <b class="num">12 OCAK 2009</b><span>İlk Bitcoin transferi yapıldı</span>
         </div>
-        <div class="gate-card" style="--d:13.0s">
+        <div class="gate-card" style="--d:12.2s;--l:3.0s">
           <p class="gate-mail num" data-t="From: Laszlo Hanyecz\n10.000 BTC = 2 pizza"></p>
           <b class="num">22 MAYIS 2010</b><span>Bitcoin ile ilk alışveriş</span>
+        </div>
+        <div class="gate-card" style="--d:15.2s;--l:2.3s">
+          <p class="gate-mail num" data-t="Block 210,000\nReward: 50 BTC &gt; 25 BTC"></p>
+          <b class="num">28 KASIM 2012</b><span>İlk yarılanma</span>
+        </div>
+        <div class="gate-card" style="--d:17.5s;--l:2.3s">
+          <p class="gate-mail num" data-t="Mt. Gox: iflas başvurusu\nKayıp: yaklaşık 850.000 BTC"></p>
+          <b class="num">ŞUBAT 2014</b><span>Dönemin en büyük borsası çöktü</span>
+        </div>
+        <div class="gate-card" style="--d:19.8s;--l:2.3s">
+          <p class="gate-mail num" data-t="Block 420,000\nReward: 25 BTC &gt; 12.5 BTC"></p>
+          <b class="num">9 TEMMUZ 2016</b><span>İkinci yarılanma</span>
+        </div>
+        <div class="gate-card" style="--d:22.1s;--l:2.3s">
+          <p class="gate-mail num" data-t="Çin: ICO yasağı, borsalara baskı\n&quot;Bitcoin öldü&quot; yazıları: yıl içinde 124"></p>
+          <b class="num">EYLÜL 2017</b><span>Yasaklar ve manşetler</span>
+        </div>
+        <div class="gate-card" style="--d:24.4s;--l:2.3s">
+          <p class="gate-mail num" data-t="Block 630,000\nReward: 12.5 BTC &gt; 6.25 BTC"></p>
+          <b class="num">11 MAYIS 2020</b><span>Üçüncü yarılanma</span>
+        </div>
+        <div class="gate-card" style="--d:26.7s;--l:2.3s">
+          <p class="gate-mail num" data-t="Çin: işlem ve madencilik yasağı"></p>
+          <b class="num">EYLÜL 2021</b><span>Bir yasak daha</span>
+        </div>
+        <div class="gate-card" style="--d:29.0s;--l:2.3s">
+          <p class="gate-mail num" data-t="SEC: spot Bitcoin ETF onayı\n11 fon"></p>
+          <b class="num">10 OCAK 2024</b><span>Yıllarca reddedilen başvurular onaylandı</span>
+        </div>
+        <div class="gate-card" style="--d:31.3s;--l:2.3s">
+          <p class="gate-mail num" data-t="Block 840,000\nReward: 6.25 BTC &gt; 3.125 BTC"></p>
+          <b class="num">20 NİSAN 2024</b><span>Dördüncü yarılanma</span>
+        </div>
+        <div class="gate-card" style="--d:33.6s;--l:2.9s">
+          <p class="gate-mail num" data-t="Bitcoin obituaries: 477\nSource: 99Bitcoins\nNext block: ~10 min"></p>
+          <b class="num">477 KEZ</b><span>&quot;Bitcoin öldü&quot; diye yazıldı</span>
         </div>
         <div class="gate-core"><i class="gate-ring"></i><i class="gate-ring r2"></i><i class="gate-flare"></i><span class="gate-mark"><i></i></span></div>
         <p class="gate-t">Bugün okumayı öğrenme sırası sende</p>
@@ -1175,8 +1222,7 @@ html.gate-on{overflow:hidden}
         <button type="button" class="gate-skip" id="gateSkip">Girişi geç</button>
       </div>
       <div class="intro-hud">
-        <button type="button" class="intro-menu" aria-haspopup="dialog">Menü</button>
-                <span class="intro-count num"><b id="introNo">01</b> / 04</span>
+                        <span class="intro-count num"><b id="introNo">01</b> / 04</span>
       </div>
       <div class="intro-ch">
         <h2 class="intro-t">Tahmin etme.<br>Okumayı öğren.</h2>
@@ -5649,21 +5695,28 @@ function sndStart(){try{
       const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.05+Math.random()*.12;lg.gain.value=v[1]*.5;l.connect(lg);lg.connect(g.gain);l.start();o.connect(g);g.connect(lp);o.start()});
     const lf=AC.createOscillator(),lfg=AC.createGain();lf.frequency.value=.07;lfg.gain.value=160;lf.connect(lfg);lfg.connect(lp.frequency);lf.start()}
   if(AC.state==='suspended')AC.resume();MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(.1,AC.currentTime,1.2);sndOn=true}catch(e){}}
-function sndStop(){sndOn=false;try{if(MG)MG.gain.setTargetAtTime(0,AC.currentTime,.25)}catch(e){}}
+function sndStop(){try{if(MG)MG.gain.setTargetAtTime(0,AC.currentTime,1.6)}catch(e){}setTimeout(()=>{sndOn=false},400)}
 function tick(){if(!sndOn||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(440,t+.18);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.6)}catch(e){}}
 function boom(){if(!sndOn||!AC)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(34,t+1.6);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+2.8);
   const n=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);
   const b=AC.createBufferSource(),f=AC.createBiquadFilter(),ng=AC.createGain();b.buffer=n;f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(300,t+1.8);ng.gain.value=.16;b.connect(f);f.connect(ng);ng.connect(AC.destination);b.start(t)}catch(e){}}
-let MU=null,NB=null,seqT=0,seqI=0,seqN=0;const CH=[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]],PAT=[0,1,2,3,2,1,2,3,0,2,1,3,2,3,1,2];const mf=m=>440*Math.pow(2,(m-69)/12);
-function note(t,f,d,ty,vol,cut){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=ty;o.frequency.value=f;fl.type='lowpass';fl.Q.value=4;fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(180,cut*.22),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MU);o.start(t);o.stop(t+d+.05)}
-function kickd(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(MU);o.start(t);o.stop(t+.3)}
-function hat(t,v){const b=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();b.buffer=NB;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);b.connect(f);f.connect(g);g.connect(MU);b.start(t);b.stop(t+.06)}
-function seq(){if(!sndOn||!AC||!MU)return;const st=60/128/4;while(seqN<AC.currentTime+.3){const i=seqI,s=i%16,c=CH[Math.floor(i/16)%4];note(seqN,mf(c[PAT[s]]+12),st*1.7,'sawtooth',.045,i>=64?4200:2400);if(i>=32&&s%4===3)note(seqN,mf(c[3]+24),st*2.5,'triangle',.03,6000);if(s%2===0)note(seqN,mf(c[0]-24),st*1.9,'square',.075,520);if(i>=16){if(s%4===0)kickd(seqN);if(s%4===2)hat(seqN,.06)}if(i>=48&&s%2===1)hat(seqN,.028);if(i>=64&&(s===4||s===12)){hat(seqN,.12);note(seqN,190,.12,'triangle',.12,1800)}seqI++;seqN+=st}}
-function musStart(){try{if(!AC)return;if(!MU){MU=AC.createGain();MU.connect(AC.destination);NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.1),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}MU.gain.cancelScheduledValues(AC.currentTime);MU.gain.setValueAtTime(.85,AC.currentTime);seqI=0;seqN=AC.currentTime+.06;clearInterval(seqT);seqT=setInterval(seq,70);seq()}catch(e){}}
-function musStop(){clearInterval(seqT);seqT=0;try{if(MU)MU.gain.setTargetAtTime(0,AC.currentTime,.35)}catch(e){}}
-function tyk(){if(!sndOn||!AC||!MU)return;try{hat(AC.currentTime,.035)}catch(e){}}
+let MU=null,MD=null,NB=null,seqT=0,seqI=0,seqN=0,outAt=-1;const CH=[[57,60,64,69],[53,57,60,64],[50,53,57,62],[52,56,59,64]],PAT=[0,1,2,3,2,1,2,3,0,2,1,3,2,3,1,2];const mf=m=>440*Math.pow(2,(m-69)/12);
+function note(t,f,d,ty,vol,cut,att,wet){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();att=att||.008;o.type=ty;o.frequency.value=f;fl.type='lowpass';fl.Q.value=att>.1?.7:3;fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(180,cut*(att>.1?.7:.25)),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MU);if(wet)g.connect(MD);o.start(t);o.stop(t+d+.05)}
+function kickd(t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.13);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(MU);o.start(t);o.stop(t+.32)}
+function hat(t,v,fq,ty){const b=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();b.buffer=NB;f.type=ty||'highpass';f.frequency.value=fq||7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);b.connect(f);f.connect(g);g.connect(MU);b.start(t);b.stop(t+.06)}
+function seq(){if(!AC||!MU)return;const st=60/112/4;while(seqN<AC.currentTime+.3){const i=seqI,s=i%16,bar=Math.floor(i/16),c=CH[bar%4],ph=outAt>=0?-1:(bar<4?0:(bar<8?1:2)),t=seqN;
+  if(s===0){[c[0],c[1],c[2]].forEach(m=>note(t,mf(m),st*17,'triangle',.034,ph===2?1700:900,.5));note(t,mf(c[0]-24),st*16,'sine',.1,300,.3)}
+  if((ph<=0||ph===1)&&(s===0||s===6||s===10))note(t,mf(c[(s/2)%4]+24),1.1,'sine',ph===1?.03:.05,5000,.005,1);
+  if(ph>=1)note(t,mf(c[PAT[s]]+12),st*1.7,'sawtooth',ph===1?.022+.012*(bar-4)/4:.04,ph===1?900+900*(bar-4+s/16)/4:3200,.008,1);
+  if(ph===2){if(s%2===0)note(t,mf(c[0]-24),st*1.8,'square',.055,480);if(s%4===0)kickd(t,.55);if(s%4===2)hat(t,.05);else if(s%2===1)hat(t,.02);if(s===4||s===12){hat(t,.1,1800,'bandpass');note(t,190,.12,'triangle',.1,1800)}if(s===14&&bar%4===3)note(t,mf(c[3]+24),.5,'triangle',.04,6000,.005,1)}
+  if(ph===1&&s%8===0)kickd(t,.3);
+  seqI++;seqN+=st}}
+function musStart(){try{if(!AC)return;if(!MU){const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=4;cp.connect(AC.destination);MU=AC.createGain();MU.connect(cp);MD=AC.createDelay(1);MD.delayTime.value=60/112*.75;const fb=AC.createGain(),lpf=AC.createBiquadFilter(),wg=AC.createGain();fb.gain.value=.42;lpf.type='lowpass';lpf.frequency.value=2600;wg.gain.value=.34;MD.connect(lpf);lpf.connect(fb);fb.connect(MD);lpf.connect(wg);wg.connect(cp);NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.1),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  outAt=-1;MU.gain.cancelScheduledValues(AC.currentTime);MU.gain.setValueAtTime(0,AC.currentTime);MU.gain.linearRampToValueAtTime(.9,AC.currentTime+1.5);seqI=0;seqN=AC.currentTime+.08;clearInterval(seqT);seqT=setInterval(seq,70);seq()}catch(e){}}
+function musOut(){try{if(!MU||!seqT)return;outAt=seqI;const t=AC.currentTime;MU.gain.cancelScheduledValues(t);MU.gain.setValueAtTime(MU.gain.value,t);MU.gain.setTargetAtTime(0,t+3,2.4);const id=seqT;setTimeout(()=>{clearInterval(id);if(seqT===id)seqT=0},13000)}catch(e){}}
+function tyk(){if(!sndOn||!AC||!MU)return;try{hat(AC.currentTime,.016,2200,'bandpass')}catch(e){}}
 function sndBtns(){root.querySelectorAll('.intro-snd').forEach(b=>{b.setAttribute('aria-pressed',sndOn?'true':'false');b.textContent=sndOn?'Sesi kapat':'Sesi aç'})}
 let txAt=0,txK=0;const TX={"pl": [["https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Solarsystemscope_texture_2k_mercury.jpg/960px-Solarsystemscope_texture_2k_mercury.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Solarsystemscope_texture_2k_venus_atmosphere.jpg/960px-Solarsystemscope_texture_2k_venus_atmosphere.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Solarsystemscope_texture_2k_moon.jpg/960px-Solarsystemscope_texture_2k_moon.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Solarsystemscope_texture_2k_mars.jpg/960px-Solarsystemscope_texture_2k_mars.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Solarsystemscope_texture_2k_jupiter.jpg/960px-Solarsystemscope_texture_2k_jupiter.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Solarsystemscope_texture_2k_saturn.jpg/960px-Solarsystemscope_texture_2k_saturn.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Solarsystemscope_texture_2k_uranus.jpg/960px-Solarsystemscope_texture_2k_uranus.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Solarsystemscope_texture_2k_neptune.jpg/960px-Solarsystemscope_texture_2k_neptune.jpg"]], "ed": ["https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg/1920px-Solarsystemscope_texture_2k_earth_daymap.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg/960px-Solarsystemscope_texture_2k_earth_daymap.jpg"], "en": ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Solarsystemscope_texture_2k_earth_nightmap.jpg/1920px-Solarsystemscope_texture_2k_earth_nightmap.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Solarsystemscope_texture_2k_earth_nightmap.jpg/960px-Solarsystemscope_texture_2k_earth_nightmap.jpg"], "ec": ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Solarsystemscope_texture_2k_earth_clouds.jpg/960px-Solarsystemscope_texture_2k_earth_clouds.jpg"], "mw": ["https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Solarsystemscope_texture_8k_stars_milky_way.jpg/1920px-Solarsystemscope_texture_8k_stars_milky_way.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Solarsystemscope_texture_2k_stars_milky_way.jpg/960px-Solarsystemscope_texture_2k_stars_milky_way.jpg"]};
 function ldi(us){return new Promise((ok,no)=>{let k=0;const go=()=>{if(k>=us.length)return no();const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>{k++;go()};im.src=us[k]};go()})}
@@ -5680,6 +5733,7 @@ gl.useProgram(BP);up(1,c,'uPl');up(2,r[1],'uEd');up(3,r[2],'uEn');up(4,r[3],'uEc
 function prog(vs,fs){const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'sh');return s};
   const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,vs));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(P)||'link');return P}
 CT.intro={init(el){
+  root=el;try{const om=document.createElement('div');om.className='om';om.id='orbMenu';om.setAttribute('role','dialog');om.setAttribute('aria-label','Menü');om.innerHTML='<button type="button" class="om-x">Kapat</button><a class="om-sun" href="#ana"><i></i><span class="sun-mark"><i></i></span><small>Ana sayfa</small></a><nav class="om-row">'+[['akademi','Akademi','1.006 ders','ear'],['videolar','Videolar','YouTube','mon'],['piyasa','Piyasa','Fiyatlar ve dominans','sat'],['haberler','Haberler','Gündem ve takvim','jup'],['uyelik','Üyelik','Ne açık, ne gelecek','ura'],['yontem','Yöntem','Nasıl ölçüyorum','mar']].map((m,i)=>'<a href="#'+m[0]+'" style="--i:'+i+'"><i class="pl '+m[3]+'"></i><b>'+m[1]+'</b><small>'+m[2]+'</small></a>').join('')+'</nav>';document.body.appendChild(om);const mb=document.querySelector('.top-menu');const oc=v=>{om.classList.toggle('on',v);document.documentElement.classList.toggle('om-open',v);if(v)om.querySelector('.om-x').focus();else if(mb)mb.focus()};if(mb)mb.addEventListener('click',()=>oc(true));CT.menu=oc;om.querySelector('.om-x').addEventListener('click',()=>oc(false));om.addEventListener('click',e=>{if(e.target.closest('a'))oc(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&om.classList.contains('on'))oc(false)})}catch(e){}
   try{
     root=el;stage=root&&root.querySelector('.intro-stage');cv=root&&root.querySelector('canvas');if(!cv||!stage)return false;
     chs=Array.prototype.slice.call(root.querySelectorAll('.intro-ch'));sunEl=root.querySelector('.intro-sun');pins=Array.prototype.map.call(root.querySelectorAll('.intro-pin'),el=>({el,p:el.getAttribute('data-p').split(',').map(Number),occ:el.getAttribute('data-r')==='1',con:el.classList.contains('intro-con'),k:0}));pins.forEach(pn=>{if(!pn.con)return;const d=(pn.el.getAttribute('data-k')||'0,0,0').split(',').map(Number),K=KEY[Math.min(KEY.length-1,d[0])],C=K[0],T=K[1];pn.k=d[0];let F=[T[0]-C[0],T[1]-C[1],T[2]-C[2]];const fl=Math.hypot(F[0],F[1],F[2]);F=F.map(v=>v/fl);let R=[F[1]*0-F[2]*1,F[2]*0-F[0]*0,F[0]*1-F[1]*0];const rl=Math.hypot(R[0],R[1],R[2])||1;R=R.map(v=>v/rl);const U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]],ty=Math.tan(d[1]*.01745),tp=Math.tan(d[2]*.01745);let D=[F[0]+R[0]*ty+U[0]*tp,F[1]+R[1]*ty+U[1]*tp,F[2]+R[2]*ty+U[2]*tp];const dl=Math.hypot(D[0],D[1],D[2]);pn.p=[C[0]+D[0]/dl*900,C[1]+D[1]/dl*900,C[2]+D[2]/dl*900]});noEl=root.querySelector('#introNo');
@@ -5704,9 +5758,9 @@ CT.intro={init(el){
     document.addEventListener('visibilitychange',kick);
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vis=false});
     if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();measure();kick()}}),{threshold:0}).observe(root);else vis=true;
-    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}sndStop();musStop();tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();musStart()}try{if(vd){vd.currentTime=24.5;vd.playbackRate=1.6}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,20600));
-root.querySelectorAll('.gate-card').forEach(cd=>{const m=cd.querySelector('.gate-mail');if(!m)return;const tx=(m.getAttribute('data-t')||'').replace(/\\n/g,'\n'),d0=(parseFloat(cd.style.getPropertyValue('--d'))||0)*1000+350,stp=Math.max(9,Math.min(26,1500/Math.max(tx.length,1)));m.textContent='';
-for(let k=1;k<=tx.length;k++)tm.push(setTimeout(()=>{m.textContent=tx.slice(0,k);if(k%3===0)tyk()},d0+k*stp))});tm.push(setTimeout(boom,16200))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}try{const om=document.createElement('div');om.className='om';om.id='orbMenu';om.setAttribute('role','dialog');om.setAttribute('aria-label','Menü');om.innerHTML='<button type="button" class="om-x">Kapat</button><a class="om-sun" href="#ana"><i></i><span class="sun-mark"><i></i></span><small>Ana sayfa</small></a><nav class="om-row">'+[['akademi','Akademi','1.006 ders','ear'],['videolar','Videolar','YouTube','mon'],['piyasa','Piyasa','Fiyatlar ve dominans','sat'],['haberler','Haberler','Gündem ve takvim','jup'],['uyelik','Üyelik','Ne açık, ne gelecek','ura'],['yontem','Yöntem','Nasıl ölçüyorum','mar']].map((m,i)=>'<a href="#'+m[0]+'" style="--i:'+i+'"><i class="pl '+m[3]+'"></i><b>'+m[1]+'</b><small>'+m[2]+'</small></a>').join('')+'</nav>';document.body.appendChild(om);const mb=root.querySelector('.intro-menu');const oc=v=>{om.classList.toggle('on',v);document.documentElement.classList.toggle('om-open',v);if(v)om.querySelector('.om-x').focus();else if(mb)mb.focus()};if(mb)mb.addEventListener('click',()=>oc(true));om.querySelector('.om-x').addEventListener('click',()=>oc(false));om.addEventListener('click',e=>{if(e.target.closest('a'))oc(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&om.classList.contains('on'))oc(false)})}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
+    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}sndStop();musOut();try{const o=document.getElementById('orbMenu');if(o&&!o.classList.contains('on'))setTimeout(()=>{if(window.CT&&CT.menu)CT.menu(true)},350)}catch(e){}tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();musStart()}try{if(vd){vd.currentTime=24.5;vd.playbackRate=1}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,41000));
+root.querySelectorAll('.gate-card').forEach(cd=>{const m=cd.querySelector('.gate-mail');if(!m)return;const tx=(m.getAttribute('data-t')||'').replace(/\\n/g,'\n'),d0=(parseFloat(cd.style.getPropertyValue('--d'))||0)*1000+350,L=(parseFloat(cd.style.getPropertyValue('--l'))||3)*1000,stp=Math.max(6,Math.min(26,L*.45/Math.max(tx.length,1)));m.textContent='';
+for(let k=1;k<=tx.length;k++)tm.push(setTimeout(()=>{m.textContent=tx.slice(0,k);if(k%3===0)tyk()},d0+k*stp))});tm.push(setTimeout(boom,36700))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
 const el=document.getElementById('intro');if(el&&CT.intro.init(el)!==true)el.classList.add('nogl');
 }
 
