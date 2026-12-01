@@ -1109,6 +1109,17 @@ nav.main{display:none!important}
 @keyframes gateFlare{0%{opacity:0;transform:scaleX(.02)}30%{opacity:.9}100%{opacity:0;transform:scaleX(1)}}
 .gate-flare{animation-duration:2.6s!important;height:2px!important}
 
+/* v20: büst kartı */
+.intro-gate{--t0:45.5s}
+.gate-fig{position:relative;display:block;width:min(42vh,62vw,330px);aspect-ratio:3/4;margin:0 auto var(--s3);-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
+.gate-fig>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+.gate-lid{position:absolute;left:50.3%;top:12.5%;width:8%;height:2.9%;border-radius:45%;background:linear-gradient(#f6e6a0,#c79a2c 70%,#9a7420);transform:scaleY(0);transform-origin:50% 0}
+.intro.play .gate-lid{animation:wink .55s calc(var(--d) + 3.3s) ease-in-out both}
+@keyframes wink{0%{transform:scaleY(0)}35%,60%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.gate-st .gate-mail{min-height:3.6em;min-width:0;border-left:0;background:none;text-align:center;color:rgba(255,236,206,.92)}
+.gate-ph{display:block;margin-top:6px;font:400 9px/1.2 var(--f-mono);letter-spacing:.1em;color:rgba(255,255,255,.4)}
+.gate-q>b{font-size:clamp(26px,4.4vw,64px)}
+
 </style>
 </head>
 <body>
@@ -1230,9 +1241,14 @@ nav.main{display:none!important}
           <p class="gate-mail num" data-t="Bitcoin obituaries: 477\nSource: 99Bitcoins\nNext block: ~10 min"></p>
           <b class="num">477 KEZ</b><span>&quot;Bitcoin öldü&quot; diye yazıldı</span>
         </div>
-        <div class="gate-card gate-q" style="--d:36.5s;--l:3.6s">
+        <div class="gate-card gate-q" style="--d:36.5s;--l:3.4s">
           <p class="gate-mail num" data-t="$ bitcoin-cli getblockcount\n&gt; ..."></p>
-          <b class="num">GERÇEKTEN Mİ?</b><span>Cevabı zincire sor</span>
+          <b class="num">GERÇEKTEN ÖLDÜ MÜ?</b><span>Onu yazan da hiç cevap vermedi</span>
+        </div>
+        <div class="gate-card gate-st" style="--d:39.9s;--l:5.4s">
+          <figure class="gate-fig"><img alt="" data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Bust_of_Satoshi_Nakamoto_in_Budapest.jpg/960px-Bust_of_Satoshi_Nakamoto_in_Budapest.jpg"><i class="gate-lid"></i></figure>
+          <p class="gate-mail num" data-t="Satoshi Nakamoto\nKim olduğunu hâlâ kimse bilmiyor."></p>
+          <small class="gate-ph">Fotoğraf: Fekist, CC BY-SA 4.0, Wikimedia Commons</small>
         </div>
         <div class="gate-core"><i class="gate-ring"></i><i class="gate-ring r2"></i><i class="gate-flare"></i><span class="gate-mark"><i></i></span></div>
         <p class="gate-t">Bugün okumayı öğrenme sırası sende</p>
@@ -1927,7 +1943,7 @@ nav.main{display:none!important}
 <footer class="foot">
   <div class="wrap">
     <p class="a7 small">CryptoTactic eğitim içeriğidir, yatırım tavsiyesi değildir.</p>
-    <p class="a7 small">Açılış görüntüsü: NASA. Gezegen haritaları: <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, CC BY 4.0.</p>
+    <p class="a7 small">Açılış görüntüsü: NASA. Büst fotoğrafı: Fekist, CC BY-SA 4.0, Wikimedia Commons (göz kırpma eklendi). Gezegen haritaları: <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, CC BY 4.0.</p>
     <p class="b5 foot-l"><a href="#yontem">Yöntem, veri kaynakları ve yasal uyarı</a><a href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube</a><a href="https://x.com/CryptoTacticX" rel="noopener">X</a><a href="https://www.instagram.com/cryptotacticofficial1" rel="noopener">Instagram</a></p>
   </div>
 </footer>
@@ -5716,10 +5732,7 @@ function sndStart(){try{
 function sndStop(){try{if(MG)MG.gain.setTargetAtTime(0,AC.currentTime,1.6)}catch(e){}setTimeout(()=>{sndOn=false},400)}
 function tick(){if(!sndOn||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(440,t+.18);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.6)}catch(e){}}
-function swell(){if(!sndOn||!AC||!MU)return;try{const t=AC.currentTime,n=AC.createBuffer(1,Math.floor(AC.sampleRate*1.6),AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(i/d.length,2.2);
-  const b=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();b.buffer=n;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(5200,t+1.5);g.gain.value=.11;b.connect(f);f.connect(g);g.connect(MU);g.connect(MD);b.start(t)}catch(e){}}
-function boom(){if(!sndOn||!AC||!MU)return;try{const t=AC.currentTime;outAt=seqI;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(82,t);o.frequency.exponentialRampToValueAtTime(41,t+1.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g);g.connect(MU);o.start(t);o.stop(t+3.4);
-  [57,61,64,69,73,76,81].forEach((m,i)=>note(t+.05+i*.11,mf(m+12),2.4,'sine',.05-i*.004,7000,.004,1));[45,52,57,61].forEach(m=>note(t,mf(m),5,'triangle',.04,1500,.8))}catch(e){}}
+function boom(){if(!sndOn||!AC||!MU)return;try{const t=AC.currentTime;[33,45,52,57,64].forEach((m,i)=>note(t,mf(m),7,i<2?'sine':'triangle',i<2?.09:.045,1300,1.3));note(t+1.2,mf(81),3.2,'sine',.028,6000,.01,1)}catch(e){}}
 let MU=null,MD=null,NB=null,seqT=0,seqI=0,seqN=0,outAt=-1;const CH=[[57,60,64,69],[53,57,60,64],[50,53,57,62],[52,56,59,64]],PAT=[0,1,2,3,2,1,2,3,0,2,1,3,2,3,1,2];const mf=m=>440*Math.pow(2,(m-69)/12);
 function note(t,f,d,ty,vol,cut,att,wet){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();att=att||.008;o.type=ty;o.frequency.value=f;fl.type='lowpass';fl.Q.value=att>.1?.7:3;fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(180,cut*(att>.1?.7:.25)),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MU);if(wet)g.connect(MD);o.start(t);o.stop(t+d+.05)}
 function kickd(t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.13);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(MU);o.start(t);o.stop(t+.32)}
@@ -5776,9 +5789,9 @@ CT.intro={init(el){
     document.addEventListener('visibilitychange',kick);
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vis=false});
     if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();measure();kick()}}),{threshold:0}).observe(root);else vis=true;
-    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}sndStop();musOut();try{const o=document.getElementById('orbMenu');if(o&&!o.classList.contains('on'))setTimeout(()=>{if(window.CT&&CT.menu)CT.menu(true)},350)}catch(e){}tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();musStart()}try{if(vd){vd.currentTime=24.5;vd.playbackRate=.9}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,44900));
+    root.classList.add('gl');root.querySelectorAll('.intro-snd').forEach(b=>b.addEventListener('click',()=>{if(sndOn)sndStop();else sndStart();sndBtns()}));document.addEventListener('visibilitychange',()=>{try{if(MG&&sndOn)MG.gain.setTargetAtTime(document.hidden?0:.22,AC.currentTime,.3)}catch(e){}});try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');document.documentElement.classList.add('gate-on');let fin=false;const tm=[];const vd=root.querySelector('#gateVid');root.querySelectorAll('.gate-fig img[data-src]').forEach(im=>{im.onerror=()=>{const c=im.closest('.gate-fig');if(c)c.style.display='none'};im.src=im.getAttribute('data-src')});if(vd&&vd.dataset.src){vd.addEventListener('playing',()=>vd.classList.add('on'));vd.addEventListener('error',()=>vd.classList.remove('on'));vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=15}catch(e){}});vd.addEventListener('timeupdate',()=>{try{if(vd.currentTime<14.5||vd.currentTime>(root.classList.contains('play')?66:23.5))vd.currentTime=15}catch(e){}});vd.src=vd.dataset.src;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}const done=()=>{if(fin)return;fin=true;root.classList.remove('gate');root.classList.remove('play');document.documentElement.classList.remove('gate-on');try{if(vd){vd.pause();vd.removeAttribute('src');vd.load()}}catch(e){}sndStop();musOut();try{const o=document.getElementById('orbMenu');if(o&&!o.classList.contains('on'))setTimeout(()=>{if(window.CT&&CT.menu)CT.menu(true)},350)}catch(e){}tm.forEach(clearTimeout)};const play=snd=>{if(root.classList.contains('play'))return;if(snd){sndStart();musStart()}try{if(vd){vd.currentTime=24.5;vd.playbackRate=.8}}catch(e){}root.classList.add('play');tm.push(setTimeout(done,50100));
 root.querySelectorAll('.gate-card').forEach(cd=>{const m=cd.querySelector('.gate-mail');if(!m)return;const tx=(m.getAttribute('data-t')||'').replace(/\\n/g,'\n'),d0=(parseFloat(cd.style.getPropertyValue('--d'))||0)*1000+350,L=(parseFloat(cd.style.getPropertyValue('--l'))||3)*1000,stp=Math.max(6,Math.min(26,L*.45/Math.max(tx.length,1)));m.textContent='';
-for(let k=1;k<=tx.length;k++)tm.push(setTimeout(()=>{m.textContent=tx.slice(0,k);if(k%3===0)tyk()},d0+k*stp))});tm.push(setTimeout(swell,38800));tm.push(setTimeout(boom,40300))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
+for(let k=1;k<=tx.length;k++)tm.push(setTimeout(()=>{m.textContent=tx.slice(0,k);if(k%3===0)tyk()},d0+k*stp))});tm.push(setTimeout(boom,45500))};const b1=root.querySelector('#gateGo'),b2=root.querySelector('#gateMute');if(b1)b1.addEventListener('click',()=>play(true));if(b2)b2.addEventListener('click',()=>play(false));const sk=root.querySelector('#gateSkip');if(sk)sk.addEventListener('click',done);window.addEventListener('keydown',e=>{if(e.key==='Escape')done()})}}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
 const el=document.getElementById('intro');if(el&&CT.intro.init(el)!==true)el.classList.add('nogl');
 }
 
