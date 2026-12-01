@@ -942,15 +942,15 @@ nav.tabs .nav-news{color:var(--gold)}
 
 /* açılış: film jeneriği gibi. Karanlıkta logo, arkasında patlayan ışık halkası, sonra sahne açılır. Oturumda bir kez oynar. */
 .intro-gate{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;background:#030306;pointer-events:none}
-.intro.gate .intro-gate{display:flex;animation:gateOut 1s 2.9s cubic-bezier(.6,0,.3,1) both}
+.intro.gate .intro-gate{display:flex;animation:gateOut 1s 4.8s cubic-bezier(.6,0,.3,1) both}
 .gate-core{position:relative;display:grid;place-items:center;width:min(70vw,420px);aspect-ratio:1}
-.gate-core>img{position:relative;width:min(56vw,260px);height:auto;opacity:0;animation:gateLogo 1.5s .55s cubic-bezier(.2,.7,.2,1) both}
-.gate-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,214,140,.9);box-shadow:0 0 60px 8px rgba(255,170,70,.55),inset 0 0 50px rgba(255,190,100,.4);opacity:0;animation:gateRing 1.9s .1s cubic-bezier(.1,.6,.2,1) both}
-.gate-ring.r2{border-color:rgba(127,230,242,.7);box-shadow:0 0 50px 4px rgba(90,200,240,.35);animation-delay:.32s;animation-duration:2.2s}
-.gate-flare{position:absolute;left:50%;top:50%;width:160vw;height:3px;margin:-1.5px 0 0 -80vw;background:linear-gradient(90deg,rgba(255,220,160,0),rgba(255,236,200,.95) 50%,rgba(255,220,160,0));opacity:0;animation:gateFlare 1.6s .05s ease-out both}
-.gate-core::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,rgba(255,214,140,.9) 22%,rgba(255,150,50,.35) 55%,rgba(255,150,50,0) 100%);opacity:0;animation:gateBurst 1.5s .05s cubic-bezier(.1,.7,.2,1) both}
-.gate-t{margin-top:var(--s3);font:500 clamp(13px,1.2vw,16px)/1.3 var(--f-mono);letter-spacing:.34em;text-transform:uppercase;color:#fff;opacity:0;animation:gateTxt 1.1s 1.25s ease-out both}
-.gate-s{margin-top:var(--s2);font-size:12px;letter-spacing:.2em;color:rgba(255,236,206,.7);opacity:0;animation:gateTxt 1.1s 1.5s ease-out both}
+.gate-core>img{position:relative;width:min(56vw,260px);height:auto;opacity:0;animation:gateLogo 1.5s 2.45s cubic-bezier(.2,.7,.2,1) both}
+.gate-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,214,140,.9);box-shadow:0 0 60px 8px rgba(255,170,70,.55),inset 0 0 50px rgba(255,190,100,.4);opacity:0;animation:gateRing 1.9s 2.00s cubic-bezier(.1,.6,.2,1) both}
+.gate-ring.r2{border-color:rgba(127,230,242,.7);box-shadow:0 0 50px 4px rgba(90,200,240,.35);animation-delay:2.22s;animation-duration:2.2s}
+.gate-flare{position:absolute;left:50%;top:50%;width:160vw;height:3px;margin:-1.5px 0 0 -80vw;background:linear-gradient(90deg,rgba(255,220,160,0),rgba(255,236,200,.95) 50%,rgba(255,220,160,0));opacity:0;animation:gateFlare 1.6s 1.95s ease-out both}
+.gate-core::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,rgba(255,214,140,.9) 22%,rgba(255,150,50,.35) 55%,rgba(255,150,50,0) 100%);opacity:0;animation:gateBurst 1.5s 1.95s cubic-bezier(.1,.7,.2,1) both}
+.gate-t{margin-top:var(--s3);font:500 clamp(13px,1.2vw,16px)/1.3 var(--f-mono);letter-spacing:.34em;text-transform:uppercase;color:#fff;opacity:0;animation:gateTxt 1.1s 3.15s ease-out both}
+.gate-s{margin-top:var(--s2);font-size:12px;letter-spacing:.2em;color:rgba(255,236,206,.7);opacity:0;animation:gateTxt 1.1s 3.40s ease-out both}
 @keyframes gateBurst{0%{opacity:0;transform:scale(.05)}18%{opacity:1}100%{opacity:0;transform:scale(4.2)}}
 @keyframes gateRing{0%{opacity:0;transform:scale(.04)}15%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
 @keyframes gateFlare{0%{opacity:0;transform:scaleX(.02)}22%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
@@ -959,6 +959,10 @@ nav.tabs .nav-news{color:var(--gold)}
 @keyframes gateOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.intro.gate .intro-gate{display:none}}
 
+.gate-date{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;opacity:0;animation:gateDate 2s .15s ease-in-out both}
+.gate-date>b{display:block;font:600 clamp(30px,5.2vw,76px)/1 var(--f-mono);letter-spacing:.12em}
+.gate-date>span{display:block;margin-top:var(--s3);font:500 clamp(12px,1.2vw,16px)/1.3 var(--f-mono);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,236,206,.8)}
+@keyframes gateDate{0%{opacity:0;letter-spacing:.1em}22%,72%{opacity:1}100%{opacity:0}}
 /* güneş: CryptoTactic logosu, çevresine ışık saçar */
 .intro-sun{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform}
 .intro-sun>img{position:absolute;z-index:2;max-width:none;left:-95px;top:-27px;width:190px;height:auto;filter:brightness(1.25) drop-shadow(0 0 18px rgba(255,200,110,.95)) drop-shadow(0 0 60px rgba(255,160,60,.7))}
@@ -1028,6 +1032,7 @@ nav.tabs .nav-news{color:var(--gold)}
       <div class="intro-sun" aria-hidden="true"><i class="sun-rays"></i><i class="sun-glow"></i><img src="logo.png" alt="" width="150"></div>
       <div class="intro-shade" aria-hidden="true"></div>
       <div id="introGate" class="intro-gate" aria-hidden="true">
+        <div class="gate-date"><b class="num">3 OCAK 2009</b><span>Bitcoin'in ilk bloğu</span></div>
         <div class="gate-core"><i class="gate-ring"></i><i class="gate-ring r2"></i><i class="gate-flare"></i><img src="logo.png" alt="" width="260"></div>
         <p class="gate-t">Teknik ve temel analiz akademisi</p>
         <p class="gate-s num">1.006 ders, 8 aşama</p>
@@ -5522,7 +5527,7 @@ CT.intro={init(el){
     document.addEventListener('visibilitychange',kick);
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vis=false});
     if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();measure();kick()}}),{threshold:0}).observe(root);else vis=true;
-    root.classList.add('gl');try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');setTimeout(()=>root.classList.remove('gate'),4100)}}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
+    root.classList.add('gl');try{if(!still&&(window.scrollY||0)<40&&!sessionStorage.getItem('ct_gate')){sessionStorage.setItem('ct_gate','1');root.classList.add('gate');setTimeout(()=>root.classList.remove('gate'),6000)}}catch(e){}hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
 const el=document.getElementById('intro');if(el&&CT.intro.init(el)!==true)el.classList.add('nogl');
 }
 
