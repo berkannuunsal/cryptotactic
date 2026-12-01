@@ -711,8 +711,8 @@ select option{background:var(--paper);color:var(--ink)}
 .tick{position:fixed;inset:auto 0 var(--tabs) 0;z-index:39;height:var(--tick);overflow:hidden;background:var(--paper);border-top:1px solid var(--line-2)}
 .tick[hidden]{display:none}
 .tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;z-index:1;width:var(--edge);pointer-events:none}
-.tick::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(245,240,230,0))}
-.tick::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(245,240,230,0))}
+.tick::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(10,9,14,0))}
+.tick::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(10,9,14,0))}
 .tick-in{display:flex;width:max-content;height:100%;animation:tick 80s linear infinite}
 .tick:hover .tick-in,.tick:focus-within .tick-in,.tick:focus .tick-in{animation-play-state:paused}
 .tk{display:flex;align-items:center;gap:10px;padding:0 20px;border-right:1px solid var(--line);font:400 13px/1 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
@@ -880,6 +880,49 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
   .pnl{padding:var(--s3)}
 }
 
+/* ---------- bütün site koyu: tek zemin, altın vurgu; sayfalar arasında açık-koyu geçişi yok ---------- */
+body{--paper:#0a090e; --cream:#14111b; --panel:rgba(18,15,25,.82); --line:#2b2636; --line-2:#514a61; --ink:#F5F0E6; --smoke:#aaa3b6;
+  --gold:#E3C27A; --gold-t:#E3C27A; --up:#4FD39A; --down:#FF7A6B; --up-rgb:79,211,154; --down-rgb:255,122,107;
+  --evA:#F5F0E6; --evB:#E3C27A; --evC:#C4B49A; --evD:#9d93a8; --evE:#7FE6F2;
+  background:radial-gradient(70% 50% at 100% 0%,rgba(227,150,60,.10) 0%,rgba(227,150,60,0) 70%),#0a090e;background-attachment:fixed;color:var(--ink)}
+canvas#world{display:none}
+input,select,textarea{color:var(--ink)}
+.sec.open :is(h1,h3,p,.tag,span,b){text-shadow:none}
+
+/* ---------- giriş: kaydırdıkça mumlardan kurulu şehrin içinden geçen sahne ---------- */
+.intro{position:relative;z-index:1;height:440vh;background:#070508}
+.intro-stage{position:sticky;top:var(--top);height:calc(100vh - var(--top) - var(--tick) - var(--tabs));overflow:hidden;
+  background:#08060a}
+.intro-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 60% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(6,4,6,.62) 0%,rgba(6,4,6,.2) 36%,rgba(6,4,6,0) 60%),linear-gradient(180deg,rgba(6,4,6,.35) 0%,rgba(6,4,6,0) 18%,rgba(6,4,6,0) 74%,rgba(10,9,14,.95) 100%)}
+.intro-hud{position:absolute;left:var(--edge);right:var(--edge);top:var(--s4);display:flex;justify-content:space-between;align-items:baseline;
+  font:500 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,240,214,.82)}
+.intro-brand{text-transform:none}
+.intro-count>b{font-weight:500;color:#fff}
+.intro-ch{position:absolute;left:var(--edge);bottom:16%;max-width:min(860px,calc(100% - 2*var(--edge)));opacity:0;visibility:hidden;will-change:opacity,transform}
+.intro-ch:first-of-type{opacity:1;visibility:visible}
+.intro-t{font:600 clamp(30px,4.8vw,78px)/1 var(--f-head);letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.intro-ch>p{margin-top:var(--s3);max-width:46ch;font-size:clamp(15px,1.25vw,19px);line-height:1.5;color:rgba(255,244,226,.9)}
+.intro-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
+.intro-acts>.btn:not(.gold){color:#fff;border-color:rgba(255,255,255,.6);background:rgba(7,5,8,.35)}
+.intro-bar{position:absolute;left:var(--edge);right:var(--edge);bottom:var(--s4);height:2px;background:rgba(255,240,214,.22)}
+.intro-bar>i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.intro-scroll{position:absolute;right:var(--edge);bottom:calc(var(--s4) + 14px);font:500 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,240,214,.8)}
+.intro-scroll::after{content:"";display:inline-block;width:1px;height:22px;margin-left:10px;vertical-align:middle;background:rgba(255,240,214,.8);animation:introHint 1.8s ease-in-out infinite}
+@keyframes introHint{0%,100%{transform:scaleY(.35);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}}
+/* WebGL yoksa: kısa, sabit başlık */
+.intro.nogl{height:auto}
+.intro.nogl .intro-stage{position:relative;top:0;height:auto;padding:var(--s6) 0 var(--s5)}
+.intro.nogl canvas,.intro.nogl .intro-bar,.intro.nogl .intro-scroll,.intro.nogl .intro-hud{display:none}
+.intro.nogl .intro-ch{position:relative;left:auto;bottom:auto;margin:0 var(--edge) var(--s5);opacity:1!important;visibility:visible!important;transform:none!important}
+@media (max-width:900px){
+  .intro{height:380vh}
+  .intro-ch{bottom:13%}
+  .intro-shade{background:linear-gradient(180deg,rgba(7,5,8,.45) 0%,rgba(7,5,8,0) 20%,rgba(7,5,8,.1) 45%,rgba(7,5,8,.78) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.intro-scroll::after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -929,10 +972,39 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
 
 <!-- ============ ANA SAYFA ============ -->
 <section id="v-ana">
+  <section id="intro" class="intro" aria-label="Giriş">
+    <div class="intro-stage">
+      <canvas id="introCv" aria-hidden="true"></canvas>
+      <div class="intro-shade" aria-hidden="true"></div>
+      <div class="intro-hud">
+        <span class="intro-brand">CRYPTOTACTIC</span>
+        <span class="intro-count num"><b id="introNo">01</b> / 04</span>
+      </div>
+      <div class="intro-ch">
+        <h2 class="intro-t">Teknik analizi<br>sırayla öğren</h2>
+        <p>1.006 ders, 8 aşama. İlk 149 ders herkese açık.</p>
+      </div>
+      <div class="intro-ch">
+        <h2 class="intro-t">Önce mumu oku</h2>
+        <p>Buradaki her kule bir mum. Gövde açılış ile kapanışı, fitil en yüksek ile en düşük fiyatı gösterir. İlk aşama bununla başlıyor.</p>
+      </div>
+      <div class="intro-ch">
+        <h2 class="intro-t">Sonra yapıyı gör</h2>
+        <p>Trend, destek, direnç, formasyon. Mumlar yan yana gelince çıkan yapıyı aşama aşama anlatıyorum.</p>
+      </div>
+      <div class="intro-ch">
+        <h2 class="intro-t">Hangi yöntem tuttu,<br>hangisi tutmadı</h2>
+        <p>Test kurabildiğim her yöntemin geçmiş verideki sonucunu dersin üstüne yazıyorum.</p>
+        <p class="intro-acts"><a class="btn gold" href="#akademi">Akademiye gir</a><a class="btn" href="#piyasa">Piyasaya bak</a></p>
+      </div>
+      <div class="intro-bar" aria-hidden="true"><i></i></div>
+      <p class="intro-scroll" aria-hidden="true">Kaydır</p>
+    </div>
+  </section>
   <section id="show" class="show" aria-labelledby="showT">
     <div class="show-in">
       <div class="show-txt">
-        <p class="tag"><b>/</b> BERKAN ÜNSAL'IN TEKNİK ANALİZ DERSLERİ</p>
+        <p class="tag"><b>/</b> CRYPTOTACTIC TEKNİK ANALİZ DERSLERİ</p>
         <p class="show-note">1.006 ders, ilk 149'u herkese açık.</p>
         <div class="show-copy in">
           <h2 id="showT">Wyckoff</h2>
@@ -949,8 +1021,8 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a7 hero">
         <p class="tag"><b>/ 01</b> ANA SAYFA</p>
-        <h1 class="h2t"><span class="dim">Teknik analizi sırayla öğren,</span><span>hangi yöntem tuttu hangisi tutmadı gör.</span></h1>
-        <p class="lede">Burada 1.006 yazılı ders var, hepsini 8 aşamaya dizdim. Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve her dersin üstüne A ile E arasında bir kanıt harfi yazıyorum. Harfler kanıtın türünü gösterir, E en kötü not anlamına gelmez. Testte tutmayanı da yazıyorum. İlk 3 aşama ücretsiz.</p>
+        <h1 class="h2t"><span class="dim">Teknik analizi sırayla öğren,</span><span>hangi yöntem tuttu, hangisi tutmadı gör.</span></h1>
+        <p class="lede">Burada 1.006 yazılı ders var, hepsini 8 aşamaya dizdim. Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve her dersin üstüne A ile E arasında bir kanıt harfi yazıyorum. Harfler kanıtın türünü gösterir, E en kötü not anlamına gelmez. Testte tutmayanı da yazıyorum. İlk 3 aşamadaki 149 ders herkese açık.</p>
         <p class="acts"><a id="ctaGo" class="btn gold" href="#akademi">1. aşamaya başla</a><a class="btn line" href="#videolar">Videolara git</a></p>
       </div>
       <div class="a6 next" role="group" aria-label="Sıradaki dersin">
@@ -1012,7 +1084,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
           <li class="step"><span class="no num" aria-hidden="true">02</span><div><h3>Grafikte kendin bak</h3><p>Dersin sonunda TradingView'da nasıl uygulanacağı ve bir ödev var. Anlatılanı kendi grafiğinde bulmadan sonraki derse geçme.</p></div></li>
           <li class="step"><span class="no num" aria-hidden="true">03</span><div><h3>Bitirdiğini işaretle</h3><p>İşaretlediğin dersi site hatırlar, bir sonraki gelişinde kaldığın yerden açar. Aşamayı zaten biliyorsan tek düğmeyle geçebilirsin.</p></div></li>
         </ol>
-        <p><a id="howGo" class="go" href="#akademi">Aşamaların listesine bak</a></p>
+        <p><a id="howGo" class="go" href="#akademi">Aşama listesini aç</a></p>
       </div>
     </div>
   </section>
@@ -1035,7 +1107,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
           <li><div class="part"><b class="k">Ödev ve quiz</b> <span class="v">Kendi grafiğinde yapacağın bir alıştırma ve dersi anlayıp anlamadığını gösteren kısa sorular.</span></div></li>
         </ol>
         <p class="small">Bunların yanında her derste kısa bir tarihçe, işlem planı örneği, özet, sözlük ve kaynak listesi de bulunur. İşlem planı bir örnektir, ne yapacağını söylemez.</p>
-        <p><a id="firstLesson" class="go" href="#akademi">İlk dersi açıp kendin bak</a></p>
+        <p><a id="firstLesson" class="go" href="#akademi">İlk dersi aç</a></p>
       </div>
     </div>
   </section>
@@ -1044,9 +1116,9 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a5 head">
         <p class="tag"><b>/</b> KANIT</p>
-        <h2>Hangi yöntem işe yarıyor?</h2>
-        <p>1.006 dersin yalnızca 44'ü A aldı. Yani geçmiş veride tutarlı çalışan yöntem sayısı az, bunu baştan bil. Dağılımın tamamı aşağıda.</p>
-        <p><a class="go" href="#yontem">Seviyeleri nasıl verdiğimi oku</a></p>
+        <h2>Hangi yöntem testte tuttu?</h2>
+        <p>1.006 dersin yalnızca 44'ü A aldı. Geçmiş veride tutarlı çalışan yöntem sayısı az. Dağılımın tamamı aşağıda.</p>
+        <p><a class="go" href="#yontem">Kanıt harflerini nasıl verdiğimi oku</a></p>
       </div>
       <div class="b6 evbox">
         <div id="evbar" class="stack"></div>
@@ -1070,10 +1142,10 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
       </section>
       <section id="aboutBox" class="b5">
         <p class="tag"><b>/</b> KİM YAZIYOR</p>
-        <h2>Berkan kimdir, bu site ne yapmaz</h2>
+        <h2>CryptoTactic nedir, bu site ne yapmaz</h2>
         <ul class="rows">
-          <li>Ben Berkan Ünsal. Bu siteyi ve YouTube'daki @CryptoTacticOfficial kanalını ben hazırlıyorum.</li>
-          <li>Bir yöntemi anlatmadan önce gerçek veride test ediyorum. Sonuç kötü çıkarsa dersin içinde onu da görürsün.</li>
+          <li>CryptoTactic, teknik analizi sırayla anlatan Türkçe bir eğitim yayını. Bu site ve YouTube'daki @CryptoTacticOfficial kanalı aynı elden çıkıyor.</li>
+          <li>Test kurabildiğim yöntemi anlatmadan önce geçmiş veride test ediyorum. C ve E harfli derslerde test yok. Sonuç kötü çıkarsa onu da dersin içinde görürsün.</li>
           <li>Bu site sinyal vermez. Hangi coini alacağını ya da ne zaman satacağını söylemez.</li>
           <li>Kazanç sözü vermiyorum. Burada grafiği okumayı öğrenirsin, kararını kendin verirsin.</li>
           <li>Yazdıklarımın hiçbiri yatırım tavsiyesi sayılmaz.</li>
@@ -1090,16 +1162,16 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
       </div>
       <div class="b8">
         <div id="faq" class="faq">
-          <details class="qa" open><summary><span class="q">Site ücretsiz mi?</span><span class="vh qa-s">Yanıtı kapat</span></summary><p class="ans">Bugün 1.006 dersin hepsi açık, para ödemeden okursun. Üyelik başladığında ilk 3 aşamadaki 149 ders, piyasa sayfası, sözlük ve mum laboratuvarı ücretsiz kalacak. 4. aşamadan sonraki derslerin tam metni üyelere ayrılacak.</p></details>
-          <details class="qa"><summary><span class="q">Dersleri kim hazırlıyor?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Ben, Berkan Ünsal. Derslerin hepsini ben yazdım.</p></details>
+          <details class="qa" open><summary><span class="q">Dersler herkese açık mı?</span><span class="vh qa-s">Yanıtı kapat</span></summary><p class="ans">Bugün 1.006 dersin hepsi herkese açık, para ödemeden okursun. Üyelik başladığında ilk 3 aşamadaki 149 ders, piyasa sayfası, sözlük ve mum laboratuvarı herkese açık kalacak. 4. aşamadan 8. aşamaya kadar olan derslerin tam metni üyelere ayrılacak.</p></details>
+          <details class="qa"><summary><span class="q">Dersleri kim hazırlıyor?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Dersleri CryptoTactic hazırlıyor. Site ve YouTube kanalı aynı elden çıkıyor.</p></details>
           <details class="qa"><summary><span class="q">Yatırım tavsiyesi veriyor musun?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Hayır. Sinyal paylaşmıyorum, hangi coini alacağını ya da ne zaman satacağını söylemiyorum. Burada grafiği ve veriyi okumayı öğrenirsin, kararı kendin verirsin.</p></details>
-          <details class="qa"><summary><span class="q">Kanıt seviyesi ne demek?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve dersin üstüne A ile E arasında bir harf yazıyorum. A geçmiş veride tutarlı çalıştı demek, D testte işe yaramadı demek. C ve E derslerinde test yok, nedeni Yöntem sayfasında yazıyor. Harf geçmişi anlatır, yarın ne olacağını söylemez.</p></details>
-          <details class="qa"><summary><span class="q">D almış bir yöntem neden hâlâ sitede?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Çünkü o yöntemi başka yerde mutlaka duyacaksın. Neden çalışmadığını burada rakamıyla görmüş olursun. Test sonucunu sakladığım tek bir ders yok.</p></details>
+          <details class="qa"><summary><span class="q">Kanıt harfi ne demek?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve dersin üstüne A ile E arasında bir harf yazıyorum. A geçmiş veride tutarlı çalıştı demek, D testte işe yaramadı demek. C ve E harfli derslerde test yok, nedeni Yöntem sayfasında yazıyor. Harf geçmişi anlatır, yarın ne olacağını söylemez.</p></details>
+          <details class="qa"><summary><span class="q">D almış bir yöntem neden hâlâ sitede?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Çünkü o yöntemi başka yerde de duyabilirsin. Neden tutmadığını burada rakamıyla görürsün. Sonuç kötü çıktı diye test sonucunu saklamıyorum.</p></details>
           <details class="qa"><summary><span class="q">Üyelik ne zaman başlıyor, ne kadar olacak?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">İkisi de belli değil. Tarih ve fiyat kesinleşmediği için rakam yazmıyorum. Kesinleşince Üyelik sayfasına yazarım ve YouTube kanalından duyururum.</p></details>
           <details class="qa"><summary><span class="q">Veriler nereden geliyor, ne kadar güncel?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">Fiyat, piyasa değeri ve hacim CoinGecko'dan gelir, sayfa açıkken dakikada bir yenilenir. ETF akışları CryptoETF'ten gelir ve bir iş günü gecikmelidir. Ekonomi gündemini elle derliyorum, üstünde derleme tarihi yazar. Canlı bağlantı yoksa sayfanın üst köşesinde tarihiyle &quot;Anlık görüntü&quot; yazısını görürsün.</p></details>
           <details class="qa"><summary><span class="q">Nereden başlamalıyım?</span><span class="vh qa-s">Yanıtı aç</span></summary><p class="ans">1. aşamanın ilk dersinden. Mumu ve trendi zaten biliyorsan o aşamayı &quot;Bu aşamayı biliyorum, geç&quot; düğmesiyle atla ve 2. aşamadan devam et. Tek bir konuyu arıyorsan Akademi'deki arama kutusuna yaz.</p></details>
         </div>
-        <p><a class="go" href="#yontem">Yöntem sayfasında daha uzun anlattım</a></p>
+        <p><a class="go" href="#yontem">Yöntem sayfasını aç</a></p>
       </div>
     </div>
   </section>
@@ -1112,7 +1184,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a6 hero">
         <p class="tag"><b>/ 02</b> AKADEMİ</p>
-        <h1 class="h2t"><span class="dim">8 aşama, 1.006 ders.</span><span>Sırayla git ya da aradığını bul.</span></h1>
+        <h1 class="h2t"><span class="dim">8 aşamada 1.006 ders var,</span><span>sırayla git ya da aradığını bul.</span></h1>
         <div class="acad-now in" aria-live="polite">
           <p class="acad-k"><b id="acadNo" class="num">01</b><span id="acadName"></span></p>
           <p id="acadDesc" class="acad-d"></p>
@@ -1183,7 +1255,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
         <div class="kv"><b class="k">Dominans</b><span class="v">Bir varlığın piyasa değerinin toplam kripto piyasa değerine oranı.</span></div>
         <div class="kv"><b class="k">Enflasyon</b><span class="v">Fiyatların genel düzeyinin zaman içinde yükselmesi, yani paranın satın alma gücünün azalması.</span></div>
         <div class="kv"><b class="k">FDV</b><span class="v">Tam seyreltilmiş değer, yani fiyatın azami arzla çarpımı.</span></div>
-        <div class="kv"><b class="k">Fibonacci düzeltmesi</b><span class="v">Bir fiyat hareketinin yüzde 38,2, yüzde 50 ve yüzde 61,8 gibi oranlarına yatay çizgiler çeken çizim aracı.</span></div>
+        <div class="kv"><b class="k">Fibonacci düzeltmesi</b><span class="v">Bir fiyat hareketinin %38,2, %50 ve %61,8 gibi oranlarına yatay çizgiler çeken çizim aracı.</span></div>
         <div class="kv"><b class="k">Fonlama oranı</b><span class="v">Vadesiz vadeli işlemlerde sözleşme fiyatını spot fiyata yakın tutmak için uzun ve kısa pozisyon sahiplerinin belirli aralıklarla birbirine ödediği oran.</span></div>
         <div class="kv"><b class="k">Hacim</b><span class="v">Belirli sürede el değiştiren toplam tutar.</span></div>
         <div class="kv"><b class="k">Hareketli ortalama</b><span class="v">Son belirli sayıda mumun kapanış fiyatlarının ortalaması, her yeni mumla yeniden hesaplanır. Basit olanı böyledir, ağırlıklı türleri son mumlara daha çok pay verir.</span></div>
@@ -1197,7 +1269,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
         <div class="kv"><b class="k">Resesyon</b><span class="v">Ekonomik faaliyetin ülke genelinde ve aylarca süren biçimde daralması.</span></div>
         <div class="kv"><b class="k">RSI</b><span class="v">Son dönemdeki yükselişlerin ve düşüşlerin büyüklüğünü karşılaştırıp 0 ile 100 arasında bir sayıya çeviren indikatör.</span></div>
         <div class="kv"><b class="k">Sabit coin</b><span class="v">Değerini bir para birimine, çoğunlukla dolara eşit tutmayı hedefleyen kripto varlık.</span></div>
-        <div class="kv"><b class="k">Spot ETF</b><span class="v">Borsada işlem gören ve elinde gerçekten o varlığı tutan fon.</span></div>
+        <div class="kv"><b class="k">Spot ETF</b><span class="v">Borsada işlem gören ve varlığın kendisini elinde tutan fon.</span></div>
         <div class="kv"><b class="k">Stop</b><span class="v">Fiyat önceden belirlediğin seviyeye gelince pozisyonu kapatmak üzere verilen emir. Hızlı hareketlerde emir o fiyattan değil, daha kötü bir fiyattan gerçekleşebilir.</span></div>
         <div class="kv"><b class="k">Tahvil faizi</b><span class="v">Bir tahvili bugünkü fiyatından alıp vadesine kadar tutan kişinin elde edeceği yıllık getiri oranı.</span></div>
         <div class="kv"><b class="k">Trend</b><span class="v">Fiyatın belirli bir süre boyunca ağırlıklı olarak ilerlediği yön.</span></div>
@@ -1215,8 +1287,8 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a7 hero">
         <p class="tag"><b>/ 03</b> VİDEOLAR</p>
-        <h1 class="h2t"><span class="dim">Haftalık videolar.</span><span>Her biri bir derse bağlı.</span></h1>
-        <p class="lede">Videoda anlattığım konunun yazılı dersi altında yazar. Video YouTube'da açılır.</p>
+        <h1 class="h2t"><span class="dim">Haftalık videolar</span><span>ve ilgili yazılı dersler</span></h1>
+        <p class="lede">Videonun ilgili yazılı dersi varsa bağlantısı altında durur. Video YouTube'da açılır.</p>
         <p class="acts"><a class="btn line" href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube kanalını aç</a></p>
       </div>
     </div>
@@ -1426,7 +1498,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a7 hero">
         <p class="tag"><b>/ 05</b> ÜYELİK</p>
-        <h1 class="h2t"><span class="dim">Şu an her şey açık.</span><span>Üyelik başlayınca ne değişecek, aşağıda.</span></h1>
+        <h1 class="h2t"><span class="dim">Şu an bütün dersler herkese açık,</span><span>üyelik başlayınca değişecekler aşağıda.</span></h1>
         <p class="lede">Bugün sitedeki 1.006 dersin hepsini okuyabilirsin. Üyelik başlayınca şunlar değişecek:</p>
       </div>
     </div>
@@ -1438,7 +1510,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
         <h2>Herkese açık</h2>
         <ol id="freeList" class="rows no">
           <li>1., 2. ve 3. aşamadaki 149 dersin tamamı</li>
-          <li>Bütün derslerin başlığı, özeti ve kanıt seviyesi</li>
+          <li>Bütün derslerin başlığı, özeti ve kanıt harfi</li>
           <li>Mum laboratuvarı ve sözlük</li>
           <li>Piyasa sayfasının tamamı</li>
           <li>Haftalık videoların herkese açık olanları</li>
@@ -1458,7 +1530,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
   <div class="sec solid">
     <div class="wrap">
       <div class="a7">
-        <p>Fiyat belli değil, satın alma adımı da henüz yok. Ödeme, e-posta ile giriş ve yasal metinler site kendi alan adına taşınınca eklenecek. O güne kadar duyuruları YouTube kanalından yaparım.</p>
+        <p>Fiyat belli değil, satın alma adımı da henüz yok. Ödeme, e-posta ile giriş ve yasal metinler henüz eklenmedi. Eklenince YouTube kanalından duyururum.</p>
         <p class="acts"><a class="btn line" href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube kanalını aç</a></p>
       </div>
     </div>
@@ -1471,11 +1543,11 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
     <div class="wrap">
       <div class="a7 hero">
         <p class="tag"><b>/ 06</b> YÖNTEM</p>
-        <h1 class="h2t"><span class="dim">Yöntem ve hakkında.</span><span>Neyi nasıl ölçüyorum.</span></h1>
+        <h1 class="h2t"><span class="dim">Yöntem ve site hakkında:</span><span>neyi nasıl ölçüyorum</span></h1>
       </div>
       <section class="a6 what">
         <h3>CryptoTactic nedir?</h3>
-        <p>CryptoTactic, teknik analiz ve kripto piyasasını okuma üzerine Türkçe bir eğitim yayını. Siteyi ve YouTube kanalını ben, Berkan Ünsal hazırlıyorum.</p>
+        <p>CryptoTactic, teknik analiz ve kripto piyasasını okuma üzerine Türkçe bir eğitim yayını. Site ve YouTube kanalı aynı elden çıkıyor.</p>
         <p>Yatırım tavsiyesi, sinyal ya da portföy hizmeti vermiyorum.</p>
         <p>Kanallar: <a href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube</a>, <a href="https://x.com/CryptoTacticX" rel="noopener">X</a>, <a href="https://www.instagram.com/cryptotacticofficial1" rel="noopener">Instagram</a></p>
       </section>
@@ -1485,7 +1557,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
   <section class="sec solid">
     <div class="wrap">
       <div class="a4 head">
-        <h3>Kanıt seviyeleri</h3>
+        <h3>Kanıt harfleri</h3>
       </div>
       <div class="b8">
         <p>Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve derse bir harf veriyorum. Harfler bir not sıralaması olarak okunmasın, her biri elimdeki kanıtın türünü gösterir. Harf yöntemin geçmişteki sonucunu anlatır, gelecekte ne olacağını söylemez.</p>
@@ -1496,7 +1568,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
           <div class="kv"><b class="k">D</b><span class="v">Çürütüldü ya da spekülatif. Testte işe yaramadı ya da dayanağı yok. 159 ders.</span></div>
           <div class="kv"><b class="k">E</b><span class="v">Tanım ve araç. Test edilecek bir iddia yok, kavram ya da araç anlatıyor. 229 ders.</span></div>
         </div>
-        <p class="small">D almış bir yöntemin dersi de sitede durur. Neden tutmadığını da gör.</p>
+        <p class="small">D almış yöntemin dersi de sitede durur, neden tutmadığını orada okursun.</p>
       </div>
     </div>
   </section>
@@ -1508,9 +1580,9 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
       </div>
       <div class="b8">
         <p>Teknik analiz fiyatın kendisine bakar. Elindeki malzeme grafiktir, yani mumlar, hacim ve bunlardan hesaplanan indikatörler. Sorduğu soru, fiyatın geçmişte nasıl davrandığı ve o davranışın kurala bağlanıp bağlanamayacağıdır.</p>
-        <p>Temel analiz fiyatın arkasındaki koşullara bakar. Kriptoda bu, bir coinin arzının nasıl arttığı, ne kadarının henüz dolaşıma girmediği ve ağın gerçekten kullanılıp kullanılmadığı demektir. Ekonomi tarafında merkez bankası kararları ve enflasyon verileri gelir.</p>
+        <p>Temel analiz fiyatın arkasındaki koşullara bakar. Kriptoda bu, bir coinin arzının nasıl arttığı, ne kadarının henüz dolaşıma girmediği ve ağın ne kadar kullanıldığı demektir. Ekonomi tarafında merkez bankası kararları ve enflasyon verileri gelir.</p>
         <p>İkisi farklı sorulara yanıt arar, biri öbürünün yerini tutmaz. Hangisine ne kadar ağırlık vereceğin senin kararın. Ben ikisini de anlatıyorum, ikisini de mümkün olan yerde test ediyorum.</p>
-        <p>Bu sitenin ağırlığı teknik analizde, bunu açıkça söyleyeyim. Temel analiz tarafında sunduğum şey sınırlı. Piyasa sayfasındaki Ekonomi gündemi sekmesinde elle derlediğim, tarihli ve kaynaklı maddeler var. Tablolarda dolaşımdaki arzı ve seyrelmeyi gösteren FDV / PD oranını bulursun. ABD spot ETF'lerine giren çıkan parayı da Dominans ve ETF sekmesinde gösteriyorum. Şirket bilançosu, proje incelemesi ya da ekonomi yorumu yazmıyorum.</p>
+        <p>Bu sitenin ağırlığı teknik analizde. Temel analiz tarafında sunduğum şey sınırlı. Piyasa sayfasındaki Ekonomi gündemi sekmesinde elle derlediğim, tarihli ve kaynaklı maddeler var. Tablolarda dolaşımdaki arzı ve seyrelmeyi gösteren FDV / PD oranını bulursun. ABD spot ETF'lerine giren çıkan parayı da Dominans ve ETF sekmesinde gösteriyorum. Şirket bilançosu, proje incelemesi ya da ekonomi yorumu yazmıyorum.</p>
         <p><a id="fundGo" class="go" href="#ekonomi">Ekonomi gündemini aç</a></p>
       </div>
     </div>
@@ -1556,8 +1628,8 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
         <h3>Bu sitede ne saklanır?</h3>
       </div>
       <div class="b8">
-        <p>İşaretlediğin dersler ve hangi gün işaretlediğin, son açtığın ders, takma adın, haftalık hedefin ve kanıt filtresini açık bırakıp bırakmadığın tarayıcında saklanır.</p>
-        <p>Siteyi Claude hesabınla açtıysan aynı bilgi yalnızca senin erişebildiğin bir alana da yazılır.</p>
+        <p>İşaretlediğin dersler ve hangi gün işaretlediğin, son açtığın ders, takma adın, haftalık hedefin ve kanıt süzgecini açık bırakıp bırakmadığın tarayıcında saklanır.</p>
+        <p>İlerlemen yalnızca bu tarayıcıda saklanır. Tarayıcı verisini silersen o da silinir.</p>
         <p>E-posta, telefon ya da ödeme bilgisi istemiyorum. Yazı tipleri Google Fonts'tan yüklenir.</p>
         <p>İlerleme kartı senin cihazında üretilir ve yalnızca sen indirirsin.</p>
       </div>
@@ -1580,7 +1652,7 @@ body[data-view="akademi"] input,body[data-view="akademi"] select{color:var(--ink
 
 <footer class="foot">
   <div class="wrap">
-    <p class="a7 small">CryptoTactic, Berkan Ünsal. Eğitim içeriğidir, yatırım tavsiyesi değildir.</p>
+    <p class="a7 small">CryptoTactic eğitim içeriğidir, yatırım tavsiyesi değildir.</p>
     <p class="b5 foot-l"><a href="#yontem">Yöntem, veri kaynakları ve yasal uyarı</a><a href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube</a><a href="https://x.com/CryptoTacticX" rel="noopener">X</a><a href="https://www.instagram.com/cryptotacticofficial1" rel="noopener">Instagram</a></p>
   </div>
 </footer>
@@ -2478,7 +2550,7 @@ window.CT=window.CT||{};
    Bekleme evresinde kare hızı 30 fps'e iner. */
 {
 const CT=window.CT=window.CT||{};
-const UP='27,110,77',DN='168,66,51',INK='42,29,18',GOLD='168,123,36',PAPER='#ECE5D6';
+const UP='63,196,140',DN='240,104,88',INK='245,240,230',GOLD='227,194,122',PAPER='#14111b';
 const DEPTH=.5;
 /* p: [x,y] 0..1; lab: [nokta indeksi, yazı, yön(+1 üst, −1 alt), x kayması (dünya, isteğe bağlı), dar tuvalde uzaklık çarpanı (isteğe bağlı)];
    lev: [y, x0, x1, yazı, yazının x'i (yoksa çizginin sol ucu), −1 ise yazı çizginin altında] (yazı sola hizalı, çizginin hemen üstünde); slo: [x0,y0,x1,y1,yazı, yazının çizgi üzerindeki yeri 0..1 (isteğe bağlı)] */
@@ -2493,7 +2565,7 @@ const SC=[
   p:[[0,.08],[.14,.38],[.23,.24],[.45,.74],[.55,.58],[.69,.93],[.79,.66],[.88,.78],[1,.50]],
   lab:[[1,'1',1],[2,'2',-1],[3,'3',1],[4,'4',-1],[5,'5',1],[6,'A',-1],[7,'B',1],[8,'C',-1]],lev:[]},
  {id:'pa',name:'Price action',sub:'Kırılım ve yeniden test',candles:true,
-  d:'Gösterge kullanmaz, yalnızca mumlara ve seviyelere bakar. Burada fiyat bir direnci kırıyor, sonra dönüp aynı seviyeyi yukarıdan test ediyor.',
+  d:'İndikatör kullanmaz, yalnızca mumlara ve seviyelere bakar. Burada fiyat bir direnci kırıyor, sonra dönüp aynı seviyeyi yukarıdan test ediyor.',
   p:[[0,.20],[.04,.27],[.08,.24],[.12,.34],[.16,.43],[.20,.40],[.24,.52],[.28,.57],[.32,.47],[.36,.41],[.40,.46],[.44,.55],[.48,.58],[.52,.50],[.56,.47],[.60,.56],[.64,.70],[.68,.74],[.72,.67],[.76,.61],[.80,.64],[.84,.73],[.88,.80],[.92,.78],[.96,.87],[1,.93]],
   lab:[[7,'Ret',1,0,1.6],[12,'Ret',1,0,1.6],[16,'Kırılım',1],[19,'Yeniden test',-1]],
   lev:[[.59,-.10,.98,'Direnç, kırılınca destek']]},
@@ -2504,7 +2576,7 @@ const SC=[
   lev:[[.92,.02,1,'0'],[.607,.02,1,'0,382'],[.51,.02,1,'0,5',.13],[.413,.02,1,'0,618'],[.10,.02,1,'1',.45]]}];
  SC.push(
  {id:'sr',name:'Destek ve direnç',sub:'Fiyatın döndüğü seviyeler',
-  d:'Fiyatın daha önce birkaç kez döndüğü seviyeleri işaretler. Alttaki destek, üstteki direnç. Seviye bir çizgi değil, bir bölgedir.',
+  d:'Fiyatın daha önce birkaç kez döndüğü seviyeleri işaretler. Alttaki destek, üstteki direnç. Seviyeyi tek bir fiyat yerine dar bir bölge olarak düşün.',
   p:[[0,.50],[.08,.72],[.16,.44],[.24,.30],[.33,.55],[.42,.73],[.50,.52],[.58,.31],[.67,.50],[.76,.72],[.84,.56],[.92,.33],[1,.48]],
   lab:[[1,'1. temas',1],[3,'1. temas',-1],[5,'2. temas',1],[7,'2. temas',-1],[9,'3. temas',1],[11,'3. temas',-1]],
   lev:[[.74,.02,.98,'Direnç',.2],[.30,.02,.98,'Destek']]},
@@ -2523,7 +2595,7 @@ const SC=[
   p:[[0,.12],[.12,.44],[.20,.60],[.29,.40],[.40,.72],[.48,.90],[.58,.66],[.67,.41],[.76,.61],[.86,.38],[.93,.22],[1,.10]],
   lab:[[2,'Omuz',1],[5,'Baş',1],[8,'Omuz',1],[9,'Kırılım',-1]],
   lev:[[.405,.2,.95,'Boyun çizgisi',.385,-1]]},
- {id:'rsi',name:'RSI ve uyumsuzluk',sub:'Fiyat ile göstergenin ayrışması',
+ {id:'rsi',name:'RSI ve uyumsuzluk',sub:'Fiyat ile indikatörün ayrışması',
   d:'RSI fiyatın hızını 0 ile 100 arasında ölçer. Fiyat daha düşük bir dip yaparken RSI daha yüksek bir dip yaparsa buna uyumsuzluk denir.',
   p:[[0,.95],[.10,.80],[.18,.86],[.30,.58],[.40,.74],[.50,.66],[.62,.47],[.72,.62],[.82,.70],[.91,.66],[1,.82]],
   ma:[[0,.26],[.10,.17],[.18,.21],[.30,.06],[.40,.19],[.50,.16],[.62,.12],[.72,.22],[.82,.27],[.91,.24],[1,.30]],maName:'RSI',
@@ -2586,7 +2658,7 @@ function coins(t){
 /* hayalet: yalnız silüet çizgisi (yazı yok) */
 function ghost(s,z,a){if(a<=.004)return;ctx.beginPath();s.p.forEach((q,i)=>{const p=proj(wx(q[0]),wy(q[1]),z);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.strokeStyle='rgba('+INK+','+a.toFixed(3)+')';ctx.lineWidth=1.2;ctx.lineJoin='round';ctx.stroke()}
 function tag(txt,x,y,al,align){if(al<=0)return;if(TQ){TQ.push([txt,x,y,al,align]);return}ctx.font=W<640?MONO_S:MONO;ctx.textAlign=align||'left';{const w=ctx.measureText(txt).width;x=align==='right'?Math.max(4+w,Math.min(W-4,x)):Math.max(4,Math.min(W-4-w,x))}ctx.textBaseline='bottom';ctx.globalAlpha=GA*clamp(al);
-  ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle=PAPER;ctx.strokeText(txt,x,y);ctx.fillStyle='rgba(133,96,26,1)';ctx.fillText(txt,x,y);ctx.globalAlpha=GA}
+  ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle=PAPER;ctx.strokeText(txt,x,y);ctx.fillStyle='rgba(227,194,122,1)';ctx.fillText(txt,x,y);ctx.globalAlpha=GA}
 function levels(s,pr){
   s.lev.forEach((l,k)=>{const a=ease((pr-.08-k*.05)/.25);if(a<=0)return;
     const y=wy(l[0]),x0=wx(l[1]),x1=wx(l[1]+(l[2]-l[1])*a);
@@ -2605,7 +2677,7 @@ function second(s,pr){
   const F=pts.map(q=>P(wx(q[0]),wy(q[1]),0)),B=pts.map(q=>P(wx(q[0]),wy(q[1]),DEPTH));
   ctx.beginPath();for(let i=1;i<F.length;i++){ctx.moveTo(F[i-1][0],F[i-1][1]);ctx.lineTo(F[i][0],F[i][1]);ctx.lineTo(B[i][0],B[i][1]);ctx.lineTo(B[i-1][0],B[i-1][1]);ctx.closePath()}
   ctx.fillStyle='rgba('+GOLD+',.38)';ctx.fill();
-  ctx.beginPath();F.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle='rgba(133,96,26,1)';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+  ctx.beginPath();F.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle='rgba(227,194,122,1)';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
   if(s.maName)tag(s.maName,F[0][0]+4,F[0][1]-8,(pr-.12)/.06,'left')}
 /* zemin gölgesi: ışık sol önden; yükseklik arttıkça gölge sağa ve derine kayar */
 const SHX=.06,SHZ=.10;
@@ -3032,7 +3104,7 @@ CT.store=store;
 const STAGE_COPY=[
   ['Mumlar ve grafik','Mumu ve grafiği okumayı, trendi tanımlamayı burada öğrenirsin.'],
   ['Fiyat hareketi','Mum formasyonları ve yapı kırılımı. Fiyatı indikatör olmadan okursun.'],
-  ['Risk ve psikoloji','Pozisyon büyüklüğü, stop ve kendi zihnin. Analizden önce gelir.'],
+  ['Risk ve psikoloji','Pozisyon büyüklüğü, stop ve işlem psikolojisi.'],
   ['Grafik formasyonları','Üçgenler, omuz baş omuz, bayraklar ve hedef ölçümü.'],
   ['İndikatörler ve Fibonacci','RSI, MACD, ortalamalar ve oranlar. Hangisi testten geçiyor, burada görürsün.'],
   ['Hacim ve akıllı para','Hacim, order flow, Wyckoff, SMC ve piyasa profili.'],
@@ -3208,7 +3280,7 @@ CT.data=data;
   }
   function emptyText(q, hasQ, letters) {
     const ls = cleanLetters(letters);
-    if (hasQ && ls.length) return '"' + q + '" geçen ' + ls.join(', ') + ' seviyesinde ders yok. Filtreyi Hepsi yaparsan diğer seviyeler de gelir.';
+    if (hasQ && ls.length) return '"' + q + '" geçen, kanıt harfi ' + ls.join(', ') + ' olan ders yok. Süzgeci Hepsi yaparsan diğer harfler de gelir.';
     if (hasQ) return '"' + q + '" geçen ders yok. Daha kısa yaz ya da terimin İngilizcesini dene.';
     return countText(0, ls);
   }
@@ -3456,7 +3528,7 @@ CT.data=data;
     T.lens = h('input', { type: 'checkbox', id: 'lensChk' });
     T.lens.checked = !!getP().lens;
     T.lens.addEventListener('change', () => setLens(T.lens.checked));
-    const sw = h('label', { class: 'switch', for: 'lensChk' }, T.lens, h('span', { id: 'lensLbl', text: 'Kanıt seviyesine göre göster' }));
+    const sw = h('label', { class: 'switch', for: 'lensChk' }, T.lens, h('span', { id: 'lensLbl', text: 'Kanıt harfine göre göster' }));
     sw.style.minHeight = '44px';
 
     const row = h('div', { class: 'evf-row', role: 'group', 'aria-labelledby': 'lensLbl' });
@@ -4283,7 +4355,7 @@ function buildPath(){
       el('span',{class:'no num',text:kk(i)}),
       el('span',{class:'stage-t'},el('span',{class:'nm',text:s.t}),el('span',{class:'d',text:s.d})),
       cnt,
-      el('span',{class:i<3?'tag free':'tag',text:i<3?'Ücretsiz':'Yakında üyelere'}));
+      el('span',{class:i<3?'tag free':'tag',text:i<3?'Herkese açık':'Yakında üyelere'}));
     const list=el('div',{class:'lessons'}),note=el('p',{class:'small stage-note',hidden:true}),
       more=el('button',{type:'button',class:'btn line more',hidden:true}),
       actions=el('div',{class:'stage-actions','data-stage':i});
@@ -4387,13 +4459,13 @@ function buildStatic(){
     ['Haftalık hedef','Pazartesiden pazara, o hafta işaretlediğin ders sayısı. Seri, puan ya da ceza tutmuyorum.']]);
   /* sözlük (28 terim) body.html'de statiktir; burada yeniden doldurulmaz, yalnız süzülür (bindGloss) */
   const lis=(id,rows)=>{const c=clear(id);if(c)rows.forEach(t=>c.append(el('li',{text:t})))};
-  lis('freeList',['1., 2. ve 3. aşamadaki 149 dersin tamamı','Bütün derslerin başlığı, özeti ve kanıt seviyesi','Mum laboratuvarı ve sözlük','Piyasa sayfasının tamamı','Haftalık videoların herkese açık olanları']);
+  lis('freeList',['1., 2. ve 3. aşamadaki 149 dersin tamamı','Bütün derslerin başlığı, özeti ve kanıt harfi','Mum laboratuvarı ve sözlük','Piyasa sayfasının tamamı','Haftalık videoların herkese açık olanları']);
   lis('paidList',['4. aşamadan 8. aşamaya kadar olan 857 dersin tam metni','Üyelere özel video anlatımları','Derslerin video senaryoları']);
   const link=(id,kod,t)=>{const a=$(id);if(!a)return;a.setAttribute('href',DT.lessonUrl(kod));if(!a.textContent.trim())a.textContent=t};
   link('domLesson','CT-ONC-001','Dominans nasıl okunur? Dersi aç');
   link('etfLesson','CT-ONC-046','ETF akışları ne anlatır? Dersi aç');
   link('labLesson','CT-FND-003','Mum yapısı dersini aç');
-  const f0=ST[0]&&ST[0].first[0];if(f0)link('firstLesson',f0[0],'İlk dersi açıp kendin bak')}
+  const f0=ST[0]&&ST[0].first[0];if(f0)link('firstLesson',f0[0],'İlk dersi aç')}
 
 /* ================= mum laboratuvarı ================= */
 const C={o:40,h:82,l:14,c:66};
@@ -4878,7 +4950,7 @@ function srcNode(x){
   return u?el('a',{href:u,target:'_blank',rel:'noopener noreferrer','aria-label':name+', kaynağı yeni sekmede aç',text:name}):document.createTextNode(name)}
 function renderMacro(){
   const at=dateTr(MACRO.at);
-  setTxt('macroAt',MACRO_DB?(at?'Son güncelleme '+at+'. Bu liste kaynaklarıyla birlikte düzenli olarak yenilenir.':'Bu liste kaynaklarıyla birlikte düzenli olarak yenilenir.'):(at?at+' itibarıyla derlendi. Canlı liste yüklenemediği için kayıtlı derleme gösteriliyor.':'Kayıtlı derleme gösteriliyor.'));
+  setTxt('macroAt',MACRO_DB?(at?'Son güncelleme '+at+'. Listeyi kaynaklarıyla birlikte elle derliyorum.':'Listeyi kaynaklarıyla birlikte elle derliyorum.'):(at?at+' itibarıyla derlendi. Canlı liste yüklenemediği için kayıtlı derleme gösteriliyor.':'Kayıtlı derleme gösteriliyor.'));
   const box=$('macroItems');
   if(box)keepFocus(box,()=>{
     box.textContent='';let k=0;
@@ -5022,7 +5094,7 @@ const LEDE={
   altcoin:'Piyasa değeri en büyük varlıklar ve benim eklediğim 40 altcoin. Kaç coin listelendiği aşağıda yazıyor. Sektöre göre süzebilir, sütun başlığına basıp sıralayabilirsin.',
   dominans:'Piyasa değeri kimde toplanmış, ABD spot ETF\'lerine ne kadar para girip çıkmış.',
   altin:'Zincir üstünde işlem gören altın ve diğer gerçek dünya varlıkları.',
-  ekonomi:'Merkez bankası kararları ve açıklanan veriler, tarihi ve kaynağıyla. Yorum eklemiyorum, her maddenin yanında o konuyu anlattığım dersi bulursun.'};
+  ekonomi:'Merkez bankası kararları ve açıklanan veriler, tarihi ve kaynağıyla. Yorum eklemiyorum. İlgili ders varsa bağlantısı maddenin yanında durur.'};
 let lastF=-1;
 function route(first){
   let h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}
@@ -5052,8 +5124,8 @@ function msg(id,text,btn){const m=$(id);if(!m)return;m.textContent='';if(!text){
 const SRV={CoinGecko:'CoinGecko',cryptoetf:'CryptoETF'};
 function errText(server,e,grp){
   const c=e&&e.code,n=has(SRV,server)?SRV[server]:server;
-  if(c==='needs_reauth')return n+' bağlantısının süresi dolmuş. claude.ai\'de Ayarlar, Bağlayıcılar bölümünden yeniden bağla.';
-  if(c==='server_not_connected'||c==='selection_required'||c==='server_not_found')return n+' bağlayıcısı bu hesapta ekli değil. claude.ai\'de Ayarlar, Bağlayıcılar bölümünden eklersen veri canlı gelir.';
+  if(c==='needs_reauth')return n+' bağlantısının süresi dolmuş. Şimdilik anlık görüntüyü gösteriyorum.';
+  if(c==='server_not_connected'||c==='selection_required'||c==='server_not_found')return n+' bağlantısı kurulu değil. Şimdilik anlık görüntüyü gösteriyorum.';
   if(c==='not_in_manifest'||c==='blocked_by_policy'||c==='consent_required')return n+' için bu sayfaya izin verilmemiş. Şimdilik anlık görüntüyü gösteriyorum.';
   if(c==='approval_required')return n+' verisini canlı almam için onayın gerekiyor.';
   return liveAt[grp]?'':n+' şu an yanıt vermiyor. '+stamp(D.at)+' tarihli anlık görüntüyü gösteriyorum, bir dakika sonra yeniden denerim.'}
@@ -5199,6 +5271,129 @@ step(()=>route(true));
 step(pushProgress);step(()=>pushEvidence(true));step(pushMarket);
 if(CT.game&&typeof CT.game.init==='function')step(()=>CT.game.init());
 connect().catch(()=>{});
+}
+
+/* intro.js — CT.intro: ana sayfanın girişi. Kaydırdıkça kamera, mumlardan kurulmuş bir şehrin içinden geçer.
+   Her kule bir mum: gövde kutu, fitil ince direk. Yükselen mumlar altın, düşenler kor rengi; aralarından ışık çizgileri akar.
+   Ham WebGL, kütüphane yok. WebGL yoksa bölüm kısa ve sabit bir başlığa döner. Görünmüyorken ve sekme gizliyken kare üretmez;
+   azaltılmış harekette yalnız kaydırınca çizer. Kendi kendini kurar (#intro varsa). */
+{
+const CT=window.CT=window.CT||{};
+const SKY='vec3 sky(vec3 d){vec3 sd=normalize(vec3(0.,.085,-1.));float sa=max(dot(d,sd),0.);float up=clamp(d.y,0.,1.);'+
+ 'vec3 c=mix(vec3(.62,.27,.09),vec3(.035,.022,.035),pow(up,.42));c=mix(c,vec3(.95,.5,.18),pow(sa,5.)*.75);c+=vec3(1.,.74,.42)*pow(sa,64.)*.6;'+
+ 'c+=vec3(1.,.93,.8)*smoothstep(.9984,.9997,sa)*1.3;return c;}';
+const VS='attribute vec3 aP;attribute vec3 aN;attribute vec2 aUV;attribute vec3 aI;uniform mat4 uVP;uniform mediump float uTime;uniform vec3 uCam;varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying float vD;varying vec3 vW;'+
+ 'void main(){vec3 p=aP;if(aI.x>2.5&&aI.x<3.5){float sp=(9.+aI.y*9.)*aI.z;p.z=mod(p.z+uTime*sp+aI.y*170.,170.)-150.;}vN=aN;vUV=aUV;vI=aI;vW=p;vD=distance(p,uCam);gl_Position=uVP*vec4(p,1.);}';
+const FS='precision highp float;varying vec3 vN;varying vec2 vUV;varying vec3 vI;varying float vD;varying vec3 vW;uniform vec2 uRes;uniform mediump float uTime;uniform vec3 uCam;'+
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+SKY+
+ 'void main(){float k=vI.x;vec3 V=normalize(uCam-vW);vec3 sd=normalize(vec3(0.,.085,-1.));vec3 c;'+
+ /* gök */
+ 'if(k>4.5){c=sky(-V);}else{'+
+ 'vec3 fogC=sky(normalize(vec3(-V.x,max(-V.y,.0)*.35+.03,-V.z)));float dens=.0115*(1.+1.6*exp(-max(vW.y,0.)*.22));float fog=1.-exp(-vD*dens);'+
+ /* yol: koyu ıslak asfalt, güneş yansıması, şerit çizgisi */
+ 'if(k>3.5){vec3 R=reflect(-V,vec3(0.,1.,0.));float rough=h(floor(vW.xz*7.))*.5+.5;float sp=pow(max(dot(R,sd),0.),140.)*1.0+pow(max(dot(R,sd),0.),14.)*.1;'+
+ 'float road=smoothstep(3.1,2.7,abs(vW.x));c=mix(vec3(.022,.016,.014),vec3(.03,.024,.022),road)*(.7+.3*rough);c+=sky(R)*.16*road*rough;c+=vec3(1.,.72,.4)*sp*(.35+.65*road);'+
+ 'float dash=step(.5,fract(vW.z*.22))*smoothstep(.07,.03,abs(vW.x))*road;c+=vec3(.5,.4,.3)*dash*.35;float curb=smoothstep(.09,.02,abs(abs(vW.x)-2.75));c+=vec3(.25,.16,.1)*curb*.25;}'+
+ /* araç ışıkları */
+ 'else if(k>2.5){vec3 lc=vI.z>0.?vec3(1.,.9,.72):vec3(1.,.16,.08);c=lc*1.6;fog*=.5;gl_FragColor=vec4(mix(c,fogC,fog),smoothstep(3.,11.,vD));return;}'+
+ /* kaide ve fitil direği */
+ 'else if(k>1.5){float fr=pow(1.-max(dot(vN,V),0.),3.);c=vec3(.016,.012,.011)+fogC*fr*.18;c*=mix(.5,1.,smoothstep(0.,2.5,vW.y));if(vI.z>.5){c+=(vI.y<.5?vec3(1.,.72,.3):vec3(1.,.25,.12))*(.5+.5*sin(uTime*2.+vW.x))*1.4;}}'+
+ /* gövde: cam cephe, ince pencereler */
+ 'else{vec2 g=vec2(vUV.x/.30,vUV.y/.38);vec2 id=floor(g);vec2 f=fract(g);float sd1=vI.y;float r=h(id+sd1*57.3);float flr=step(.22,h(vec2(id.y*1.7,sd1*91.)));'+
+ 'float lit=step(.58,r)*flr;float mask=smoothstep(.10,.18,f.x)*smoothstep(.90,.82,f.x)*smoothstep(.18,.30,f.y)*smoothstep(.86,.74,f.y)*step(abs(vN.y),.5);'+
+ 'vec3 warm=k<.5?mix(vec3(1.,.66,.28),vec3(1.,.9,.68),h(id+3.1)):mix(vec3(1.,.36,.16),vec3(1.,.62,.36),h(id+3.1));vec3 wc=warm*(.35+1.1*h(id+9.7))*(.9+.1*sin(uTime*.9+r*50.));'+
+ 'float fr=pow(1.-max(dot(vN,V),0.),3.);vec3 R=reflect(-V,vN);float sr=pow(max(dot(R,sd),0.),28.);'+
+ 'vec3 base=vec3(.02,.014,.012)+sky(R)*(.05+fr*.34)+vec3(1.,.72,.4)*sr*.7;base+=vec3(.035,.026,.02)*mask*(1.-lit);'+
+ 'vec3 near=base+wc*mask*lit*1.25;vec3 far=base+warm*.21*flr*step(abs(vN.y),.5);float lod=smoothstep(26.,90.,vD);c=mix(near,far,lod);'+
+ 'if(vN.y>.5)c=vec3(.012,.009,.009)+fogC*.05;c*=mix(.55,1.,smoothstep(0.,3.,vW.y));}'+
+ 'c=mix(c,fogC,fog);}'+
+ 'c=c/(1.+c*.35);c+=(h(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.03;gl_FragColor=vec4(c,1.);}';
+let root=null,stage=null,cv=null,gl=null,prog=null,U={},count=0,W=0,H=0,dpr=1,vis=false,raf=0,still=false,p=0,ps=0,mx=0,my=0,tmx=0,tmy=0,t0=0,chs=[],noEl=null;
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const FACES=[[0,0,1,[-1,-1,1, 1,-1,1, 1,1,1, -1,1,1]],[0,0,-1,[1,-1,-1, -1,-1,-1, -1,1,-1, 1,1,-1]],[1,0,0,[1,-1,1, 1,-1,-1, 1,1,-1, 1,1,1]],[-1,0,0,[-1,-1,-1, -1,-1,1, -1,1,1, -1,1,-1]],[0,1,0,[-1,1,1, 1,1,1, 1,1,-1, -1,1,-1]],[0,-1,0,[-1,-1,-1, 1,-1,-1, 1,-1,1, -1,-1,1]]];
+function box(out,cx,cy,cz,hx,hy,hz,kind,sd){
+  FACES.forEach(f=>{const v=f[3],q=[0,1,2,0,2,3];q.forEach(i=>{const x=cx+v[i*3]*hx,y=cy+v[i*3+1]*hy,z=cz+v[i*3+2]*hz;
+    const u=f[0]!==0?z:x,w=f[1]!==0?z:y;out.push(x,y,z,f[0],f[1],f[2],u,w,kind,sd,0)})})}
+function build(){
+  const o=[];
+  /* zemin */
+  [[-90,0,50],[90,0,50],[90,0,-200],[-90,0,50],[90,0,-200],[-90,0,-200]].forEach(v=>o.push(v[0],v[1],v[2],0,1,0,0,0,4,0,0));
+  /* gök: uzakta büyük bir perde, yanlarda ve üstte kapalı */
+  const G=(a,b,c,d)=>[a,b,c,a,c,d].forEach(v=>o.push(v[0],v[1],v[2],0,0,1,0,0,5,0,0));
+  G([-420,-40,-205],[420,-40,-205],[420,330,-205],[-420,330,-205]);G([-420,-40,60],[-420,-40,-205],[-420,330,-205],[-420,330,60]);
+  G([420,-40,-205],[420,-40,60],[420,330,60],[420,330,-205]);G([-420,330,-205],[420,330,-205],[420,330,60],[-420,330,60]);
+  /* mum kuleleri: kaide, cam gövde, tepede fitil direği; iki yanda sekiz sıra, dışa doğru yükselir */
+  for(let side=-1;side<=1;side+=2)for(let r=0;r<8;r++){let lvl=.4+rnd()*.3;
+    for(let z=16;z>-150;z-=2.5+r*.42+rnd()*.5){const d=(rnd()-.47)*.5;const open=lvl;lvl=Math.max(.14,Math.min(1,lvl+d));const up=lvl>=open;
+      const sc=4.2+r*4.6+rnd()*r*1.6,x=side*(4.1+r*3.3+(rnd()-.5)*1.3),w=.7+rnd()*.5+r*.11,dp=.7+rnd()*.5+r*.11;
+      const yb=.5+Math.min(open,lvl)*sc*.16,yt=1.6+Math.max(open,lvl)*sc+r*.6,sd=rnd();
+      box(o,x,yb/2,z,w*1.12,yb/2,dp*1.12,2,up?0:1);
+      box(o,x,(yb+yt)/2,z,w,(yt-yb)/2,dp,up?0:1,sd);
+      if(rnd()<.55){const y2=yt+.6+rnd()*sc*.18;box(o,x+(rnd()-.5)*w*.4,(yt+y2)/2,z,w*.58,(y2-yt)/2,dp*.58,up?0:1,sd+.31);
+        if(rnd()<.6){const y3=y2+.5+rnd()*2.4;const st=o.length;box(o,x,(y2+y3)/2,z,.035,(y3-y2)/2,.035,2,up?0:1);o[st+10]=0}}
+      else{const y3=yt+.6+rnd()*2.6;box(o,x,(yt+y3)/2,z,.035,(y3-yt)/2,.035,2,up?0:1)}
+      /* tepe ışığı */
+      if(rnd()<.3){const st=o.length;box(o,x,yt+.05,z,w*.12,.05,dp*.12,2,up?0:1);for(let q=st;q<o.length;q+=11)o[q+10]=1}}}
+  /* araç ışıkları: gidenler kırmızı, gelenler beyaz */
+  for(let i=0;i<34;i++){const dir=i%2?1:-1,x=(dir>0?-1:1)*(.55+rnd()*1.7),st=o.length;box(o,x,.16,-rnd()*150,.05,.03,.5+rnd()*.5,3,rnd());for(let q=st;q<o.length;q+=11)o[q+10]=dir}
+  return new Float32Array(o)}
+function persp(f,a,n,fr){const t=1/Math.tan(f/2);return [t/a,0,0,0, 0,t,0,0, 0,0,(fr+n)/(n-fr),-1, 0,0,2*fr*n/(n-fr),0]}
+function look(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];let l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;let xx=zz,xy=0,xz=-zx;l=Math.hypot(xx,xz)||1;xx/=l;xz/=l;
+  const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+  return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]}
+function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+/* kamera yolu: yukarıdan şehir, caddeye iniş, mumların arasından geçiş, güneşe doğru yükseliş */
+const KEY=[[[0,30,26],[0,6,-34]],[[0,11,-4],[0,5,-44]],[[-1.3,2.3,-36],[.6,3.6,-74]],[[1.5,3.2,-68],[-.3,7,-108]],[[0,15,-98],[0,13,-170]]];
+const sm=t=>t*t*(3-2*t);
+function camAt(q){const n=KEY.length-1,f=Math.min(n-1e-4,Math.max(0,q*n)),i=Math.floor(f),t=sm(f-i),A=KEY[i],B=KEY[i+1];
+  return [[0,1,2].map(k=>A[0][k]+(B[0][k]-A[0][k])*t),[0,1,2].map(k=>A[1][k]+(B[1][k]-A[1][k])*t)]}
+function size(){if(!cv)return;W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;dpr=Math.min(W<700?1.75:2,window.devicePixelRatio||1);
+  const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h)}
+function measure(){const r=root.getBoundingClientRect(),sh=stage.offsetHeight,top=parseFloat(getComputedStyle(stage).top)||0;
+  p=Math.max(0,Math.min(1,(top-r.top)/Math.max(1,r.height-sh)))}
+let lastAct=0;function hud(){const n=chs.length;let act=lastAct;chs.forEach((c,i)=>{const a=i/n,b=(i+1)/n,e=.045;let o;
+    if(i===0)o=1-Math.max(0,Math.min(1,(ps-(b-e*2))/(e*2)));else if(i===n-1)o=Math.max(0,Math.min(1,(ps-a)/(e*2)));
+    else o=Math.max(0,Math.min(1,(ps-a)/(e*2)))*(1-Math.max(0,Math.min(1,(ps-(b-e*2))/(e*2))));
+    c.style.opacity=o.toFixed(3);c.style.transform='translate3d(0,'+((1-o)*(ps<(a+b)/2?26:-26)).toFixed(1)+'px,0)';c.style.visibility=o<.02?'hidden':'visible';if(o>.5)act=i});
+  lastAct=act;if(noEl)noEl.textContent=String(act+1).padStart(2,'0');
+  const bar=root.querySelector('.intro-bar>i');if(bar)bar.style.transform='scaleX('+ps.toFixed(4)+')';
+  const hint=root.querySelector('.intro-scroll');if(hint)hint.style.opacity=(1-Math.min(1,ps*14)).toFixed(2)}
+function draw(t){
+  if(!gl||!W||!H)return;
+  ps+=(p-ps)*(still?1:.085);if(Math.abs(p-ps)<.0004)ps=p;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  const c=camAt(ps),e=c[0],g=c[1];const tt=still?0:(t-t0)*.001;
+  e[0]+=mx*1.4;e[1]+=-my*.8+(still?0:Math.sin(tt*.5)*.12);g[0]+=mx*3;
+  const VP=mul(persp(W<700?1.15:.98,W/H,.1,420),look(e,g));
+  gl.clearColor(.03,.02,.03,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform1f(U.uTime,tt);gl.uniform3f(U.uCam,e[0],e[1],e[2]);gl.uniform2f(U.uRes,cv.width,cv.height);
+  gl.drawArrays(gl.TRIANGLES,0,count);hud()}
+function frame(t){raf=0;if(!vis||document.hidden)return;if(!t0)t0=t;draw(t);if(!still||Math.abs(p-ps)>.0004)raf=requestAnimationFrame(frame)}
+function kick(){if(vis&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}
+CT.intro={init(el){
+  try{
+    root=el;stage=root&&root.querySelector('.intro-stage');cv=root&&root.querySelector('canvas');if(!cv||!stage)return false;
+    chs=Array.prototype.slice.call(root.querySelectorAll('.intro-ch'));noEl=root.querySelector('#introNo');
+    gl=cv.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');if(!gl)return false;
+    const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'sh');return s};
+    prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
+    ['uVP','uTime','uCam','uRes'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+    const data=build();count=data.length/11;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    const at=(n,sz,off)=>{const l=gl.getAttribLocation(prog,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,44,off)};
+    at('aP',3,0);at('aN',3,12);at('aUV',2,24);at('aI',3,32);
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion:reduce)'):null;still=!!(mq&&mq.matches);
+    if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{still=e.matches;kick()});
+    size();measure();ps=p;
+    window.addEventListener('resize',()=>{size();measure();kick()});
+    window.addEventListener('scroll',()=>{if(!vis)return;measure();kick()},{passive:true});
+    stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
+    stage.addEventListener('pointerleave',()=>{tmx=0;tmy=0});
+    document.addEventListener('visibilitychange',kick);
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();vis=false});
+    if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();measure();kick()}}),{threshold:0}).observe(root);else vis=true;
+    root.classList.add('gl');hud();return true}catch(e){try{console.warn('intro',e&&e.message)}catch(_){}return false}}};
+const el=document.getElementById('intro');if(el&&CT.intro.init(el)!==true)el.classList.add('nogl');
 }
 
 </script>
