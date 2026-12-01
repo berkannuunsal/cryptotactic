@@ -5500,7 +5500,7 @@ const COMMON='precision highp float;const vec3 SD=vec3(.449,.279,-.849);'+
 /* ---- gök ve gezegenler ---- */
 const BVS='attribute vec2 aQ;varying vec2 vQ;void main(){vQ=aQ;gl_Position=vec4(aQ,0.,1.);}';
 const BFS=COMMON+'varying vec2 vQ;uniform vec3 uCam,uR,uU,uF,uSun;uniform float uTan,uAsp,uTime;uniform vec2 uRes;uniform sampler2D uPl,uEd,uEn,uEc,uMw;'+
- 'vec2 eq(vec3 n){return vec2(atan(n.z,n.x)*.15915494+.5,acos(clamp(n.y,-1.,1.))*.31830989);}vec3 pl(vec3 n,float i){vec2 u=clamp(eq(n),vec2(.003,.006),vec2(.997,.994));vec3 c=texture2D(uPl,(vec2(mod(i,2.),floor(i*.5))+u)/vec2(2.,4.)).rgb;return c*c*1.15;}'+
+ 'vec2 eq(vec3 n){return vec2(atan(n.z,-n.x)*.15915494+.5,acos(clamp(n.y,-1.,1.))*.31830989);}vec3 pl(vec3 n,float i){vec2 u=clamp(eq(n),vec2(.003,.006),vec2(.997,.994));vec3 c=texture2D(uPl,(vec2(mod(i,2.),floor(i*.5))+u)/vec2(2.,4.)).rgb;return c*c*1.15;}'+
  '\n#define PLN(C,R,I,RIM) t=sph(uCam,rd,C,R);if(t>0.&&t<tb){tb=t;vec3 nn=normalize(uCam+t*rd-C);float df=max(dot(nn,SD),0.)+max(dot(nn,normalize(vec3(.35,.3,.9))),0.)*.55;bc=pl(nn,I)*(df*1.5+.012)+RIM*pow(1.-max(dot(nn,-rd),0.),4.)*df*.25;}\n'+
  'float stars(vec3 rd,float S,float th){vec3 p=rd*S;vec3 i=floor(p);vec3 f=fract(p)-.5;float r=h3(i);vec3 o=(vec3(h3(i+1.3),h3(i+2.7),h3(i+4.1))-.5)*.6;float d=length(f-o);return smoothstep(.07,0.,d)*step(th,r)*(.35+r*r);}'+
  'void main(){vec3 rd=normalize(uF+vQ.x*uTan*uAsp*uR+vQ.y*uTan*uU);vec3 col=vec3(0.);'+
