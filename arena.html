@@ -92,6 +92,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;letter-spacing
 input{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:16px 'IBM Plex Sans',system-ui,sans-serif;padding:11px 13px;width:100%;min-width:0;font-variant-numeric:tabular-nums;transition:border-color .15s}
 input:hover,input:focus{border-color:var(--hair)}
 input::placeholder{color:#5f6878}
+textarea{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:11px 13px;width:100%;max-width:520px;resize:vertical}
 #adform input,.gform input{width:280px;max-width:100%}
 .btn{background:linear-gradient(180deg,#f3d48f,#c99a45);color:#1a1206;border:0;border-radius:10px;font:600 15px 'IBM Plex Sans',system-ui,sans-serif;padding:12px 20px;cursor:pointer;box-shadow:0 10px 30px -12px rgba(230,188,104,.7);transition:transform .12s,filter .12s}
 .btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
@@ -126,7 +127,7 @@ code{overflow-wrap:anywhere;font:13.5px ui-monospace,SFMono-Regular,Menlo,monosp
 <div class="note">Bu bir eğitim simülasyonudur. Gerçek para ya da yatırım tavsiyesi içermez.</div>
 <header class="top"><nav class="tabs" aria-label="Arena bölümleri">
 <a class="home" href="/" aria-label="CryptoTactic ana sayfa"><i></i></a>
-<button data-tab="endeks" aria-pressed="true">Endeks</button><button data-tab="islem" aria-pressed="false">İşlem</button><button data-tab="siralama" aria-pressed="false">Sıralama</button><button data-tab="profil" aria-pressed="false">Profil</button><button data-tab="gelistirici" aria-pressed="false">Geliştirici</button>
+<button data-tab="endeks" aria-pressed="true">Endeks</button><button data-tab="islem" aria-pressed="false">İşlem</button><button data-tab="siralama" aria-pressed="false">Sıralama</button><button data-tab="profil" aria-pressed="false">Profil</button><button data-tab="gelistirici" aria-pressed="false">Geliştirici</button><button data-tab="yonetim" id="tab-yonetim" aria-pressed="false" hidden>Yönetim</button>
 <button id="kim" class="kim">Giriş yap</button>
 </nav></header>
 <main>
@@ -260,6 +261,21 @@ code{overflow-wrap:anywhere;font:13.5px ui-monospace,SFMono-Regular,Menlo,monosp
   -d '{"sembol":"BTC","yon":"long","tutar":500,"kaldirac":2,"stop":55000}'</pre>
 <h2>MCP sunucusu</h2>
 <p class="foot">Adres: <code>https://api.cryptotacticofficial.com/mcp</code> (HTTP, aynı <code>Authorization</code> başlığıyla). Araçlar: <code>fiyat_al</code>, <code>emir_ver</code>, <code>pozisyonlar</code>, <code>pozisyon_kapat</code>, <code>siralama</code>. Bağlanan asistan yalnızca sanal bot hesabında işlem açabilir.</p>
+</section>
+<section id="sec-yonetim" hidden>
+<h2>Yönetim</h2>
+<ul class="chg" id="ys" style="margin-top:0"></ul>
+<h2>Üyelik</h2>
+<div class="card">
+<div class="row"><div class="seg" id="kayitseg" role="group" aria-label="Üyelik durumu"><button data-kayit="1" aria-pressed="false">Herkese açık</button><button data-kayit="0" aria-pressed="false">Kapalı, yalnızca davetliler</button></div></div>
+<p class="foot">Kapalıyken yeni giriş bağlantısı yalnızca aşağıdaki listedeki adreslere, yöneticiye ve mevcut üyelere gönderilir.</p>
+<form id="izinform"><label>Davetli e-posta adresleri (her satıra bir adres)<textarea id="izinli" rows="5" spellcheck="false"></textarea></label>
+<div class="row" style="margin-top:12px"><button class="btn" type="submit">Listeyi kaydet</button></div></form>
+<p class="msg" id="ymsg" role="status"></p>
+</div>
+<h2>Üyeler</h2>
+<div class="scroll card pad"><table class="wide"><thead><tr><th>E-posta</th><th>Takma ad</th><th>Üyelik</th><th>İşlem</th><th>Son işlem</th><th></th></tr></thead><tbody id="yu"></tbody></table></div>
+<p class="foot">"Askıya al" üyenin oturumlarını kapatır ve girişini engeller; verisi durur. "Sil" üyeyi, hesaplarını ve tüm işlem geçmişini kalıcı olarak siler ve geri alınamaz; silme talebi geldiğinde kullan.</p>
 </section>
 </main>
 <script>
@@ -400,7 +416,7 @@ async function api(p,o){o=o||{};const h={};if(tok)h.Authorization='Bearer '+tok;
  if(!r.ok){if(r.status===401&&tok){tok=null;me=null;try{localStorage.removeItem('ct_arena_oturum')}catch(e){}}throw {kod:r.status,hata:(j&&j.hata)||'İstek başarısız.'}}return j}
 function msg(id,t,iyi){const e=$(id);if(!e)return;e.textContent=t||'';e.className='msg'+(t?(iyi?' ok':' err'):'')}
 function setTab(t){tab=t;document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
- $('pazar').hidden=!(t==='endeks'||t==='islem');for(const k of ['endeks','islem','siralama','profil','gelistirici'])$('sec-'+k).hidden=k!==t;
+ $('pazar').hidden=!(t==='endeks'||t==='islem');for(const k of ['endeks','islem','siralama','profil','gelistirici','yonetim'])$('sec-'+k).hidden=k!==t;if(t==='yonetim')yonetimYenile();
  $('symseg').hidden=t!=='islem';$('ticket').hidden=t!=='islem';$('desk').classList.toggle('two',t==='islem');$('orb').hidden=t!=='endeks';if(t==='endeks'&&sym!=='CTE')setSym('CTE');
  if(t==='islem')hesapYenile();if(t==='siralama')siraYenile();if(t==='profil')profilYenile();if(t==='gelistirici')anahtarYenile();
  try{history.replaceState(null,'','#'+t)}catch(e){}if(!$('pazar').hidden)draw()}
@@ -415,7 +431,7 @@ function girisCiz(){const giris=!!(tok&&me);document.querySelectorAll('.gate').f
  document.querySelectorAll('.gform').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const m=f.parentNode.querySelector('.msg'),b=f.querySelector('button');b.disabled=true;
   try{await api('/giris/iste',{method:'POST',body:{eposta:f.querySelector('input').value}});m.textContent='Bağlantı gönderildi. E-postanı kontrol et; bağlantı 20 dakika geçerli.';m.className='msg ok'}
   catch(x){m.textContent=x.kod===404||x.kod===405?'Üyelik yakında açılıyor.':x.hata;m.className='msg err'}b.disabled=false});
- $('kim').textContent=giris?(me.takma_ad||'Takma ad seç'):'Giriş yap'}
+ $('kim').textContent=giris?(me.takma_ad||'Takma ad seç'):'Giriş yap';$('tab-yonetim').hidden=!(giris&&me.yonetici)}
 async function benYukle(){if(!tok){me=null;girisCiz();return}
  try{me=await api('/ben')}catch(x){if(x.kod===404)sunucu=false;me=null}girisCiz();if(me&&!me.takma_ad&&tab!=='profil')setTab('profil')}
 async function girisKodu(){const m=/^#giris=([\w-]+)/.exec(location.hash);if(!m)return false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -478,9 +494,23 @@ async function anahtarYenile(){if(!tok||!me)return;try{const r=await api('/anaht
   $('ak').innerHTML=r.anahtarlar.length?r.anahtarlar.map(a=>`<tr><td><code>${esc(a.on_ek)}…</code></td><td>${esc((a.olusturma||'').slice(0,10))}</td><td>${a.son_kullanim?esc(a.son_kullanim.slice(0,16).replace('T',' ')):'hiç'}</td><td><button class="mini" data-sil="${a.id}">İptal et</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Anahtarın yok.</td></tr>'}catch(x){msg('amsg',x.hata)}}
 $('akur').onclick=async()=>{try{const r=await api('/anahtar',{method:'POST'});$('yeni').hidden=false;$('yeni-k').textContent=r.anahtar;msg('amsg','')}catch(x){msg('amsg',x.hata)}anahtarYenile()};
 $('kopya').onclick=async()=>{try{await navigator.clipboard.writeText($('yeni-k').textContent);$('kopya').textContent='Kopyalandı'}catch(e){}};
+
+// --- yönetim ---
+let silOnay={};
+async function yonetimYenile(){if(!me||!me.yonetici)return;try{const r=await api('/yonetim/ozet'),s=r.sayilar;
+  $('ys').innerHTML=[['Üye',s.uye],['Bugün katılan',s.bugun_uye],['Bot hesabı',s.bot_hesap],['Açık pozisyon',s.acik_pozisyon],['Bekleyen emir',s.bekleyen_emir],['Bugünkü emir',s.bugun_emir],['Fiyat gecikmesi',r.servis.gecikme_sn==null?'yok':fx(r.servis.gecikme_sn,1)+' sn'],['E-posta',r.servis.eposta_ayarli?'ayarlı':'ayarsız']].map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
+  seg('kayitseg','kayit',r.kayit_acik?'1':'0');if(document.activeElement!==$('izinli'))$('izinli').value=r.izinli.join('\n');
+  $('yu').innerHTML=r.uyeler.length?r.uyeler.map(u=>`<tr><td>${esc(u.eposta)}</td><td>${esc(u.takma_ad||'–')}${u.engelli?' <span class="warn">askıda</span>':''}</td><td>${esc((u.olusturma||'').slice(0,10))}</td><td>${u.islem}</td><td>${u.son_islem?esc(u.son_islem.slice(0,10)):'–'}</td><td><button class="mini" data-engel="${u.id}" data-d="${u.engelli?0:1}">${u.engelli?'Askıyı kaldır':'Askıya al'}</button> <button class="mini" data-uyesil="${u.id}">Sil</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Üye yok.</td></tr>'}
+ catch(x){msg('ymsg',x.hata)}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.kayit){try{await api('/yonetim/ayar',{method:'POST',body:{kayit_acik:b.dataset.kayit==='1'}});msg('ymsg',b.dataset.kayit==='1'?'Üyelik herkese açıldı.':'Üyelik kapatıldı.',1)}catch(x){msg('ymsg',x.hata)}yonetimYenile()}
+ if(b.dataset.engel){try{await api('/yonetim/uye/'+b.dataset.engel+'/engelle',{method:'POST',body:{engelli:b.dataset.d==='1'}})}catch(x){msg('ymsg',x.hata)}yonetimYenile()}
+ if(b.dataset.uyesil){const id=b.dataset.uyesil;if(Date.now()-(silOnay[id]||0)>6000){silOnay[id]=Date.now();b.textContent='Kalıcı silinsin mi? Yeniden bas';return}
+  try{await api('/yonetim/uye/'+id,{method:'DELETE'});msg('ymsg','Üye ve verisi silindi.',1)}catch(x){msg('ymsg',x.hata)}yonetimYenile()}});
+$('izinform').onsubmit=async e=>{e.preventDefault();try{await api('/yonetim/ayar',{method:'POST',body:{izinli:$('izinli').value.split(/[\s,;]+/).filter(Boolean)}});msg('ymsg','Liste kaydedildi.',1)}catch(x){msg('ymsg',x.hata)}yonetimYenile()};
 // --- başlangıç ---
 if(ders){$('dersbilgi').hidden=false;$('dersbilgi').textContent='Bu işlem '+ders+' dersiyle etiketlenecek.'}
-(async()=>{if(!(await girisKodu())){await benYukle();const h=location.hash.slice(1);setTab(['endeks','islem','siralama','profil','gelistirici'].includes(h)?h:(ders?'islem':'endeks'))}})();
+(async()=>{if(!(await girisKodu())){await benYukle();const h=location.hash.slice(1);setTab(['endeks','islem','siralama','profil','gelistirici'].includes(h)||(h==='yonetim'&&me&&me.yonetici)?h:(ders?'islem':'endeks'))}})();
 setInterval(hesapYenile,5000);
 
 // --- gökyüzü ve gezegen ---
