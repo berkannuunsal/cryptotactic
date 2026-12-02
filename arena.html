@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CT Endeksi ön izleme</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+:root{--bg:#15100b;--panel:#1f1810;--line:#3d2f1d;--ink:#f4ead7;--dim:#b7a585;--gold:#e6bc68;--up:#5fd09b;--dn:#f2715f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+.note{background:#231a10;border-bottom:1px solid var(--line);color:var(--dim);font-size:13.5px;padding:9px 20px}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 64px}
+h1{font:600 20px/1.2 Oxanium,system-ui,sans-serif;color:var(--gold);margin:0 0 14px;letter-spacing:.02em}
+.val{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.num{font:700 clamp(52px,9vw,92px)/1 Oxanium,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.day{font:600 22px/1 Oxanium,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.what{max-width:62ch;color:var(--dim);margin:16px 0 0}
+.chg{display:flex;gap:34px;flex-wrap:wrap;margin:26px 0 8px;padding:0;list-style:none}
+.chg li{display:flex;flex-direction:column;gap:2px}
+.chg span{color:var(--dim);font-size:13.5px}
+.chg b{font:600 20px/1.2 Oxanium,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--dim);font:500 14px 'IBM Plex Sans',system-ui,sans-serif;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--gold)}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tools{display:flex;gap:10px 14px;flex-wrap:wrap;margin:0 0 10px}
+.tools .seg{flex-wrap:wrap}
+.hint{color:var(--gold);font-size:13.5px;min-height:1.5em;margin:8px 0 0}
+.src{color:var(--dim);font-size:13.5px}
+.src i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-right:7px;vertical-align:1px}
+.src.live i{background:var(--up)}
+.plot{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;height:min(62vh,520px);min-height:340px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;top:10px;left:14px;font-size:13.5px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+.tip b{color:var(--ink);font-weight:500}
+.foot{color:var(--dim);font-size:13.5px;margin:10px 0 0;max-width:80ch}
+h2{font:600 17px/1.3 Oxanium,system-ui,sans-serif;margin:44px 0 12px}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;max-width:560px}
+.mix i:nth-child(1){flex:50;background:var(--gold)}.mix i:nth-child(2){flex:30;background:#a8854a}.mix i:nth-child(3){flex:20;background:#6f5833}
+table{border-collapse:collapse;max-width:560px;width:100%;margin-top:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 0 8px 12px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:var(--dim);font-size:13.5px}
+.tk{display:inline-block;min-width:42px;font:600 13px Oxanium,system-ui,sans-serif;color:var(--gold)}
+td,th{white-space:nowrap}
+@media(max-width:560px){table{font-size:14px}.tk{min-width:36px}td:first-child{font-size:0}td:first-child .tk{font-size:13px}main{padding:26px 16px 48px}.chg{gap:22px}}
+</style>
+</head>
+<body>
+<div class="note">Bu bir eğitim simülasyonudur. Gerçek para ya da yatırım tavsiyesi içermez.</div>
+<main>
+<h1>CT Endeksi</h1>
+<div class="val"><div class="num" id="num">–</div><div class="day" id="day"></div></div>
+<p class="what">CT Endeksi, %50 Bitcoin, %30 Ethereum ve %20 Solana'dan oluşan sabit bir sepettir; her ayın ilk günü bu oranlara yeniden dengelenir. Alınıp satılan bir coin değildir.</p>
+<ul class="chg">
+<li><span>Son 24 saat</span><b id="c1">–</b></li>
+<li><span>Son 7 gün</span><b id="c7">–</b></li>
+<li><span>Son 30 gün</span><b id="c30">–</b></li>
+<li><span>Son 1 yıl</span><b id="c365">–</b></li>
+<li><span id="lall">Nisan 2020'den bugüne</span><b id="call">–</b></li>
+</ul>
+<div class="bar">
+<div class="seg" role="group" aria-label="Grafik aralığı">
+<button data-v="d" aria-pressed="false" hidden>Bugün</button><button data-v="30" aria-pressed="true">1 ay</button><button data-v="365" aria-pressed="false">1 yıl</button><button data-v="all" aria-pressed="false">2020'den bugüne</button>
+</div>
+<div class="src" id="src"><i></i><span></span></div>
+</div>
+<div class="tools">
+<div class="seg" role="group" aria-label="İndikatörler" id="inds">
+<button data-i="ma" aria-pressed="false">MA 20</button><button data-i="ema" aria-pressed="false">EMA 50</button><button data-i="bb" aria-pressed="false">Bollinger</button><button data-i="rsi" aria-pressed="false">RSI 14</button>
+</div>
+<div class="seg" role="group" aria-label="Çizim araçları" id="tls">
+<button data-t="h" aria-pressed="false">Yatay çizgi</button><button data-t="tr" aria-pressed="false">Trend çizgisi</button><button data-t="fib" aria-pressed="false">Fibonacci</button><button data-t="clr">Çizimleri sil</button>
+</div>
+</div>
+<div class="plot"><canvas id="cv" aria-label="CT Endeksi grafiği"></canvas><div class="tip" id="tip"></div></div>
+<p class="hint" id="hint"></p>
+<p class="foot" id="foot"></p>
+<h2>Sepet</h2>
+<div class="mix" aria-hidden="true"><i></i><i></i><i></i></div>
+<table>
+<thead><tr><th>Varlık</th><th>Hedef ağırlık</th><th>Fiyat (USD)</th><th>30 gün</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="foot">Hacim gösterilmez, çünkü endeksin gerçek bir piyasası yok; değer yalnızca üç fiyattan hesaplanır.</p>
+</main>
+<script>
+const SNAP={at:1796247350000,
+d30:{s:1793656800000,e:1796247350000,
+btc:[76737,76829,76963,77623,77830,76410,78312,80261,80175,80489,80222,76339,75663,75708,76009,75914,75850,75838,75925,75696,75696,75777,75810,75696,74406,74738,74094,75007,75182,74677,74338,73210,73721,73860,73949,74451,73974,73520,72856,71849,71372,68062,69287,68880,68314,67160,67218,65845,64120,64506,65467,64689,64921,64693,64104,64998,64583,64500,65008,63705,64727,64555,64030,63117,63135,63663,63827,62826,62052,62000,61818,58502,58929,57894,60512,60261,60009,59074,60664,60655,60796,61398,63697,61201,61033,60368,59953,59619,59216,58679,58131,60216,60653,60842,60693,60702,61264,61670,59186,59763,59917,59537,59275,59256,59314,58690,59888,60204,60401,59509,58863,58943,60500,60923,60989,60334,59811,59646,59655,59184],
+eth:[2255.1,2250.3,2265.1,2297.8,2292.4,2247,2319.5,2424.5,2416.4,2422.7,2416.5,2264.5,2229.1,2231.1,2235.3,2232.8,2236.1,2242.1,2244.7,2232.2,2232,2232.7,2233.7,2227.8,2126.9,2136.4,2106.4,2131.9,2132.8,2118.9,2092.1,2026.7,2050.3,2069.1,2055.9,2089.5,2055.4,2044.7,2020.1,2015,2017.4,1909.2,1958.2,1936.5,1932.3,1903.7,1908.7,1841.7,1768.5,1800.6,1834.4,1814.3,1814.4,1816.5,1798.3,1819.9,1813.3,1824.6,1821.7,1788.1,1818.5,1808.2,1794,1768.8,1783.2,1805.6,1804.5,1776,1754.5,1748.3,1752.4,1606.8,1623.2,1628.1,1700.7,1684.2,1683.5,1663.7,1701.2,1713.3,1708.5,1720.8,1805,1729.8,1704,1696.3,1688.4,1672,1656.8,1639.1,1643.5,1688.2,1696.5,1699.2,1696.6,1702.8,1720.4,1729.7,1653.9,1666.5,1663.1,1651.8,1646.4,1644.4,1644.8,1625,1657,1664.4,1671.4,1657.2,1633.6,1645.3,1704.2,1702.2,1698.4,1679,1663.7,1666.5,1666.6,1658],
+sol:[92.16,92.04,92.31,93.67,93.61,90.94,93,96.63,94.72,96.24,96.51,90.25,89.55,89.43,89.98,90.57,89.99,89.9,89.91,89.48,89.19,88.98,89.12,88.94,86.23,87.3,85.87,86.98,86.74,85.94,84.61,82.26,83.27,83.31,83.91,85.28,83.24,82.81,82.36,81.59,81.64,78.47,80.62,79.88,78.26,75.91,75.89,72.78,70.24,70.79,72.79,71.09,71.92,71.22,70.64,71.4,71.46,72.59,73.61,72.38,74.9,74.65,74.24,73.82,73.64,75.05,74.8,74.01,72.92,72.82,71.27,68.14,68.72,67.33,70.71,70.49,70.22,69.1,70,70.21,70.34,71.96,76.39,73,71.79,71.45,69.72,68.95,68.99,67.75,67.29,70.54,71.09,71.04,71.02,71.23,72.31,73.29,70.86,71.94,71.67,70.96,70.52,70.39,70.43,69.74,71.89,71.91,71.84,71.55,70.69,71.37,73.84,73.39,73.39,73.17,72.39,72.31,72.17,72.19]},
+d365:{s:1764720000000,e:1796244620000,
+btc:[91320,89264,90626,92526,88184,86197,88348,87496,87853,88364,89979,93880,91028,90857,96899,94803,88417,89525,88250,84630,76896,73059,69246,67091,69800,67559,68003,64738,67497,65824,72752,67340,69849,70839,74679,69936,67933,71304,65947,67960,67077,71662,72920,74482,75112,73841,78239,77635,76332,78208,79826,80025,82018,81059,77429,77470,76684,75851,73501,71320,63811,63274,61480,64409,65619,63490,63937,60022,60152,61490,63586,62247,63791,64984,63905,65185,65052,65344,63917,62773,64062,64880,63538,62984,64491,73021,77712,79018,78225,77416,79671,79093,76555,76819,76147,81236,86183,84417,83640,84506,85771,81686,83691,81604,81408,82944,81102,80029,77839,78294,80443,75776,73974,64120,64889,58818,61228,60510,59963,59636],
+eth:[2997.6,3019.8,3123.8,3238.4,3063.5,2832.5,2977.3,2965.2,2947.7,2968,3127,3227.4,3106.1,3115.5,3351.8,3307.1,2941.9,2955.1,2925.8,2822.6,2264.3,2143.3,2088,1944.7,2085.7,1994.4,1967.9,1859.2,2027.5,1939.8,2127.6,1971.2,2035.2,2090.1,2343.5,2139.5,2055.7,2168.6,1982.8,2131.5,2052.1,2235.8,2244.7,2374,2349,2264.2,2375.7,2320.6,2289.2,2295.6,2346.2,2291.3,2370,2282.6,2130.7,2127.5,2116.4,2072.4,2012.6,2003.6,1769,1687.9,1620.9,1680.3,1791.4,1708.9,1725.2,1576.9,1609.8,1698.6,1784.3,1742.2,1787.9,1890.3,1840.8,1901.8,1877.5,1952.9,1908.7,1843.4,1868.6,1913,1880.5,1880.3,1912.3,2326.5,2462.4,2506.3,2457.1,2417.7,2456.1,2489.4,2437.5,2476.7,2416,2632,2752.6,2695.6,2677.4,2668,2710.4,2472.7,2534.6,2419.7,2400.3,2446.5,2384.7,2320.7,2249.5,2273.9,2423.1,2237.1,2055.4,1768.5,1823,1619.5,1709.3,1687.9,1654.8,1658],
+sol:[138.67,133.23,133.23,136.47,129.5,123.17,125.78,124.03,124.67,124.83,132.32,138,138.38,139.32,146.51,143.68,126.11,127.45,124.19,117.88,100.88,92.06,87.54,79.56,88.16,85.34,84.8,78.27,86.08,83.74,91.07,83.62,85.9,88.14,95.89,89.14,86.51,91.8,81.39,81.21,80.91,85.74,84.81,86.64,89.1,83.51,86.93,86.2,84.05,83.75,84.08,88.43,96.41,92.12,85.18,86.06,85.67,83.67,81.98,81.16,68.81,66.42,63.18,68.88,73.46,69.68,71.85,71.81,75.01,80.62,81.52,77.79,76.72,77.81,75,77.75,75.85,76.69,73.61,71.89,73.71,73.62,76.22,75.34,75.97,87.65,95.41,102.05,105.59,99.97,101.93,103.77,98.63,99.33,98.54,111.02,118.51,121.38,119.09,118.59,120.76,109.51,111.25,104.19,103.36,106.39,102.74,100.75,95.47,94.48,95.51,89.7,83.24,70.24,75.12,68.76,71.99,70.97,71.32,71.84]}};
+SNAP.max={
+sol:{s:1586476800000,e:1796246790000,p:[0.744,0.743,0.579,0.654,0.858,0.873,2.664,4.445,3.026,2.404,1.438,2.078,1.577,1.539,3.719,7.83,15.02,14.79,27.91,46.92,31.41,35.91,34.1,27.74,41.15,111.08,123.53,152.3,203.62,215.92,173.53,176.32,94.65,96.39,88.27,102.25,100.85,92.82,49.61,29.48,36.77,36.71,44.93,31.12,33.44,30.02,33.76,14.6,14.15,13.44,22.78,21.84,20.62,20.98,25.35,21.95,20.41,15.3,19.78,25.08,22.8,19.61,19.02,23.97,42.13,57.64,70.88,93.8,92.12,110.38,144.05,189.42,131.87,148.05,168.67,143.25,139.63,184.91,141.97,127.72,157.69,154.92,196.07,241.31,205.85,202.25,227.04,177.69,126.47,124.68,139.69,177.61,156.46,140.06,163.76,177.81,187.6,217.33,208.86,189.72,164.41,133.83,125.78,135.84,117.48,82.65,86.91,81.21,86.93,94.29,81.16,71.85,76.87,73.55,93.88,102.39,118.59,103.54,81.64,72.17]},
+btc:{s:1367107200000,e:1796230990000,p:[135.3,108.4,91.57,137.76,135.35,819.31,825.47,623.57,503.66,447.49,593.39,583.18,476.38,356.2,374.1,172.15,237.38,244.27,231.94,262.41,269.87,229.88,350.77,443.28,392.33,404.91,428.03,524.62,650.32,581.95,614.06,703.76,891.68,1015.44,1074.09,1321.21,2817.06,2766.83,4702.94,5331.62,8117.66,15583.89,8560.61,7840.98,9124.27,6677.92,8162.66,6304.29,6526.23,4165.16,3497.83,3738.84,5040.79,7280.39,11952.2,11326.49,10176.77,9234.3,7248.3,8431.4,9047.88,7059.93,9546.03,9232.79,11773.17,10811.77,15680.22,23263.35,35477.93,57141.14,55092.74,33482.75,30892.31,47081.45,57552.51,59147.75,47371.11,42171.74,46723.33,35557.84,19032.4,23644.22,21714.87,19171.05,17146.57,19935.7,23175.87,28043.64,26846.87,30466.41,29428.91,27125.34,35422.7,42885.34,40061.72,63789.28,63813.8,68301.7,56705.64,59451.17,63357.4,88822.05,95110.22,97652.03,82570.5,93801.94,105665.12,117904.03,108836.24,110655.27,85087.95,89978.92,68837.58,66329.88,80024.91,62897.24,64743.34,76554.99,84082.27,59615.77]},
+eth:{s:1438905600000,e:1796232190000,p:[2.83,1.04,0.53,0.93,0.87,2.49,9.5,10.03,10.09,20.51,12.15,11.01,13.31,10.78,7.63,10.52,12.97,42.48,51.1,196.08,278.6,268.5,292.78,335.39,353.44,686.21,1095.78,849.96,370.23,674.36,517.84,465,276.43,229.5,198.76,102.25,148.98,121.96,138.41,170.55,271.56,291.2,232.73,180.6,186.98,178.37,132.17,167.67,218.89,142.68,210.43,238.19,235.69,395.84,351.81,382.07,568.67,1222.34,1784.34,1784.43,2416.71,2742.92,2273.41,2723.59,3507.43,3612.32,4236.55,4030.7,2462.47,2974.49,3521.32,2292.53,1208.04,1574.33,1620.68,1294.09,1590.11,1281.31,1264.95,1541.68,1770.27,1875.04,1828.72,1932.3,1828.61,1636.45,1539.89,1959.26,2237.7,2217.35,3380.38,3310.16,2973.59,3560.15,3441.43,2572.69,2652.73,2636.53,3645.09,3689.34,2661.99,1926.43,1586.33,2548.15,2502.27,3497.79,4275.57,3747.46,3169.7,2977.33,2955.12,1931.12,2052.16,2307.47,1671.87,1863.01,2326.53,2687.13,2357.47,1662.33]}};
+
+const W=[.5,.3,.2],IDS=['bitcoin','ethereum','solana'],NM=[['BTC','Bitcoin'],['ETH','Ethereum'],['SOL','Solana']];
+const $=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=n=>(n>=0?'+':'−')+'%'+f2(Math.abs(n));
+function fromSnap(d){const n=d.btc.length;return d.btc.map((_,i)=>({t:d.s+(d.e-d.s)*i/(n-1),p:[d.btc[i],d.eth[i],d.sol[i]]}))}
+function at(c,t){const n=c.p.length,f=Math.max(0,Math.min(n-1,(t-c.s)/(c.e-c.s)*(n-1))),i=Math.floor(f),j=Math.min(n-1,i+1);return c.p[i]+(c.p[j]-c.p[i])*(f-i)}
+function fromMax(m){const n=m.sol.p.length;return m.sol.p.map((_,i)=>{const t=m.sol.s+(m.sol.e-m.sol.s)*i/(n-1);return {t,p:[at(m.btc,t),at(m.eth,t),at(m.sol,t)]}})}
+// aylık dengeleme: ay değişince taban fiyatlar ve taban endeks yenilenir
+function index(rows){let I=100,ib=100,base=rows[0].p,m=new Date(rows[0].t).getUTCMonth(),prev=rows[0];
+ return rows.map(r=>{const mm=new Date(r.t).getUTCMonth();if(mm!==m){m=mm;ib=I;base=prev.p}
+  I=ib*W.reduce((s,w,k)=>s+w*r.p[k]/base[k],0);prev=r;return {t:r.t,v:I}})}
+function candles(s){const o=[];let c=null;for(const x of s){const d=Math.floor(x.t/864e5);
+ if(!c||c.d!==d){c={d,t:d*864e5,o:c?c.c:x.v,h:x.v,l:x.v,c:x.v};if(c.o>c.h)c.h=c.o;if(c.o<c.l)c.l=c.o;o.push(c)}
+ else{c.h=Math.max(c.h,x.v);c.l=Math.min(c.l,x.v);c.c=x.v}}return o}
+const flat=s=>s.map(x=>({t:x.t,o:x.v,h:x.v,l:x.v,c:x.v}));
+const scale=(s,k)=>s.map(x=>({t:x.t,v:x.v*k}));
+// indikatörler
+function sma(a,n){let s=0;return a.map((v,i)=>{s+=v;if(i>=n)s-=a[i-n];return i>=n-1?s/n:null})}
+function ema(a,n){const k=2/(n+1);let e=null,s=0;return a.map((v,i)=>{if(i<n-1){s+=v;return null}if(i===n-1){s+=v;e=s/n;return e}e=v*k+e*(1-k);return e})}
+function boll(a,n,m){const mid=sma(a,n);return a.map((_,i)=>{if(mid[i]==null)return null;let q=0;for(let j=i-n+1;j<=i;j++)q+=(a[j]-mid[i])**2;const sd=Math.sqrt(q/n);return [mid[i]-m*sd,mid[i]+m*sd]})}
+function rsi(a,n){let g=0,l=0;return a.map((v,i)=>{if(!i)return null;const d=v-a[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u;l+=w;if(i<n)return null;g/=n;l/=n}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n}return l===0?100:100-100/(1+g/l)})}
+let S={},mode='30',hover=-1,live=false,stamp=SNAP.at,ind={},tool=null,pend=null,cur=null,marks={d:[],30:[],365:[],all:[]};
+const API='https://api.cryptotacticofficial.com/api/arena';
+function chg(s,ms){const t=s[s.length-1].t-ms;let b=s[0];for(const x of s){if(x.t<=t)b=x;else break}return (s[s.length-1].c/b.c-1)*100}
+function setData(r30,r365){const A=index(fromMax(SNAP.max)),y0=index(r365),m0=index(r30);
+ const y=scale(y0,A[A.length-1].v/y0[y0.length-1].v),m=scale(m0,y[y.length-1].v/m0[m0.length-1].v),fm=flat(m),a=r30[0].p,b=r30[r30.length-1].p;
+ S={V:{30:candles(m),365:flat(y),all:flat(A)},K:{30:1},
+  st:{last:m[m.length-1].v,d1:chg(fm,864e5),d7:chg(fm,7*864e5),d30:(m[m.length-1].v/m[0].v-1)*100,d365:(y[y.length-1].v/y[0].v-1)*100,dall:(A[A.length-1].v/A[0].v-1)*100},
+  comp:b.map((p,i)=>[p,(p/a[i]-1)*100]),lall:"Nisan 2020'den bugüne",
+  foot:"Başlangıç: 10 Nisan 2020 = 100. Bu, seyrek noktalardan hesaplanan bir anlık görüntüdür; canlı veri alınamadı."};paint()}
+// sunucu verisi: mumlar [t,o,h,l,c], t saniye
+const cv2=a=>a.map(k=>({t:k[0]*1e3,o:k[1],h:k[2],l:k[3],c:k[4]}));
+function agg(a,ms){const o=[];let c=null;for(const x of a){const b=Math.floor(x.t/ms)*ms;if(!c||c.t!==b){c={t:b,o:x.o,h:x.h,l:x.l,c:x.c};o.push(c)}else{c.h=Math.max(c.h,x.h);c.l=Math.min(c.l,x.l);c.c=x.c}}return o}
+const get=p=>fetch(API+p).then(r=>{if(!r.ok)throw 0;return r.json()});
+async function refresh(){try{
+  const [f,d,h,m,...cs]=await Promise.all([get('/fiyat'),get('/mum?sembol=CTE&aralik=1d&limit=3000'),get('/mum?sembol=CTE&aralik=1h&limit=1000'),get('/mum?sembol=CTE&aralik=1m&limit=1000'),...['BTC','ETH','SOL'].map(s=>get('/mum?sembol='+s+'&aralik=1d&limit=31'))]);
+  const D=cv2(d.mum),H=cv2(h.mum),M=cv2(m.mum),last=f.fiyat.CTE,now=Date.now();
+  for(const s of [D,H,M]){const x=s[s.length-1];x.c=last;x.h=Math.max(x.h,last);x.l=Math.min(x.l,last)}
+  const back=(s,ms)=>{const t=now-ms;let b=s[0];for(const x of s){if(x.t<=t)b=x;else break}return (last/b.c-1)*100};
+  S={V:{d:agg(M,9e5),30:agg(H.filter(x=>x.t>=now-30*864e5),144e5),365:D.slice(-365),all:D.map(x=>({t:x.t,o:x.c,h:x.c,l:x.c,c:x.c}))},K:{d:1,30:1,365:1},
+   st:{last,d1:back(H,864e5),d7:back(H,7*864e5),d30:back(D,30*864e5),d365:back(D,365*864e5),dall:(last/D[0].o-1)*100},
+   comp:cs.map((c,i)=>{const p=f.fiyat[['BTC','ETH','SOL'][i]];return [p,(p/c.mum[0][4]-1)*100]}),lall:"Ağustos 2020'den bugüne",
+   foot:"Başlangıç: 11 Ağustos 2020 = 100; Solana'nın Binance'teki ilk günü. Günlük mumlarda açılış ve kapanış kesindir; yüksek ve düşük, üç varlığın gün içi uçlarından hesaplanan üst ve alt sınırdır."};
+  live=true;stamp=Date.parse(f.zaman);S.lag=f.gecikme_sn;S.src=f.kaynak;document.querySelector('[data-v="d"]').hidden=false;paint()}catch(e){if(live){live=false;paint()}}}
+function setChg(id,v){const e=$(id);e.textContent=pc(v);e.className=v>=0?'up':'dn'}
+function paint(){const s=S.st;
+ $('num').textContent=f2(s.last);$('day').textContent=pc(s.d1)+' son 24 saat';$('day').className='day '+(s.d1>=0?'up':'dn');
+ setChg('c1',s.d1);setChg('c7',s.d7);setChg('c30',s.d30);setChg('c365',s.d365);setChg('call',s.dall);$('lall').textContent=S.lall;
+ $('tb').innerHTML=NM.map((n,i)=>{const [p,ch]=S.comp[i];return `<tr><td><span class="tk">${n[0]}</span>${n[1]}</td><td>%${W[i]*100}</td><td>${f2(p)}</td><td class="${ch>=0?'up':'dn'}">${pc(ch)}</td></tr>`}).join('');
+ const el=$('src'),dt=new Date(stamp).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+ el.className='src'+(live?' live':'');el.lastChild.textContent=live?`${S.src}, ${Math.round(S.lag)} sn önce`:S.V.d?'Bağlantı koptu; son veri '+dt:'CoinGecko, anlık görüntü: '+dt+' (canlı veri alınamadı)';
+ $('foot').textContent=S.foot;if(!S.V[mode])mode='30';draw()}
+function draw(){const cv=$('cv'),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const Wd=r.width,H=r.height,L=14,R=70,T=38,B=30,pw=Wd-L-R,rh=ind.rsi?Math.round((H-T-B)*.24):0,gap=rh?14:0,ph=H-T-B-rh-gap;
+ const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim();
+ const arr=S.V[mode],cl=arr.map(x=>x.c),n=arr.length,candle=!!S.K[mode],log=mode==='all';
+ const bb=ind.bb?boll(cl,20,2):null;let lo=Math.min(...arr.map(x=>x.l)),hi=Math.max(...arr.map(x=>x.h));
+ if(bb&&!log)bb.forEach(b=>{if(b){lo=Math.min(lo,b[0]);hi=Math.max(hi,b[1])}});
+ const F=log?Math.log:(v=>v),Fi=log?Math.exp:(v=>v),a0=F(lo),a1=F(hi),pad=(a1-a0)*.08,y=v=>T+ph*(1-(F(Math.max(v,1e-9))-(a0-pad))/((a1+pad)-(a0-pad))),yi=py=>Fi((a0-pad)+(1-(py-T)/ph)*((a1+pad)-(a0-pad)));
+ const step=pw/n,x=i=>L+step*(i+.5);
+ g.clearRect(0,0,Wd,H);g.font='12px IBM Plex Sans,system-ui,sans-serif';g.textBaseline='middle';g.lineWidth=1;
+ let ticks=[];if(log){for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(const k of [1,2,5])ticks.push(k*10**e)}
+ else{const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),tick=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);for(let v=Math.ceil(Fi(a0-pad)/tick)*tick;v<=Fi(a1+pad);v+=tick)ticks.push(v)}
+ g.strokeStyle=col('--line');g.fillStyle=col('--dim');
+ for(const v of ticks){const yy=Math.round(y(v))+.5;if(yy<T||yy>T+ph)continue;g.globalAlpha=.55;g.beginPath();g.moveTo(L,yy);g.lineTo(L+pw,yy);g.stroke();g.globalAlpha=1;g.textAlign='left';g.fillText(v.toLocaleString('tr-TR'),L+pw+8,yy)}
+ g.textAlign='center';const every=Math.ceil(n/(Wd<560?4:7));
+ for(let i=Math.floor(every/2);i<n;i+=every)g.fillText(new Date(arr[i].t).toLocaleDateString('tr-TR',mode==='d'?{hour:'2-digit',minute:'2-digit'}:mode==='30'?{day:'numeric',month:'short'}:mode==='all'?{year:'numeric'}:{month:'short',year:'2-digit'}),x(i),H-B/2);
+ g.save();g.beginPath();g.rect(L,T-6,pw,ph+12);g.clip();
+ if(bb){g.strokeStyle=col('--dim');g.globalAlpha=.8;for(const k of [0,1]){g.beginPath();let on=false;bb.forEach((b,i)=>{if(!b||b[k]<=0){on=false;return}on?g.lineTo(x(i),y(b[k])):g.moveTo(x(i),y(b[k]));on=true});g.stroke()}g.globalAlpha=1}
+ if(candle){const bw=Math.max(1,Math.min(18,step*.62));arr.forEach((c,i)=>{const up=c.c>=c.o;g.strokeStyle=g.fillStyle=col(up?'--up':'--dn');const xx=Math.round(x(i))+.5;
+   g.beginPath();g.moveTo(xx,y(c.h));g.lineTo(xx,y(c.l));g.stroke();const a=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));g.fillRect(xx-bw/2,a,bw,Math.max(1,b-a))})}
+ else{g.beginPath();arr.forEach((p,i)=>i?g.lineTo(x(i),y(p.c)):g.moveTo(x(i),y(p.c)));g.strokeStyle=col('--gold');g.lineWidth=2;g.lineJoin='round';g.stroke();
+   g.lineTo(x(n-1),T+ph);g.lineTo(x(0),T+ph);g.closePath();const gr=g.createLinearGradient(0,T,0,T+ph);gr.addColorStop(0,'rgba(230,188,104,.2)');gr.addColorStop(1,'rgba(230,188,104,0)');g.fillStyle=gr;g.fill();g.lineWidth=1}
+ const line=(s,c)=>{g.strokeStyle=c;g.lineWidth=1.5;g.beginPath();let on=false;s.forEach((v,i)=>{if(v==null)return;on?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v));on=true});g.stroke();g.lineWidth=1};
+ const MA=ind.ma?sma(cl,20):null,EM=ind.ema?ema(cl,50):null;if(MA)line(MA,'#f4ead7');if(EM)line(EM,'#8fb4e8');
+ // çizimler
+ const dm=(m,ghost)=>{g.strokeStyle=col('--gold');g.fillStyle=col('--gold');g.globalAlpha=ghost?.6:1;g.setLineDash(ghost?[4,4]:[]);
+  if(m.k==='h'){const yy=Math.round(y(m.v))+.5;g.beginPath();g.moveTo(L,yy);g.lineTo(L+pw,yy);g.stroke();g.textAlign='left';g.fillText(f2(m.v),L+6,yy-9)}
+  else if(m.k==='tr'){g.beginPath();g.moveTo(x(m.i0),y(m.v0));g.lineTo(x(m.i1),y(m.v1));g.stroke();g.textAlign='left';g.fillText(pc((m.v1/m.v0-1)*100),x(m.i1)+6,y(m.v1))}
+  else{const xa=Math.min(x(m.i0),x(m.i1)),xb=Math.max(x(m.i0),x(m.i1),xa+60);for(const q of [0,.236,.382,.5,.618,.786,1]){const v=m.v1+(m.v0-m.v1)*q,yy=Math.round(y(v))+.5;g.globalAlpha=(ghost?.6:1)*(q===0||q===1?1:.7);g.beginPath();g.moveTo(xa,yy);g.lineTo(xb,yy);g.stroke();g.textAlign='left';g.fillText(q.toLocaleString('tr-TR')+'  '+f2(v),xb+6>L+pw-80?xa+4:xb+6,yy-(xb+6>L+pw-80?8:0))}}
+  g.setLineDash([]);g.globalAlpha=1};
+ marks[mode].forEach(m=>dm(m));if(pend&&cur)dm({k:tool,i0:pend.i,v0:pend.v,i1:cur.i,v1:cur.v},true);
+ g.restore();
+ const hi2=hover>=0&&hover<n,i=hi2?hover:n-1,p=arr[i],dl=new Date(p.t).toLocaleString('tr-TR',mode==='d'||(mode==='30'&&live)?{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'long',year:'numeric'});
+ if(hi2){g.strokeStyle=col('--dim');g.globalAlpha=.6;g.setLineDash([3,3]);const xx=Math.round(x(i))+.5;g.beginPath();g.moveTo(xx,T);g.lineTo(xx,H-B);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ // RSI paneli
+ let rv=null;if(rh){const rs=rsi(cl,14),ry=T+ph+gap,yr=v=>ry+rh*(1-v/100);rv=rs[i];g.strokeStyle=col('--line');g.strokeRect(L+.5,ry+.5,pw-1,rh-1);
+  for(const v of [30,70]){const yy=Math.round(yr(v))+.5;g.globalAlpha=.7;g.setLineDash([3,3]);g.beginPath();g.moveTo(L,yy);g.lineTo(L+pw,yy);g.stroke();g.setLineDash([]);g.globalAlpha=1;g.fillStyle=col('--dim');g.textAlign='left';g.fillText(v,L+pw+8,yy)}
+  g.strokeStyle='#c9a6e8';g.lineWidth=1.5;g.beginPath();let on=false;rs.forEach((v,k)=>{if(v==null)return;on?g.lineTo(x(k),yr(v)):g.moveTo(x(k),yr(v));on=true});g.stroke();g.lineWidth=1;
+  g.fillStyle=col('--dim');g.textAlign='left';g.fillText('RSI 14',L+6,ry+10)}
+ let tx=candle?`${dl} · açılış <b>${f2(p.o)}</b> · yüksek <b>${f2(p.h)}</b> · düşük <b>${f2(p.l)}</b> · kapanış <b>${f2(p.c)}</b>`:`${dl} · <b>${f2(p.c)}</b>`;
+ const ex=[];if(MA)ex.push(`<span style="color:#f4ead7">MA 20</span> <b>${MA[i]==null?'veri yetersiz':f2(MA[i])}</b>`);if(EM)ex.push(`<span style="color:#8fb4e8">EMA 50</span> <b>${EM[i]==null?'veri yetersiz':f2(EM[i])}</b>`);
+ if(bb)ex.push(`Bollinger <b>${bb[i]?f2(bb[i][0])+' – '+f2(bb[i][1]):'veri yetersiz'}</b>`);if(rh)ex.push(`<span style="color:#c9a6e8">RSI</span> <b>${rv==null?'veri yetersiz':f2(rv)}</b>`);
+ $('tip').innerHTML=tx+(ex.length?'<br>'+ex.join(' · '):'');
+ draw.geo={L,T,ph,pw,step,n,yi}}
+const cv=$('cv');
+function loc(e){const r=cv.getBoundingClientRect(),q=draw.geo,px=e.clientX-r.left,py=e.clientY-r.top;return {i:Math.max(0,Math.min(q.n-1,(px-q.L)/q.step-.5)),v:q.yi(Math.max(q.T,Math.min(q.T+q.ph,py)))}}
+function hint(){$('hint').textContent=!tool?'':tool==='h'?'Yatay çizgi: grafikte bir seviyeye dokun.':pend?'İkinci noktaya dokun.':(tool==='tr'?'Trend çizgisi':'Fibonacci')+': ilk noktaya dokun.'}
+cv.addEventListener('pointermove',e=>{if(!draw.geo)return;cur=loc(e);hover=Math.round(cur.i);draw()});
+cv.addEventListener('pointerdown',e=>{if(!draw.geo)return;cur=loc(e);hover=Math.round(cur.i);
+ if(tool==='h'){marks[mode].push({k:'h',v:cur.v});setTool(null)}
+ else if(tool){if(!pend)pend=cur;else{marks[mode].push({k:tool,i0:pend.i,v0:pend.v,i1:cur.i,v1:cur.v});pend=null;setTool(null)}}
+ hint();draw()});
+cv.addEventListener('pointerleave',()=>{hover=-1;if(!pend)cur=null;draw()});
+function setTool(t){tool=t;pend=null;document.querySelectorAll('#tls [data-t]').forEach(b=>b.dataset.t!=='clr'&&b.setAttribute('aria-pressed',b.dataset.t===t));cv.style.cursor=t?'crosshair':'';hint()}
+document.querySelectorAll('#tls [data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='clr'){marks[mode]=[];setTool(null);draw()}else setTool(tool===b.dataset.t?null:b.dataset.t)});
+document.querySelectorAll('#inds [data-i]').forEach(b=>b.onclick=()=>{const k=b.dataset.i;ind[k]=!ind[k];b.setAttribute('aria-pressed',!!ind[k]);draw()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mode=b.dataset.v;hover=-1;setTool(null);document.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
+addEventListener('resize',draw);
+setData(fromSnap(SNAP.d30),fromSnap(SNAP.d365));
+refresh();setInterval(refresh,15000);
+</script>
+</body>
+</html>
