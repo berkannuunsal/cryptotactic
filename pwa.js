@@ -1,5 +1,7 @@
 /* Uygulama olarak yükleme: servis çalışanını kaydeder, yükleme önerisini gösterir. */
 (function(){
+  // Mağaza uygulamasının kendi alt menüsü var; sitenin alt menüsünü orada gizle, fiyat şeridini en alta indir.
+  if(/CryptoTacticApp/.test(navigator.userAgent)){const s=document.createElement('style');s.textContent='nav.tabs{display:none!important}:root{--tabs:0px!important}';document.head.appendChild(s)}
   if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
   const tr=s=>{try{return typeof T==='function'?T(s):s}catch(e){return s}};
   const tek=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
