@@ -4,7 +4,7 @@
   const tr=s=>{try{return typeof T==='function'?T(s):s}catch(e){return s}};
   const tek=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   let kapali=false;try{kapali=!!localStorage.getItem('ct_pwa_kapat')}catch(e){}
-  if(tek||kapali)return;
+  if(tek||kapali||/CryptoTacticApp/.test(navigator.userAgent))return; // mağaza uygulamasının içinde yükleme önerisi gösterme
   function kutu(metin,dugme,is){
     const k=document.createElement('div');k.id='ctpwa';
     k.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:2147482000;max-width:420px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#1f1810;border:1px solid #3d2f1d;box-shadow:0 20px 50px -18px #000;color:#f4ead7;font:400 14px/1.4 "IBM Plex Sans",system-ui,sans-serif';
