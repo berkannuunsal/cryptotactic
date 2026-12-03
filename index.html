@@ -5980,7 +5980,7 @@ function place(){const h=document.documentElement.classList,g=h.contains('gate-o
 place();new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:['class']});isaret();
 new MutationObserver(ms=>{if(cur==='tr'){return}for(const m of ms){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')node(m.target);else m.addedNodes.forEach(node)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
 let l='tr';try{l=new URLSearchParams(location.search).get('dil')||localStorage.getItem('ct_dil')||'tr'}catch(e){}
-if(l!=='tr')set(l);window.CT_DIL=set;
+if(l!=='tr'){const h=document.documentElement,st=document.createElement('style');st.textContent='html.ctw #introGate,html.ctw .top{visibility:hidden}';document.head.appendChild(st);h.classList.add('ctw');const ac=()=>h.classList.remove('ctw');setTimeout(ac,3000);set(l).then(ac,ac)}window.CT_DIL=set;
 })();
 </script><script src="pwa.js" defer></script></body>
 </html>
