@@ -561,7 +561,7 @@ function girisCiz(){const giris=!!(tok&&me);document.querySelectorAll('.gate').f
  document.querySelectorAll('.gform').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const m=f.parentNode.querySelector('.msg'),b=f.querySelector('button');b.disabled=true;
   const ep=f.querySelector('input[type=email]').value,pw=f.querySelector('input[type=password]').value;
   try{if(pw){const r=await api('/giris/parola',{method:'POST',body:{eposta:ep,parola:pw}});tok=r.oturum;try{localStorage.setItem('ct_arena_oturum',tok)}catch(e){}await benYukle();if(me&&me.takma_ad)setTab(tab);return}
-   await api('/giris/iste',{method:'POST',body:{eposta:ep}});m.textContent='Bağlantı gönderildi. E-postanı kontrol et; bağlantı 20 dakika geçerli.';m.className='msg ok'}
+   await api('/giris/iste',{method:'POST',body:{eposta:ep,dil:DIL}});m.textContent='Bağlantı gönderildi. E-postanı kontrol et; bağlantı 20 dakika geçerli.';m.className='msg ok'}
   catch(x){m.textContent=x.kod===404||x.kod===405?'Üyelik yakında açılıyor.':x.hata;m.className='msg err'}b.disabled=false});
  $('kim').textContent=giris?(me.takma_ad||'Takma ad seç'):'Giriş yap';$('tab-yonetim').hidden=!(giris&&me.yonetici)}
 async function benYukle(){if(!tok){me=null;girisCiz();return}
