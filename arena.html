@@ -22,8 +22,17 @@ body{margin:0;color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-ser
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed=true]{color:var(--gold)}
 .tabs button[aria-pressed=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--gold);box-shadow:0 0 12px rgba(230,188,104,.7)}
-.tabs select{margin-left:auto;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;color:var(--dim);font:500 13px 'IBM Plex Sans',system-ui,sans-serif;padding:8px 10px;cursor:pointer}
-.tabs select option{background:#0c111b;color:#f4ead7}
+.dilk{position:relative;margin-left:auto;flex:none}
+#dilb{text-transform:none;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:100px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:rgba(10,12,18,.6);color:var(--ink);font:500 13px/1 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
+#dilb:hover,#dilb[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+#dilb svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#dilb[aria-expanded=true] svg{transform:rotate(180deg)}
+#dilm{position:absolute;top:calc(100% + 8px);right:0;z-index:90;min-width:168px;padding:6px;border-radius:14px;background:#0c111b;border:1px solid var(--line);box-shadow:0 24px 60px -18px #000;display:grid;gap:2px}
+#dilm[hidden]{display:none}
+#dilm button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px;border-radius:9px;font:400 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+#dilm button:hover{background:rgba(230,188,104,.12)}
+#dilm button[aria-selected=true]{color:var(--gold);font-weight:500}
+#dilm button[aria-selected=true]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .tabs .kim{margin-left:8px;padding:9px 18px;border:1px solid var(--hair);border-radius:999px;color:var(--gold);letter-spacing:.06em;text-transform:none;font-size:14px}
 .tabs .kim:hover{background:rgba(230,188,104,.1);color:var(--gold)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -210,7 +219,7 @@ code{overflow-wrap:anywhere;font:13.5px ui-monospace,SFMono-Regular,Menlo,monosp
 .gate{max-width:640px}
 #uye{margin-top:30px}
 @media(max-width:1000px){.desk.two{grid-template-columns:minmax(0,1fr)}#ticket{position:static}.hero{grid-template-columns:minmax(0,1fr)}.orb{display:none}}
-@media(max-width:560px){main{padding:26px 14px 60px}.tabs{padding:0 8px}.tabs .home{margin-right:8px;padding-top:12px;flex:1}.tabs select{order:-1;margin:10px 0 0 auto}.tabs .home{order:-2}.tabs .kim{order:-1;margin:10px 0 0 8px!important}.tabs button{padding:12px 9px 14px;font-size:12px;letter-spacing:.08em}.tabs button[aria-pressed=true]::after{left:9px;right:9px}.tabs .kim{padding:7px 12px}.chg li{padding-right:18px;margin-right:18px}table{font-size:14px}.tk{min-width:36px}#sec-endeks td:first-child{font-size:0}#sec-endeks td:first-child .tk{font-size:13px}.card{border-radius:12px}section>.card,.pad,#ticket{padding:16px}.chartcard{padding:10px}.mw{opacity:.35}}
+@media(max-width:560px){main{padding:26px 14px 60px}.tabs{padding:0 8px}.tabs .home{margin-right:8px;padding-top:12px;flex:1}.dilk{order:-1;margin:10px 0 0 auto}.tabs .home{order:-2}.tabs .kim{order:-1;margin:10px 0 0 8px!important}.tabs button{padding:12px 9px 14px;font-size:12px;letter-spacing:.08em}.tabs button[aria-pressed=true]::after{left:9px;right:9px}.tabs .kim{padding:7px 12px}.chg li{padding-right:18px;margin-right:18px}table{font-size:14px}.tk{min-width:36px}#sec-endeks td:first-child{font-size:0}#sec-endeks td:first-child .tk{font-size:13px}.card{border-radius:12px}section>.card,.pad,#ticket{padding:16px}.chartcard{padding:10px}.mw{opacity:.35}}
 </style>
 </head>
 <body>
@@ -219,7 +228,7 @@ code{overflow-wrap:anywhere;font:13.5px ui-monospace,SFMono-Regular,Menlo,monosp
 <header class="top"><nav class="tabs" aria-label="Arena bölümleri">
 <a class="home" href="/" aria-label="CryptoTactic ana sayfa"><i></i></a>
 <button data-tab="endeks" aria-pressed="true">Endeks</button><button data-tab="islem" aria-pressed="false">İşlem</button><button data-tab="siralama" aria-pressed="false">Sıralama</button><button data-tab="profil" aria-pressed="false">Profil</button><button data-tab="gelistirici" aria-pressed="false">Geliştirici</button><button data-tab="yonetim" id="tab-yonetim" aria-pressed="false" hidden>Yönetim</button>
-<select id="dil" aria-label="Dil"></select><button id="kim" class="kim">Giriş yap</button>
+<div class="dilk" id="dilk"><button type="button" id="dilb" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div id="dilm" role="listbox" hidden></div></div><button id="kim" class="kim">Giriş yap</button>
 </nav></header>
 <main>
 <div id="pazar">
@@ -634,9 +643,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.uyesil){const id=b.dataset.uyesil;if(Date.now()-(silOnay[id]||0)>6000){silOnay[id]=Date.now();b.textContent='Kalıcı silinsin mi? Yeniden bas';return}
   try{await api('/yonetim/uye/'+id,{method:'DELETE'});msg('ymsg','Üye ve verisi silindi.',1)}catch(x){msg('ymsg',x.hata)}yonetimYenile()}});
 $('izinform').onsubmit=async e=>{e.preventDefault();try{await api('/yonetim/ayar',{method:'POST',body:{izinli:$('izinli').value.split(/[\s,;]+/).filter(Boolean)}});msg('ymsg','Liste kaydedildi.',1)}catch(x){msg('ymsg',x.hata)}yonetimYenile()};
-$('dil').innerHTML=DILLER.map(d=>`<option value="${d[0]}"${d[0]===DIL?' selected':''}>${d[1]}</option>`).join('');
-$('dil').onchange=e=>{try{localStorage.setItem('ct_dil',e.target.value)}catch(x){}const u=new URL(location.href);u.searchParams.delete('dil');location.href=u.pathname+u.search+u.hash;if(u.href===location.href)location.reload()};
-$('symq').oninput=e=>symListe(e.target.value);$('symq').onkeydown=e=>{if(e.key==='Enter'){const b=$('syml').querySelector('button');if(b)sec(b.dataset.sec)}};
+$('dilb').firstChild.textContent=DILLER.find(d=>d[0]===DIL)[1];$('dilm').innerHTML=DILLER.map(d=>`<button type="button" role="option" data-dil="${d[0]}" aria-selected="${d[0]===DIL}">${d[1]}</button>`).join('');
+$('dilb').onclick=e=>{e.stopPropagation();const v=$('dilm').hidden;$('dilm').hidden=!v;$('dilb').setAttribute('aria-expanded',v)};
+document.addEventListener('click',e=>{if(!$('dilk').contains(e.target)){$('dilm').hidden=true;$('dilb').setAttribute('aria-expanded','false')}});
+$('dilm').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();try{localStorage.setItem('ct_dil',b.dataset.dil)}catch(x){}const u=new URL(location.href);u.searchParams.delete('dil');history.replaceState(null,'',u.pathname+u.search+u.hash);location.reload()};
 // --- başlangıç ---
 if(ders){$('dersbilgi').hidden=false;$('dersbilgi').textContent=T('Bu işlem {0} dersiyle etiketlenecek.',ders)}
 (async()=>{if(!(await girisKodu())){await benYukle();const h=location.hash.slice(1);setTab(['endeks','islem','siralama','profil','gelistirici'].includes(h)||(h==='yonetim'&&me&&me.yonetici)?h:(ders?'islem':'endeks'))}})();
