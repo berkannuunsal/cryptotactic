@@ -909,6 +909,10 @@ nav.tabs .nav-news{color:var(--gold)}
 .glq-a{display:flex;gap:16px;align-items:center;margin-top:8px}
 @media(max-width:618px){.glq-o{grid-template-columns:1fr}}
 
+.labtasks{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.labtask{margin:0 0 10px;font-size:15px;color:var(--gold)}
+.labtask-a{display:flex;gap:14px;align-items:center}
+
 /* ---------- giriş: kaydırdıkça mumlardan kurulu şehrin içinden geçen sahne ---------- */
 .intro{position:relative;z-index:1;height:460vh;background:#040408}
 .intro-stage{position:sticky;top:var(--top);height:calc(100vh - var(--top) - var(--tick) - var(--tabs));overflow:hidden;
@@ -4896,16 +4900,23 @@ function drawCandle(){
     s.append(svgEl('text',{class:'c-lab',x:166,y:y(C.l)+16,fill:'var(--smoke)','font-size':12},'En düşük '+C.l));
     s.append(svgEl('text',{class:'c-lab',x:104,y:y(C.o)+4,fill:'var(--ink)','font-size':12,'text-anchor':'end'},'Açılış '+C.o));
     s.append(svgEl('text',{class:'c-lab',x:196,y:y(C.c)+4,fill:'var(--ink)','font-size':12},'Kapanış '+C.c))}
-  const r=classify();txt('vName',r[0]);txt('vText',r[1])}
+  const r=classify();txt('vName',r[0]);txt('vText',r[1]);gorevKontrol(r[0])}
+const GOREV=['Doji','Çekiç biçimi','Kayan yıldız biçimi','Boğa marubozu','Ayı marubozu','Topaç'];let gi=0,gHazir=true,gEl=null,gMsg=null;
+function gorevYaz(){if(!gEl)return;gEl.textContent=gi<GOREV.length?'Görev '+(gi+1)+'/'+GOREV.length+': sürgülerle bir '+GOREV[gi]+' oluştur.':'Altı görevin hepsi tamam.'}
+function gorevKontrol(ad){if(!gEl||gi>=GOREV.length)return;if(ad!==GOREV[gi]){if(!gHazir&&gMsg)gMsg.textContent='';return}
+  if(gHazir){if(gMsg)gMsg.textContent='Hazır mum sayılmaz; sürgüleri kendin oynat.';return}
+  gi++;gHazir=true;if(gMsg)gMsg.textContent='Oldu.';gorevYaz()}
 function fixCandle(k){if(k==='h')C.h=Math.max(C.h,C.o,C.c);else if(k==='l')C.l=Math.min(C.l,C.o,C.c);else{C.h=Math.max(C.h,C.o,C.c);C.l=Math.min(C.l,C.o,C.c)}}
 function syncSliders(){SL.forEach(s=>{const i=$('sl_'+s[0]);if(i)i.value=C[s[0]];txt('sv_'+s[0],String(C[s[0]]))})}
 function buildLab(){
   const sl=clear('sliders'),pr=clear('presets');
   if(sl)SL.forEach(s=>{const k=s[0],inp=el('input',{type:'range',min:0,max:100,step:1,id:'sl_'+k,value:C[k]});
-    inp.addEventListener('input',()=>{C[k]=+inp.value;fixCandle(k);syncSliders();drawCandle()});
+    inp.addEventListener('input',()=>{C[k]=+inp.value;gHazir=false;fixCandle(k);syncSliders();drawCandle()});
     sl.append(el('div',{class:'sl'},el('label',{for:'sl_'+k,text:s[1]}),inp,el('span',{class:'num',id:'sv_'+k,text:String(C[k])})))});
   if(pr){if(!pr.hasAttribute('aria-label'))pr.setAttribute('aria-label','Hazır mumlar');if(!pr.hasAttribute('role'))pr.setAttribute('role','group');
-    Object.keys(PRE).forEach(n=>{const b=el('button',{type:'button',class:'btn line',text:n});b.addEventListener('click',()=>{Object.assign(C,PRE[n]);syncSliders();drawCandle()});pr.append(b)})}
+    Object.keys(PRE).forEach(n=>{const b=el('button',{type:'button',class:'btn line',text:n});b.addEventListener('click',()=>{Object.assign(C,PRE[n]);gHazir=true;syncSliders();drawCandle()});pr.append(b)});
+    if(!gEl){gEl=el('p',{class:'labtask'});gMsg=el('span',{class:'small',role:'status'});const yb=el('button',{type:'button',class:'btn line',text:'Baştan başla'});yb.addEventListener('click',()=>{gi=0;gHazir=true;gMsg.textContent='';gorevYaz()});
+      pr.parentNode.insertBefore(el('div',{class:'labtasks'},gEl,el('div',{class:'labtask-a'},yb,gMsg)),pr.nextSibling);gorevYaz()}}
   drawCandle()}
 
 /* ================= videolar ================= */
