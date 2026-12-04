@@ -619,7 +619,7 @@ async function api(p,o){o=o||{};const h={};if(tok)h.Authorization='Bearer '+tok;
  let j=null;try{j=await r.json()}catch(e){}
  if(!r.ok){if(r.status===401&&tok){tok=null;me=null;try{localStorage.removeItem('ct_arena_oturum')}catch(e){}}throw {kod:r.status,hata:(j&&j.hata)||'İstek başarısız.'}}return j}
 function msg(id,t,iyi){const e=$(id);if(!e)return;e.textContent=t||'';e.className='msg'+(t?(iyi?' ok':' err'):'')}
-function setTab(t){tab=t;document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+function setTab(t){tab=t;try{if(location.hash.slice(1)!==t)history.replaceState(null,'',location.pathname+location.search+'#'+t);window.dispatchEvent(new Event('ct-sekme'))}catch(e){}document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
  $('pazar').hidden=!(t==='endeks'||t==='islem');for(const k of ['endeks','islem','tekrar','siralama','profil','gelistirici','yonetim'])$('sec-'+k).hidden=k!==t;if(t==='yonetim')yonetimYenile();
  document.body.classList.toggle('t-islem',t==='islem');$('symseg').hidden=t!=='islem';$('ticket').hidden=t!=='islem';$('desk').classList.toggle('two',t==='islem');$('orb').hidden=t!=='endeks';if(t==='endeks'&&sym!=='CTE')setSym('CTE');
  if(t==='islem')hesapYenile();if(t==='tekrar')tekrarAc();if(t==='siralama')siraYenile();if(t==='profil')profilYenile();if(t==='gelistirici')anahtarYenile();
@@ -740,6 +740,7 @@ $('symq').oninput=e=>symListe(e.target.value);$('symq').onkeydown=e=>{if(e.key==
 alrYaz();
 // --- başlangıç ---
 if(ders){$('dersbilgi').hidden=false;$('dersbilgi').textContent=T('Bu işlem {0} dersiyle etiketlenecek.',ders)}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&['endeks','islem','tekrar','siralama','profil','gelistirici'].includes(h))setTab(h)});
 (async()=>{if(!(await girisKodu())){await benYukle();const h=location.hash.slice(1);setTab(['endeks','islem','tekrar','siralama','profil','gelistirici'].includes(h)||(h==='yonetim'&&me&&me.yonetici)?h:(ders?'islem':'endeks'))}})();
 setInterval(hesapYenile,5000);
 
