@@ -288,6 +288,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
 /* ================= 8. akademi ================= */
 .rail{position:sticky;top:calc(var(--top) + 32px);align-self:start;display:flex;flex-direction:column}
 .rail::before{content:"Aşama";padding-bottom:var(--s3);font:400 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
+html[lang="en"] .rail::before{content:"Stage"}html[lang="de"] .rail::before{content:"Stufe"}html[lang="fr"] .rail::before{content:"Étape"}
 .rail>button{position:relative;display:flex;align-items:center;gap:var(--s2);height:44px;padding:0 0 0 var(--s3);border:0;border-left:1px solid var(--line);background:none;
   font:400 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--smoke);cursor:pointer;transition:color .14s,border-color .14s}
 .rail>button:hover,.rail>button.now{color:var(--ink)}
@@ -4923,6 +4924,11 @@ function buildLab(){
 
 /* ================= videolar ================= */
 let VIDS=null,vidState='wait',vdb=null;
+let VIDS_HAM=[];
+/* Site dili Türkçe değilse ve videonun İngilizce anlatımı varsa onu gösterir; yoksa Türkçesi kalır. */
+function vidDil(){const tr=(document.documentElement.lang||'tr').slice(0,2)==='tr';
+  VIDS=VIDS_HAM.map(v=>(!tr&&ytOk(v.url_en))?Object.assign({},v,{url:v.url_en,title:v.title_en||v.title}):v)
+    .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}
 const ytOk=u=>typeof u==='string'&&/^https:\/\/(www\.youtube\.com\/(watch\?v=|shorts\/)|youtu\.be\/)[A-Za-z0-9_\-?=&]+$/.test(u);
 const kodOk=k=>typeof k==='string'&&/^CT-[A-Z]{2,4}-\d{3}$/.test(k);
 function vrow(v){
@@ -4933,6 +4939,14 @@ function vrow(v){
     el('a',{class:'vid-t',href:v.url,rel:'noopener',text:String(v.title||'').slice(0,120)}),
     el('span',{class:'vid-sub small num',text:sub}),
     kod?el('a',{class:'vid-l',href:DT.lessonUrl(kod),text:'Yazılı dersi aç'}):null)}
+/* Kendi alan adında veritabanı yok: video listesi sitedeki videolar.json dosyasından okunur.
+   Satır: {title, url, date, kod, paid} ve isteğe bağlı title_en, url_en (İngilizce anlatım). */
+async function vidDosya(){
+  try{const r=await fetch('videolar.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    VIDS_HAM=Array.isArray(j)?j.filter(v=>v&&typeof v==='object'):[];vidDil();vidState='ok';
+    new MutationObserver(()=>{vidDil();renderVideos()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+  catch(e){vidState='off'}
+  renderVideos()}
 function renderVideos(){
   const box=clear('videos'),last=clear('lastVideo');
   const rows=(VIDS||[]).map(vrow).filter(Boolean);
@@ -5570,7 +5584,7 @@ function got(key,grp,result){
   try{ok=!!(p&&APPLY[key](p,at))}catch(e){}
   if(ok){liveAt[grp]=at;setLive();msg(grp==='cg'?'cgMsg':'etfMsg','')}}
 async function connect(){
-  if(!window.claude||typeof window.claude.use!=='function'){vidState='off';renderVideos();return direct()}
+  if(!window.claude||typeof window.claude.use!=='function'){vidDosya();return direct()}
   let mcp=null;try{mcp=await window.claude.use('mcp')}catch(e){}
   if(!mcp)direct();
   else{mcpRef=mcp;WATCH.forEach(w=>{const key=w[0],srv=w[1],tool=w[2],input=w[3],every=w[4],grp=w[5];
@@ -5584,7 +5598,7 @@ async function connect(){
         msg(id,t,b)}
       else msg(id,t)},{refetchInterval:every})}catch(e){}})}
   let user=null,db=null;try{user=await window.claude.use('user');db=await window.claude.use('db')}catch(e){}
-  if(!db){vidState='off';renderVideos();return}
+  if(!db){vidDosya();return}
   vdb=db;
   const timer=setTimeout(()=>{if(vidState==='wait'){vidState='off';renderVideos()}},10000);
   try{db.doc('site/macro').onSnapshot(s=>{const m=s&&s.exists?s.data():null;if(m&&Array.isArray(m.items)&&m.items.length){MACRO=m;MACRO_DB=true;renderMacro()}},()=>{})}catch(e){}
