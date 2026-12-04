@@ -3,6 +3,8 @@
   // Mağaza uygulamasının kendi alt menüsü var; sitenin alt menüsünü orada gizle, fiyat şeridini en alta indir.
   if(/CryptoTacticApp/.test(navigator.userAgent)){const s=document.createElement('style');s.textContent='nav.tabs{display:none!important}:root{--tabs:0px!important}';document.head.appendChild(s);
     // Uygulamada iki parmakla ve kutuya dokununca yakınlaşma sayfayı taşırıyordu; yakınlaşmayı kapat.
+    // Uygulama açık olduğu sürece zaman damgası bırakır; giriş videosu buna bakarak yeni açılışı ayırt eder.
+    const vur=()=>{try{localStorage.setItem('ct_canli',String(Date.now()))}catch(e){}};vur();setInterval(vur,20000);
     const v=document.querySelector('meta[name=viewport]');if(v)v.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover')}
   if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
   const tr=s=>{try{return typeof T==='function'?T(s):s}catch(e){return s}};
