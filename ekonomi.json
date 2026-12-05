@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-05",
+ "items": [
+  {
+   "t": "ABD'de tarım dışı istihdam kasımda 6 bin azaldı, işsizlik oranı yüzde 4,0",
+   "t_en": "US nonfarm payrolls fell by 6,000 in November, unemployment rate 4.0 percent",
+   "d": "BLS bu değişimi anlamlı bir hareket saymadı, istihdamı esasen değişmemiş olarak niteledi. İşsizlik oranı ekimde yüzde 4,1'di.",
+   "d_en": "The BLS described employment as essentially unchanged. The unemployment rate was 4.1 percent in October.",
+   "date": "2026-12-04",
+   "src": "BLS",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  },
+  {
+   "t": "Türkiye'de yıllık tüketici enflasyonu kasımda yüzde 30,08 oldu",
+   "t_en": "Turkey's annual consumer inflation was 30.08 percent in November",
+   "d": "Aylık artış yüzde 1,11. Yıllık oran ekimde yüzde 29,77'ydi.",
+   "d_en": "The monthly rise was 1.11 percent. The annual rate was 29.77 percent in October.",
+   "date": "2026-12-03",
+   "src": "Forbes Türkiye (TÜİK verisi)",
+   "url": "https://www.forbes.com.tr/ekonomi/kasim-ayi-enflasyonu-yuzde-1-11-yillik-enflasyon-yuzde-30-08-oldu"
+  },
+  {
+   "t": "TCMB 2026 yıl sonu enflasyon tahminini yüzde 29,5 olarak açıkladı",
+   "t_en": "The Turkish central bank set its end-2026 inflation forecast at 29.5 percent",
+   "d": "Rakam bankanın 2026-IV Enflasyon Raporu'ndaki kendi tahminidir, önceki raporda yüzde 28'di. 2026 ara hedefi yüzde 24 olarak korundu.",
+   "d_en": "The figure is the bank's own forecast in its Inflation Report 2026-IV; it was 28 percent in the previous report. The interim target for 2026 was kept at 24 percent.",
+   "date": "2026-11-12",
+   "src": "TCMB, Enflasyon Raporu 2026-IV",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/77e51296-e41a-4874-9ca0-3c2f466f66c8/enf26_iv_tam.pdf?MOD=AJPERES"
+  },
+  {
+   "t": "Fed ekim toplantısında faizi yüzde 3,75-4,00 aralığında bıraktı",
+   "t_en": "The Fed left rates in the 3.75-4.00 percent range at its October meeting",
+   "d": "Karar 2'ye karşı 10 oyla alındı. Eylüldeki artış, üç yıl aradan sonraki ilk faiz artışıydı.",
+   "d_en": "The decision passed by 10 votes to 2. The September increase was the first rate hike in three years.",
+   "date": "2026-10-28",
+   "src": "WealthManagement (Bloomberg)",
+   "url": "https://www.wealthmanagement.com/fixed-income/fed-holds-rates-says-more-data-will-help-next-decision"
+  },
+  {
+   "t": "TCMB 22 Ekim'de politika faizini 100 baz puan indirip yüzde 36'ya çekti",
+   "t_en": "The Turkish central bank cut its policy rate by 100 basis points to 36 percent on 22 October",
+   "d": "Banka faizi ocak ayından beri yüzde 37'de tutuyordu. Kasımda faiz toplantısı yapılmadı.",
+   "d_en": "The bank had held the rate at 37 percent since January. There was no rate meeting in November.",
+   "date": "2026-10-22",
+   "src": "İnternet Haber",
+   "url": "https://www.internethaber.com/merkez-bankasi-faiz-kararini-acikladi-100-baz-puanlik-indirim-geldi-2465213h.htm"
+  }
+ ],
+ "cal": [
+  {
+   "date": "2026-12-09",
+   "t": "Fed faiz kararı (FOMC toplantısı)",
+   "t_en": "Fed rate decision (FOMC meeting)",
+   "src": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/"
+  },
+  {
+   "date": "2026-12-10",
+   "t": "ABD tüketici fiyat endeksi (TÜFE), kasım ayı",
+   "t_en": "US consumer price index (CPI), November",
+   "src": "BLS",
+   "url": "https://www.bls.gov/schedule/2026/12_sched.htm"
+  },
+  {
+   "date": "2026-12-10",
+   "t": "TCMB Para Politikası Kurulu toplantısı, yılın son faiz kararı",
+   "t_en": "Turkish central bank Monetary Policy Committee meeting, last rate decision of the year",
+   "src": "TCMB",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Takvim"
+  },
+  {
+   "date": "2026-12-15",
+   "t": "ABD üretici fiyat endeksi (ÜFE), kasım ayı",
+   "t_en": "US producer price index (PPI), November",
+   "src": "BLS",
+   "url": "https://www.bls.gov/schedule/2026/12_sched.htm"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "ABD kişisel tüketim harcamaları fiyat endeksi (PCE), kasım ayı",
+   "t_en": "US personal consumption expenditures price index (PCE), November",
+   "src": "BEA",
+   "url": "https://www.bea.gov/"
+  }
+ ]
+}
