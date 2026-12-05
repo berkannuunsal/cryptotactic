@@ -4857,6 +4857,7 @@ function buildStatic(){
   fill('srcDefs',[
     ['CoinGecko','Fiyat, piyasa değeri, hacim, arz, 7 ve 90 günlük fiyat serisi, haber başlıkları. Sayfa açıkken dakikada bir yenilenir.'],
     ['CryptoETF','ABD spot kripto ETF net akışları, akış endeksi ve tokenize varlık verisi. Akışlar bir iş günü gecikmeli gelir.'],
+    ['Alternative.me','Kripto Korku ve Açgözlülük endeksi. Günde bir kez yenilenir.'],
     ['Ekonomi gündemi','Merkez bankası kararları ve veri takvimi. Elle derlerim, kendiliğinden yenilenmez. Her maddenin yanında derleme tarihi ve kaynağı yazar.'],
     ['Anlık görüntü','Canlı bağlantı yoksa son kaydedilen veriyi gösteririm. Üst köşede tarihiyle birlikte "Anlık görüntü" yazar.']]);
   fill('calcDefs',[
@@ -4992,6 +4993,8 @@ const hist={bitcoin:series(D.btc90)};
 const HIDE=new Set(['tether','usd-coin','usds','dai','ethena-usde','first-digital-usd','paypal-usd','usd1-wlfi','usdtb','ripple-usd','global-dollar','figure-heloc','binance-bridged-usdt-bnb-smart-chain','staked-ether','wrapped-steth','wrapped-bitcoin','weth','wrapped-eeth','coinbase-wrapped-btc','wrapped-beacon-eth','susds','ethena-staked-usde','binance-peg-weth','lombard-staked-btc']);
 const isStable=c=>HIDE.has(c.id);
 const sym=c=>String(c.symbol||'').toUpperCase().slice(0,12);
+/* alternative.me'nin kendi dilimleri */
+const fngZone=v=>v<25?'aşırı korku':v<45?'korku':v<56?'nötr':v<76?'açgözlülük':'aşırı açgözlülük';
 const zone=v=>v<20?'yoğun çıkış':v<40?'çıkış':v<60?'nötr':v<80?'giriş':'yoğun giriş';
 const fdvOf=c=>c.maxSupply?c.currentPrice*c.maxSupply:null;
 /* 7 günlük seri canlıda 48, anlık görüntüde 5 ya da 13 nokta olabilir: yalnız ilk ve son geçerli noktaya bakılır */
@@ -5029,6 +5032,8 @@ function renderDash(){
       el('div',{class:'stack sm','aria-hidden':'true'},el('i',{style:'width:'+(Number(g.btcDominancePct)||0)+'%;background:var(--gold)'}),el('i',{style:'width:'+(Number(g.ethDominancePct)||0)+'%;background:var(--ink)'}))),'dom',nf(g.btcDominancePct,1).replace(',','.')))}
   if(isFinite(c.current))
     p.append(fl(stat('ETF akış endeksi',nf(c.current,0)+' / 100',zone(c.current)+', '+dayLong(c.date),'','CT-ONC-046','Bu endeks neyi ölçer?',el('div',{class:'gauge','aria-hidden':'true'},el('i',{style:gaugeAt(c.current)}))),'cefi',Math.round(c.current),'etf'));
+  const f=D.fng;
+  if(f)p.append(fl(stat('Korku ve Açgözlülük endeksi',nf(f.v,0)+' / 100',[el('b',{text:fngZone(f.v)}),' · ',el('span',{text:dayLong(f.t)}),' · ',el('a',{href:'https://alternative.me/crypto/fear-and-greed-index/',target:'_blank',rel:'noopener',text:'alternative.me'})],'','CT-ONC-047','Bu endeks neyi ölçer?',el('div',{class:'gauge','aria-hidden':'true'},el('i',{style:gaugeAt(f.v)}))),'fng',f.v));
   if(isFinite(e.totalUsdM))
     p.append(fl(stat('Spot ETF net akışı',signed(e.totalUsdM,1)+' mn $',dayLong(e.referenceDate)+' işlem günü',cls(e.totalUsdM),'CT-ONC-046','ETF akışları ne anlatır?'),'etf',e.totalUsdM,'etf'))}
 
@@ -5615,6 +5620,9 @@ async function direct(){
   try{
     const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
     const map=c=>({id:c.id,symbol:c.symbol,name:c.name,currentPrice:c.current_price,marketCap:c.market_cap,marketCapRank:c.market_cap_rank,totalVolume:c.total_volume,priceChangePercentage24h:c.price_change_percentage_24h,fullyDilutedValuation:c.fully_diluted_valuation,circulatingSupply:c.circulating_supply,maxSupply:c.max_supply,sparkline7d:(c.sparkline_in_7d&&c.sparkline_in_7d.price||[]).filter((_,i)=>i%4===0)});
+    /* endeks günde bir yenilenir, saatte bir sormak yeter */
+    if(!D.fng||Date.now()-D.fng.at>36e5)get('https://api.alternative.me/fng/').then(j=>{const d=j&&j.data&&j.data[0],v=d?Number(d.value):NaN,t=d?Number(d.timestamp)*1000:NaN;
+      if(v>=0&&v<=100&&t>0){D.fng={v:v,t:t,at:Date.now()};renderDash()}}).catch(()=>{});
     const base='https://api.coingecko.com/api/v3/';
     const r=await Promise.all([get(base+'coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&sparkline=true'),get(base+'global'),get(base+'coins/markets?vs_currency=usd&ids=pax-gold,tether-gold&sparkline=true').catch(()=>null),
       ALT_IDS.length?get(base+'coins/markets?vs_currency=usd&ids='+ALT_IDS.join(',')+'&per_page=100&sparkline=true').catch(()=>null):null]);
