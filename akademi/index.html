@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoTactic Academy</title>
+<link rel="icon" href="img/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bir trading masasının eğitim terminali; net, dürüst, kanıta dayalı
+   IDEA: ders kitabı + backtest raporu: her konu kanıt rozetiyle gelir
+   PICTURE: gerçek BTC grafikleri (ders görselleri) ve kanıt dağılım şeridi
+   COLOUR+TYPE: gece mürekkebi zemin, altın vurgu, yeşil/kırmızı yalnız sonuç için; Sofia Sans Condensed başlık + Inter metin
+   LAYOUT: üstte arama ve gezinme, akademi ızgarası, ders sayfası tek okuma sütunu + geniş grafikler */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b1220);--panel:light-dark(#ffffff,#111b2f);--line:light-dark(#dde3ee,#1f2d48);--ink:light-dark(#121826,#e6edf7);--soft:light-dark(#566179,#8fa3bf);--gold:light-dark(#b07d00,#f5b700);--green:light-dark(#15803d,#22c55e);--red:light-dark(#c62828,#ef4444);--blue:light-dark(#0369a1,#38bdf8);--chip:light-dark(#eef1f7,#16233b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Sofia Sans Condensed',Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:30px;font-weight:800;margin-top:44px}h3{font-size:22px;font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:10px max(4vw,14px);flex-wrap:wrap}
+.logo{font:800 24px 'Sofia Sans Condensed',Inter,sans-serif;text-decoration:none;white-space:nowrap}.logo b{color:var(--gold)}
+#q{flex:1 1 240px;font:16px Inter;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+#q:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero p{font-size:18px;color:var(--soft);max-width:60ch}
+.hero img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 6px}.stats div{font:800 36px 'Sofia Sans Condensed',Inter,sans-serif;color:var(--gold)}.stats span{display:block;font:500 13px Inter;color:var(--soft)}
+.evbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 6px}.evbar i{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .no{font:800 15px 'Sofia Sans Condensed',Inter,sans-serif;color:var(--gold)}.card .t{font:700 20px/1.15 'Sofia Sans Condensed',Inter,sans-serif}.card .m{font-size:13px;color:var(--soft)}
+.prog{height:6px;background:var(--chip);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--green)}
+.mc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.mc a{background:var(--chip);border-radius:12px;padding:16px;text-decoration:none;font:700 19px/1.15 'Sofia Sans Condensed',Inter,sans-serif}.mc a small{display:block;font:500 13px Inter;color:var(--soft);margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chips button{font:500 14px Inter;padding:9px 14px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);text-decoration:none}
+.row:first-child{border-top:0}.row:hover{background:var(--chip)}.row code{font-size:13px;color:var(--soft)}.row .rt{font-weight:600}.row .rs{font-size:13px;color:var(--soft)}
+.row.off{opacity:.55}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.b{font:600 12px Inter;padding:3px 9px;border-radius:10px;background:var(--chip);white-space:nowrap}
+.ev-A{background:#16a34a;color:#fff}.ev-B{background:#0284c7;color:#fff}.ev-C{background:#a16207;color:#fff}.ev-D{background:#b91c1c;color:#fff}.ev-E{background:#64748b;color:#fff}
+.done{color:var(--green)}
+.lesson{max-width:880px;margin:0 auto}
+.lesson .lede{font-size:19px;color:var(--soft)}
+.lesson p,.lesson li{max-width:70ch}
+.fig{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig img{width:100%;display:block}.fig figcaption{padding:10px 16px;font-size:13px;color:var(--soft)}
+.wide{width:min(1180px,calc(100vw - 28px));position:relative;left:50%;transform:translateX(-50%)}
+@media(max-width:1000px){.wide{width:100%;left:0;transform:none}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.box.ok{border-left:4px solid var(--green)}.box.bad{border-left:4px solid var(--red)}.box.warn{border-left:4px solid var(--gold)}
+.formula{font:600 18px/1.5 ui-monospace,Menlo,monospace;background:var(--chip);padding:14px 18px;border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.quiz .qq{margin:18px 0}.quiz .op{display:block;width:100%;text-align:left;font:15px Inter;padding:12px 14px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.quiz .op.y{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--panel))}.quiz .op.n{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+.quiz .ex{font-size:14px;color:var(--soft);margin:4px 2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin:40px 0 10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:600;cursor:pointer;color:var(--ink);font-size:15px}
+.btn.p{background:var(--gold);color:#111;border-color:var(--gold)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:14px}.toc a{flex:none;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--chip);text-decoration:none}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:50px}footer .wrap{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr)}.badges{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a href="../" style="margin-right:14px;font-size:14px">← Siteye dön</a><a class="logo" href="#home"><img src="img/logo.webp" alt="CryptoTactic" style="height:34px;vertical-align:middle;border-radius:4px;margin-right:8px">Academy</a>
+<input id="q" type="search" placeholder="Konu ara: Elliott, FVG, RSI, Wyckoff…" aria-label="Ders ara" autocomplete="off">
+</div></header>
+<main id="app" class="wrap"><div class="empty">Yükleniyor…</div></main>
+<footer><div class="wrap">CryptoTactic Academy · Eğitim içeriğidir, yatırım tavsiyesi değildir. Tüm grafikler gerçek fiyat verisinden üretilir; kavramsal şemalar ayrıca etiketlenir. Kanıt seviyeleri: A destekli · B karışık · C yorumlayıcı · D çürütüldü/spekülatif · E tanım/araç.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const para=t=>String(t||'').split(/\n\n+/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+const EVC={A:'#16a34a',B:'#0284c7',C:'#a16207',D:'#b91c1c',E:'#64748b'};
+const EVT={A:'Destekli',B:'Karışık',C:'Yorumlayıcı',D:'Çürütüldü / spekülatif',E:'Tanım / araç'};
+let IDX=[],AK=[],MC=[];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get('ct_done',{});
+const cache={};
+async function lesson(kod){const m=IDX.find(x=>x.kod===kod);if(!m||!/^\d\d-\d\d$/.test(m.p))throw 0;if(!cache[m.p]){const r=await fetch(`data/p/${m.p}.json`);if(!r.ok)throw 0;cache[m.p]=await r.json()}const j=cache[m.p][kod];if(!j)throw 0;return j}
+const badge=e=>`<span class="b ev-${esc(e)}" title="${esc(EVT[e]||'')}">Kanıt ${esc(e)}</span>`;
+function row(x){const ok=x.hazir;return `<a class="row${ok?'':' off'}" href="#${esc(x.kod)}"><code>${esc(x.kod)}</code><div><div class="rt">${done[x.kod]?'<span class="done">✓ </span>':''}${esc(x.baslik)}</div><div class="rs">${esc(x.ozet||x.tanim||'')}</div></div><div class="badges"><span class="b">${esc(x.seviye)}</span><span class="b">${esc(x.format)}</span>${badge(x.kanit)}${ok?'':'<span class="b">Hazırlanıyor</span>'}</div></a>`}
+
+function home(){
+ const hz=IDX.filter(x=>x.hazir).length, ev={};IDX.forEach(x=>ev[x.kanit]=(ev[x.kanit]||0)+1);
+ const top=IDX.length;
+ app.innerHTML=`<section class="hero"><div><h1>Teknik analizin tamamı, kanıtıyla birlikte</h1>
+ <p>Price action'dan Elliott'a, SMC'den on-chain döngülere kadar ${top} ders. Her teknik gerçek Bitcoin grafiklerinde gösterilir ve geçmiş veride test edilir. Hangisinin işe yaradığını, hangisinin yaramadığını açıkça söyleriz.</p>
+ <div class="stats"><div>${top}<span>ders</span></div><div>${AK.length}<span>akademi</span></div><div>${hz}<span>yayında</span></div><div>${Object.values(done).filter(Boolean).length}<span>tamamladığın</span></div></div>
+ <div class="evbar">${'ABCDE'.split('').map(k=>`<i style="width:${(ev[k]||0)/top*100}%;background:${EVC[k]}"></i>`).join('')}</div>
+ <div class="legend">${'ABCDE'.split('').map(k=>`<span><b style="background:${EVC[k]}"></b>${k} ${EVT[k]} · ${ev[k]||0}</span>`).join('')}</div></div>
+ <img src="img/hero.webp" alt="Bitcoin halving döngüsü, gerçek veri"></section>
+ <h2>Masterclass serileri</h2><div class="mc">${MC.map(m=>`<a href="#seri-${esc(m.id)}">${esc(m.ad)}<small>${m.n} ders · ${m.hazir} yayında</small></a>`).join('')}</div>
+ <h2>22 akademi</h2><div class="grid">${AK.map(a=>{const L=IDX.filter(x=>x.akademi===a),d=L.filter(x=>done[x.kod]).length;return `<a class="card" href="#ak-${esc(a.slice(0,2))}"><span class="no">${esc(a.slice(0,2))}</span><span class="t">${esc(a.slice(3))}</span><span class="m">${L.length} ders · ${L.filter(x=>x.hazir).length} yayında</span><div class="prog"><i style="width:${L.length?d/L.length*100:0}%"></i></div></a>`}).join('')}</div>`;
+}
+let filt={seviye:'',kanit:''};
+function liste(baslik,alt,L){
+ const sv=['Başlangıç','Orta','İleri','Uzman'];
+ const ciz=()=>{const F=L.filter(x=>(!filt.seviye||x.seviye===filt.seviye)&&(!filt.kanit||x.kanit===filt.kanit));$('#ls').innerHTML=F.length?F.map(row).join(''):'<div class="empty">Bu filtrede ders yok.</div>'};
+ app.innerHTML=`<a href="#home" class="btn">← Ana sayfa</a><h1 style="margin-top:18px">${esc(baslik)}</h1><p class="lede" style="color:var(--soft)">${esc(alt)}</p>
+ <div class="chips" id="fs">${sv.map(s=>`<button data-k="seviye" data-v="${s}" aria-pressed="${filt.seviye===s}">${s}</button>`).join('')}${'ABCDE'.split('').map(s=>`<button data-k="kanit" data-v="${s}" aria-pressed="${filt.kanit===s}">Kanıt ${s}</button>`).join('')}</div><div class="list" id="ls"></div>`;
+ $('#fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt[b.dataset.k]=filt[b.dataset.k]===b.dataset.v?'':b.dataset.v;$('#fs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',filt[x.dataset.k]===x.dataset.v));ciz()};
+ ciz();
+}
+let IMG={};
+const fig=(kod,dosya,cap,wide=true)=>{const u=dosya&&IMG[String(dosya).replace(/\.png$/,'.webp')];return u&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(u)?`<figure class="fig${wide?' wide':''}"><img loading="lazy" src="${u}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`:''};
+const kartyaz=k=>k?`${esc(k.coin)}/USD · ${esc({'1G':'Günlük','1H':'Haftalık','1A':'Aylık','4S':'4 saatlik','1S':'Saatlik'}[k.tf]||k.tf)} · ${esc(k.bas)} → ${esc(k.bit)} · Veri: ${esc(k.kaynak)}`:'';
+async function ders(kod){
+ const m=IDX.find(x=>x.kod===kod);if(!m){app.innerHTML='<div class="empty">Ders bulunamadı.</div>';return}
+ const i=IDX.indexOf(m),onc=IDX[i-1],son=IDX[i+1];
+ const navh=`<div class="nav">${onc?`<a class="btn" href="#${esc(onc.kod)}">← ${esc(onc.baslik)}</a>`:'<span></span>'}${son?`<a class="btn" href="#${esc(son.kod)}">${esc(son.baslik)} →</a>`:''}</div>`;
+ if(!m.hazir){app.innerHTML=`<article class="lesson"><a href="#ak-${esc(m.akademi.slice(0,2))}" class="btn">← ${esc(m.akademi)}</a><h1 style="margin-top:18px">${esc(m.baslik)}</h1><p class="lede">${esc(m.tanim)}</p><div class="box warn">Bu ders hazırlanıyor. Kod: ${esc(kod)} · ${esc(m.seviye)} · ${badge(m.kanit)}</div>${navh}</article>`;return}
+ app.innerHTML='<div class="empty">Ders yükleniyor…</div>';
+ let j;try{j=await lesson(kod)}catch(e){app.innerHTML=`<article class="lesson"><h1>${esc(m.baslik)}</h1><p class="lede">${esc(m.ozet||m.tanim||'')}</p><div class="box warn">Bu dersin tam metni üyelik başladığında açılacak. İlk 3 aşamadaki 149 dersin tamamı herkese açık. Kod: ${esc(kod)} · ${badge(m.kanit)}</div>${navh}</article>`;return}
+ IMG=j.img||{};
+ const k=j.kurallar||{},p=j.plan,ob=j.ornek_basarili,obs=j.ornek_basarisiz;
+ const sec=[['hedef','Hedefler'],['mantik','Nasıl çalışır'],['kural','Kurallar'],['ornek','Gerçek örnek'],['hata','Başarısız örnek'],['tv','Uygulama'],['test','Test sonucu'],['sinir','Sınırlamalar'],['quiz','Quiz']];
+ app.innerHTML=`<article class="lesson">
+ <a href="#ak-${esc(m.akademi.slice(0,2))}" class="btn">← ${esc(m.akademi)}</a>
+ <div class="badges" style="justify-content:flex-start;margin:18px 0 10px"><span class="b">${esc(kod)}</span><span class="b">${esc(j.seviye)}</span><span class="b">${esc(j.format)}</span>${j.sure_dk?`<span class="b">${esc(j.sure_dk)} dk</span>`:''}${badge(j.kanit)}</div>
+ <h1>${esc(j.baslik_tr)}</h1><p class="lede">${esc(j.baslik_en)} · ${esc(j.ozet_kisa)}</p>
+ <nav class="toc">${sec.map(([a,b])=>`<a href="#${esc(kod)}" data-s="${a}">${b}</a>`).join('')}</nav>
+ <h2 id="s-hedef">Bu derste öğreneceklerin</h2><ul>${(j.hedefler||[]).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+ ${j.tarihce?`<h2>Tarihçe</h2>${para(j.tarihce)}`:''}
+ <h2 id="s-mantik">Nasıl çalışır</h2>${para(j.mantik)}${j.formul?`<div class="formula">${esc(j.formul)}</div>`:''}
+ ${(j.kavramlar||[]).map(c=>fig(kod,c.dosya,c.aciklama)).join('')}
+ ${(k.gecerli||k.gecersiz||k.hatalar)?`<h2 id="s-kural">Kurallar</h2>${k.gecerli?`<div class="box ok"><h3>Geçerli yapı</h3><ul>${k.gecerli.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${k.gecersiz?`<div class="box bad"><h3>Geçersiz yapı</h3><ul>${k.gecersiz.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${k.hatalar?`<div class="box warn"><h3>Sık hatalar</h3><ul>${k.hatalar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}`:''}
+ ${ob?`<h2 id="s-ornek">Gerçek grafik örneği</h2>${fig(kod,ob.dosya,kartyaz(ob.kart))}${para(ob.anlatim)}`:''}
+ ${obs?`<h2 id="s-hata">Başarısız ya da yanıltıcı örnek</h2>${fig(kod,obs.dosya,kartyaz(obs.kart))}${para(obs.anlatim)}`:''}
+ ${j.tradingview?`<h2 id="s-tv">TradingView'da uygula</h2><ol>${j.tradingview.map(x=>`<li>${esc(String(x).replace(/^\d+[.)]\s*/,''))}</li>`).join('')}</ol>`:''}
+ ${p?`<h2>İşlem planı</h2><table class="stack"><tr><th>Adım</th><th>Kural</th></tr>${[['Tetikleyici','tetik'],['Geçersizlik','gecersizlik'],['Stop','stop'],['Hedef','hedef'],['Risk','risk']].filter(([,a])=>p[a]).map(([b,a])=>`<tr><td>${b}</td><td>${esc(p[a])}</td></tr>`).join('')}</table>`:''}
+ ${j.teyit?`<h2>Teyit</h2>${para(j.teyit)}`:''}
+ ${j.backtest?`<h2 id="s-test">Bizim test sonucumuz</h2><div class="box ${j.kanit==='A'?'ok':j.kanit==='D'?'bad':'warn'}">${para(j.backtest)}</div>`:''}
+ <h2 id="s-sinir">Sınırlamalar ve kanıt</h2>${para(j.sinirlama)}<div class="box">${badge(j.kanit)} ${esc(j.kanit_notu)}</div>
+ <h2>Özet</h2><ul>${(j.ozet||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${j.sozluk?.length?`<details><summary>Sözlük (${j.sozluk.length})</summary><table class="stack"><tr><th>Terim</th><th>Anlamı</th></tr>${j.sozluk.map(s=>`<tr><td>${esc(s.terim)}</td><td>${esc(s.anlam)}</td></tr>`).join('')}</table></details>`:''}
+ ${j.odev?`<div class="box warn"><h3>Ödev</h3>${para(j.odev)}</div>`:''}
+ <h2 id="s-quiz">Kendini test et</h2><div class="quiz" id="qz">${(j.quiz||[]).map((q,n)=>`<div class="qq" data-n="${n}"><b>${n+1}. ${esc(q.soru)}</b>${q.secenekler.map((s,o)=>`<button class="op" data-o="${o}">${'ABCD'[o]}) ${esc(s)}</button>`).join('')}<div class="ex" hidden></div></div>`).join('')}<p id="skor"></p></div>
+ <details><summary>Kaynaklar (${(j.kaynaklar||[]).length})</summary><ul>${(j.kaynaklar||[]).map(s=>`<li>${esc(s.yazar)}, <i>${esc(s.eser)}</i> ${esc(s.yil)} · ${esc(s.tur)}${s.url?` · <a href="${esc(s.url)}" rel="noopener">bağlantı</a>`:''}</li>`).join('')}</ul></details>
+ <div class="nav"><button class="btn p" id="bitir">${done[kod]?'✓ Tamamlandı':'Dersi tamamladım'}</button></div>${navh}</article>`;
+ const Q=j.quiz||[];let dogru=0,cev=0;
+ $('#qz').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const qq=b.closest('.qq');if(qq.dataset.c)return;qq.dataset.c=1;const q=Q[+qq.dataset.n],o=+b.dataset.o;cev++;
+  qq.querySelectorAll('.op').forEach(x=>{if(+x.dataset.o===q.dogru)x.classList.add('y')});if(o!==q.dogru)b.classList.add('n');else dogru++;
+  const ex=qq.querySelector('.ex');ex.hidden=false;ex.textContent=(o===q.dogru?'Doğru. ':'Yanlış. ')+(q.aciklama||'');
+  if(cev===Q.length)$('#skor').textContent=`Skor: ${dogru}/${Q.length}`};
+ $('#bitir').onclick=()=>{done[kod]=!done[kod];store.set('ct_done',done);$('#bitir').textContent=done[kod]?'✓ Tamamlandı':'Dersi tamamladım'};
+ app.querySelector('.toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('s-'+a.dataset.s)?.scrollIntoView({behavior:'smooth'})};
+}
+function ara(t){t=t.toLocaleLowerCase('tr');const L=IDX.filter(x=>(x.baslik+' '+x.en+' '+x.kod+' '+(x.tanim||'')).toLocaleLowerCase('tr').includes(t));liste(`"${t}" araması`,`${L.length} ders bulundu`,L)}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
+ if(h==='home')return home();
+ if(h.startsWith('ak-')){const a=AK.find(x=>x.startsWith(h.slice(3)));const L=IDX.filter(x=>x.akademi===a);return liste(a.slice(3),`${L.length} ders · başlangıçtan uzmana`,L)}
+ if(h.startsWith('seri-')){const m=MC.find(x=>x.id===h.slice(5));if(m)return liste(m.ad,`${m.n} ders · üretim sırası`,IDX.filter(x=>x.seri===m.ad))}
+ if(h.startsWith('CT-'))return ders(h);
+ home();
+}
+let zt;$('#q').oninput=e=>{clearTimeout(zt);const v=e.target.value.trim();zt=setTimeout(()=>{if(v.length>1)ara(v);else route()},200)};
+addEventListener('hashchange',route);
+fetch('data/index.json').then(r=>r.json()).then(d=>{IDX=d.dersler;AK=d.akademiler;MC=d.seriler;route()}).catch(()=>{app.innerHTML='<div class="empty">Ders listesi yüklenemedi.</div>'});
+}
+</script>
+</body>
+</html>
