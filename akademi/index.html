@@ -127,7 +127,7 @@ async function ders(kod){
  const navh=`<div class="nav">${onc?`<a class="btn" href="#${esc(onc.kod)}">← ${esc(onc.baslik)}</a>`:'<span></span>'}${son?`<a class="btn" href="#${esc(son.kod)}">${esc(son.baslik)} →</a>`:''}</div>`;
  if(!m.hazir){app.innerHTML=`<article class="lesson"><a href="#ak-${esc(m.akademi.slice(0,2))}" class="btn">← ${esc(m.akademi)}</a><h1 style="margin-top:18px">${esc(m.baslik)}</h1><p class="lede">${esc(m.tanim)}</p><div class="box warn">Bu ders hazırlanıyor. Kod: ${esc(kod)} · ${esc(m.seviye)} · ${badge(m.kanit)}</div>${navh}</article>`;return}
  app.innerHTML='<div class="empty">Ders yükleniyor…</div>';
- let j;try{j=await lesson(kod)}catch(e){app.innerHTML=`<article class="lesson"><h1>${esc(m.baslik)}</h1><p class="lede">${esc(m.ozet||m.tanim||'')}</p><div class="box warn">Bu dersin tam metni üyelik başladığında açılacak. İlk 3 aşamadaki 149 dersin tamamı herkese açık. Kod: ${esc(kod)} · ${badge(m.kanit)}</div>${navh}</article>`;return}
+ let j;try{j=await lesson(kod)}catch(e){app.innerHTML=`<article class="lesson"><h1>${esc(m.baslik)}</h1><p class="lede">${esc(m.ozet||m.tanim||'')}</p><div class="box warn">Bu dersin tam metni üyelik başladığında açılacak. İlk 150 dersin tamamı herkese açık. Kod: ${esc(kod)} · ${badge(m.kanit)}</div>${navh}</article>`;return}
  IMG=j.img||{};
  const k=j.kurallar||{},p=j.plan,ob=j.ornek_basarili,obs=j.ornek_basarisiz;
  const sec=[['hedef','Hedefler'],['mantik','Nasıl çalışır'],['kural','Kurallar'],['ornek','Gerçek örnek'],['hata','Başarısız örnek'],['tv','Uygulama'],['test','Test sonucu'],['sinir','Sınırlamalar'],['quiz','Quiz']];
