@@ -236,7 +236,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
 .rows>li{padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5}
 .rows.no{counter-reset:r}
 .rows.no>li{counter-increment:r;display:grid;grid-template-columns:56px minmax(0,1fr)}
-.rows.no>li::before{content:counter(r,decimal-leading-zero);padding-top:5px;font:400 12px/1.3 var(--f-mono);letter-spacing:.08em;color:var(--smoke)}
+.rows.no>li::before{content:counter(r);padding-top:5px;font:400 12px/1.3 var(--f-mono);letter-spacing:.08em;color:var(--smoke)}
 .plan>.rows{margin-top:var(--s4)}
 
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1428,7 +1428,7 @@ nav.main{display:none!important}
   <div id="heroAna" class="sec open">
     <div class="wrap">
       <div class="a7 hero">
-        <p class="tag"><b>/ 01</b> ANA SAYFA</p>
+        <p class="tag"><b>/</b> ANA SAYFA</p>
         <h1 class="h2t"><span class="dim">Teknik analizi sırayla öğren,</span><span>hangi yöntem tuttu, hangisi tutmadı gör.</span></h1>
         <p class="lede">Burada 1.006 yazılı ders var, hepsini 8 aşamaya dizdim. Test kurabildiğim her yöntemi geçmiş veride test ediyorum ve her dersin üstüne A ile E arasında bir kanıt harfi yazıyorum. Harfler kanıtın türünü gösterir, E en kötü not anlamına gelmez. Testte tutmayanı da yazıyorum. İlk 3 aşamadaki 149 ders herkese açık.</p>
         <p class="acts"><a id="ctaGo" class="btn gold" href="#akademi">1. aşamaya başla</a><a class="btn line" href="#videolar">Videolara git</a></p>
@@ -1488,9 +1488,9 @@ nav.main{display:none!important}
       </div>
       <div class="b6">
         <ol id="howSteps" class="steps">
-          <li class="step"><span class="no num" aria-hidden="true">01</span><div><h3>Dersi oku</h3><p>1. aşamanın ilk dersinden başla ve sırayı bozma. Her dersin üstünde kanıt harfi yazar, yöntemin testte ne yaptığını okumadan önce görürsün.</p></div></li>
-          <li class="step"><span class="no num" aria-hidden="true">02</span><div><h3>Grafikte kendin bak</h3><p>Dersin sonunda TradingView'da nasıl uygulanacağı ve bir ödev var. Anlatılanı kendi grafiğinde bulmadan sonraki derse geçme.</p></div></li>
-          <li class="step"><span class="no num" aria-hidden="true">03</span><div><h3>Bitirdiğini işaretle</h3><p>İşaretlediğin dersi site hatırlar, bir sonraki gelişinde kaldığın yerden açar. Aşamayı zaten biliyorsan tek düğmeyle geçebilirsin.</p></div></li>
+          <li class="step"><span class="no num" aria-hidden="true">1</span><div><h3>Dersi oku</h3><p>1. aşamanın ilk dersinden başla ve sırayı bozma. Her dersin üstünde kanıt harfi yazar, yöntemin testte ne yaptığını okumadan önce görürsün.</p></div></li>
+          <li class="step"><span class="no num" aria-hidden="true">2</span><div><h3>Grafikte kendin bak</h3><p>Dersin sonunda TradingView'da nasıl uygulanacağı ve bir ödev var. Anlatılanı kendi grafiğinde bulmadan sonraki derse geçme.</p></div></li>
+          <li class="step"><span class="no num" aria-hidden="true">3</span><div><h3>Bitirdiğini işaretle</h3><p>İşaretlediğin dersi site hatırlar, bir sonraki gelişinde kaldığın yerden açar. Aşamayı zaten biliyorsan tek düğmeyle geçebilirsin.</p></div></li>
         </ol>
         <p><a id="howGo" class="go" href="#akademi">Aşama listesini aç</a></p>
       </div>
@@ -1591,10 +1591,10 @@ nav.main{display:none!important}
   <div id="acad" class="sec open night">
     <div class="wrap">
       <div class="a6 hero">
-        <p class="tag"><b>/ 02</b> AKADEMİ</p>
+        <p class="tag"><b>/</b> AKADEMİ</p>
         <h1 class="h2t"><span class="dim">8 aşamada 1.006 ders var,</span><span>sırayla git ya da aradığını bul.</span></h1>
         <div class="acad-now in" aria-live="polite">
-          <p class="acad-k"><b id="acadNo" class="num">01</b><span id="acadName"></span></p>
+          <p class="acad-k"><span id="acadName"></span></p>
           <p id="acadDesc" class="acad-d"></p>
         </div>
         <div class="acad-dots" role="group" aria-label="Aşama seç"></div>
@@ -1694,7 +1694,7 @@ nav.main{display:none!important}
   <div class="sec open">
     <div class="wrap">
       <div class="a7 hero">
-        <p class="tag"><b>/ 03</b> VİDEOLAR</p>
+        <p class="tag"><b>/</b> VİDEOLAR</p>
         <h1 class="h2t"><span class="dim">Haftalık videolar</span><span>ve ilgili yazılı dersler</span></h1>
         <p class="lede">Videonun ilgili yazılı dersi varsa bağlantısı altında durur. Video YouTube'da açılır.</p>
         <p class="acts"><a class="btn line" href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube kanalını aç</a></p>
@@ -1725,7 +1725,7 @@ nav.main{display:none!important}
   <div class="sec open">
     <div class="wrap">
       <div class="a7 hero">
-        <p class="tag"><b>/ 04</b> PİYASA</p>
+        <p class="tag"><b>/</b> PİYASA</p>
         <h1>Piyasa rakamları ve ilgili dersler</h1>
         <p class="lede" id="mkLede">Kutunun alanı piyasa değerini, rengi son 24 saatteki değişimi gösterir. Bir kutuya ya da tablodaki ada bas, o varlığın rakamları açılır.</p>
         <p class="tag" id="mkAt"></p>
@@ -1905,7 +1905,7 @@ nav.main{display:none!important}
   <div class="sec open">
     <div class="wrap">
       <div class="a7 hero">
-        <p class="tag"><b>/ 05</b> ÜYELİK</p>
+        <p class="tag"><b>/</b> ÜYELİK</p>
         <h1 class="h2t"><span class="dim">Şu an bütün dersler herkese açık,</span><span>üyelik başlayınca değişecekler aşağıda.</span></h1>
         <p class="lede">Bugün sitedeki 1.006 dersin hepsini okuyabilirsin. Üyelik başlayınca şunlar değişecek:</p>
       </div>
@@ -1916,7 +1916,7 @@ nav.main{display:none!important}
     <div class="wrap">
       <section class="a6 plan">
         <h2>Herkese açık</h2>
-        <ol id="freeList" class="rows no">
+        <ol id="freeList" class="rows">
           <li>1., 2. ve 3. aşamadaki 149 dersin tamamı</li>
           <li>Bütün derslerin başlığı, özeti ve kanıt harfi</li>
           <li>Mum laboratuvarı ve sözlük</li>
@@ -1926,7 +1926,7 @@ nav.main{display:none!important}
       </section>
       <section class="b6 plan">
         <h2 class="dim">Yakında üyelere</h2>
-        <ol id="paidList" class="rows no">
+        <ol id="paidList" class="rows">
           <li>4. aşamadan 8. aşamaya kadar olan 857 dersin tam metni</li>
           <li>Üyelere özel video anlatımları</li>
           <li>Derslerin video senaryoları</li>
@@ -1938,7 +1938,7 @@ nav.main{display:none!important}
   <div class="sec solid">
     <div class="wrap">
       <div class="a7">
-        <p>Fiyat belli değil, satın alma adımı da henüz yok. Ödeme, e-posta ile giriş ve yasal metinler henüz eklenmedi. Eklenince YouTube kanalından duyururum.</p>
+        <p>Fiyat belli değil, satın alma adımı da henüz yok. Kesinleşince YouTube kanalından duyururum.</p>
         <p class="acts"><a class="btn line" href="https://www.youtube.com/@CryptoTacticOfficial" rel="noopener">YouTube kanalını aç</a></p>
       </div>
     </div>
@@ -1950,7 +1950,7 @@ nav.main{display:none!important}
   <div class="sec open">
     <div class="wrap">
       <div class="a7 hero">
-        <p class="tag"><b>/ 06</b> YÖNTEM</p>
+        <p class="tag"><b>/</b> YÖNTEM</p>
         <h1 class="h2t"><span class="dim">Yöntem ve site hakkında:</span><span>neyi nasıl ölçüyorum</span></h1>
       </div>
       <section class="a6 what">
@@ -2038,7 +2038,7 @@ nav.main{display:none!important}
       <div class="b8">
         <p>İşaretlediğin dersler ve hangi gün işaretlediğin, son açtığın ders, takma adın, haftalık hedefin ve kanıt süzgecini açık bırakıp bırakmadığın tarayıcında saklanır.</p>
         <p>İlerlemen yalnızca bu tarayıcıda saklanır. Tarayıcı verisini silersen o da silinir.</p>
-        <p>E-posta, telefon ya da ödeme bilgisi istemiyorum. Yazı tipleri Google Fonts'tan yüklenir.</p>
+        <p>Bu sayfalarda e-posta, telefon ya da ödeme bilgisi istemiyorum. CT Arena'da hesap açarsan e-posta adresin saklanır, ayrıntısı Gizlilik sayfasında yazıyor. Yazı tipleri Google Fonts'tan yüklenir.</p>
         <p>İlerleme kartı senin cihazında üretilir ve yalnızca sen indirirsin.</p>
       </div>
     </div>
@@ -3302,7 +3302,7 @@ CT.acad={
       const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion:reduce)'):null;still=!!(mq&&mq.matches);
       if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{still=e.matches;arm();kick()});
       const dots=root.querySelector('.acad-dots');
-      if(dots)FORM.forEach((f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=String(k+1).padStart(2,'0');b.setAttribute('aria-pressed','false');
+      if(dots)FORM.forEach((f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=String(k+1);b.setAttribute('aria-pressed','false');
         b.setAttribute('aria-label',(k+1)+'. aşama: '+(((opt.stages||[])[k]||{}).t||''));b.addEventListener('click',()=>go(k,true));dots.append(b)});
       const open=root.querySelector('#acadOpen');if(open)open.addEventListener('click',e=>{e.preventDefault();arm();if(typeof opt.onOpen==='function')opt.onOpen(cur)});
       from=to=cur=0;bind();size();label();
@@ -4632,7 +4632,7 @@ const txt=(id,t)=>{const e=$(id);if(e)e.textContent=t;return e};
 const clear=id=>{const e=$(id);if(e)e.textContent='';return e};
 const on=(id,ev,fn,opt)=>{const e=$(id);if(e)e.addEventListener(ev,fn,opt);return e};
 const raf=typeof requestAnimationFrame==='function'?fn=>requestAnimationFrame(fn):fn=>setTimeout(fn,16);
-const kk=i=>String(i+1).padStart(2,'0');
+const kk=i=>String(i+1);
 const signed=(v,d)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
 const signedBig=v=>(v>=0?'+':'−')+big(Math.abs(v));
 const setTxt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t;return e};
